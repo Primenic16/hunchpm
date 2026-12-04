@@ -1,0 +1,77 @@
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_home_desk.png  
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_survey_desk.png  
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_slip_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_research_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_bets_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_board_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_feed_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_duel_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_nba_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_connect_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_settings_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_survey2_desk.png   ok ok ok ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_survey3_desk.png   ok ok ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_boardopen_desk.png  ok ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_slipdetails_desk.png  ok ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_home_phone.png  
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_survey_phone.png  
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_slip_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_research_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_bets_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_board_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_feed_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_duel_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_nba_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_connect_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_settings_phone.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_survey2_phone.png   ok ok ok ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_survey3_phone.png   ok ok ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_boardopen_phone.png  ok ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_slipdetails_phone.png  ok ok
+console:
+EXC: TypeError: Cannot redefine property: ethereum
+    at Object.defineProperty (<anonymous>)
+    at t.inject (chrome-extension://bfnaelmomeimhlpmgjnjophhpkkoljpa/evmAsk.js:76:5259)
+    at window.addEventListener.once (chrome-extension://bfnaelmomeimhlpmgjnjophhpkkoljpa/evmAsk.js:76:9179)
+ERR: r: Cannot call write after a stream was destroyed
+    at c._handleDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:309748)
+    at c._handleDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:289219)
+    at c._handleStreamDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:310090)
+    at chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312507
+    at t (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312671)
+    at o.register.e.exports.<anonymous> (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:311819)
+    at o.register.e.exports.t (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312671)
+    at o.register.e.exports.y (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:314124)
+    at o.register.a.emit (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:16:27004)
+    at errorOrDestroy (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:55:222055)
+ERR: r: premature close
+    at c._handleDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:309748)
+    at c._handleDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:289219)
+    at c._handleStreamDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:310090)
+    at chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312507
+    at t (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312671)
+    at o.register.e.exports.<anonymous> (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:311819)
+    at o.register.e.exports.t (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312671)
+    at b (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:314260)
+    at o.register.p.run (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:16:21715)
+    at h (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:16:21209)
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_detailed_home_desk.png  
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_detailed_slip_desk.png  ok
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_detailed_home_phone.png  
+C:\Users\USER\Claude x Blender\hunch\shots\ux\after_detailed_slip_phone.png  ok
+console:
+EXC: TypeError: Cannot redefine property: ethereum
+    at Object.defineProperty (<anonymous>)
+    at t.inject (chrome-extension://bfnaelmomeimhlpmgjnjophhpkkoljpa/evmAsk.js:76:5259)
+    at window.addEventListener.once (chrome-extension://bfnaelmomeimhlpmgjnjophhpkkoljpa/evmAsk.js:76:9179)
+ERR: r: Cannot call write after a stream was destroyed
+    at c._handleDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:309748)
+    at c._handleDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:289219)
+    at c._handleStreamDisconnect (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:310090)
+    at chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312507
+    at t (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312671)
+    at o.register.e.exports.<anonymous> (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:311819)
+    at o.register.e.exports.t (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:312671)
+    at o.register.e.exports.y (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:101:314124)
+    at o.register.a.emit (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:16:27004)
+    at errorOrDestroy (chrome-extension://acaonckckmmakfgjfkgbfeepdhmajkeg/static/js/content.js:55:222055)

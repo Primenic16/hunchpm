@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 20 Gallery Wall</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;600;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #f2f0ec; --panel: #fff; --panel2: #ece8e1; --ink: #1d1b19; --mute: #85807a; --line: rgba(0,0,0,.1); --you: #1d1b19; --money: #1d1b19; --yes-d: #0b8a62; --no-d: #c41f6c; --font: 'Inter', system-ui, sans-serif; }
+body { background: linear-gradient(180deg, #f7f5f1 0 70%, #e2ddd4 70% 100%) fixed; }
+.serif { font-family: 'Cormorant Garamond', serif; }
+.top { display: flex; align-items: center; gap: 14px; padding: 18px 32px; }
+.brand { display: flex; gap: 10px; align-items: center; font: 700 26px 'Cormorant Garamond', serif; letter-spacing: .3em; }
+.top nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { padding: 4px 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); border-radius: 999px; white-space: nowrap; }
+.top nav button.on { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+.connect { margin-left: auto; padding: 8px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .14em; white-space: nowrap; }
+.room { max-width: 1200px; margin: 0 auto; padding: 20px 32px 0; text-align: center; }
+.room h1 { margin: 0; font: 600 clamp(36px, 6vw, 72px)/1 'Cormorant Garamond', serif; font-style: italic; }
+.room .sub { margin: 10px 0 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 760px; margin: 34px auto 0; }
+.portrait { display: grid; gap: 12px; justify-items: center; }
+.frame { position: relative; padding: 16px; background: #fff; box-shadow: 0 0 0 10px #2a241e, 0 0 0 12px #8a6a3b, 0 30px 50px rgba(0,0,0,.25); border-radius: 4px; }
+.frame::before { content: ''; position: absolute; left: 50%; top: -120px; width: 260px; height: 140px; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 100%, rgba(255,240,200,.55), transparent 70%); pointer-events: none; }
+.frame .canvas { width: 240px; height: 300px; display: grid; place-items: end center; overflow: hidden; }
+.frame.h .canvas { background: radial-gradient(circle at 50% 70%, #d9fff0, #9fe6cc); } .frame.i .canvas { background: radial-gradient(circle at 50% 70%, #ffe0ee, #f5a9cb); }
+.frame img { height: 290px; object-fit: contain; object-position: bottom; }
+.placard { width: 230px; text-align: left; padding: 10px 12px; background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-size: 12px; color: var(--mute); }
+.placard b { display: block; font: 700 17px 'Cormorant Garamond', serif; color: var(--ink); }
+.guide { margin-top: 28px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+.guide.on { background: var(--no-d); }
+.wrap { display: grid; grid-template-columns: 1fr 330px; gap: 40px; max-width: 1240px; margin: 50px auto 0; padding: 0 32px 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 40px 30px; }
+.work { display: grid; gap: 12px; }
+.work .art { aspect-ratio: 4 / 3; padding: 12px; background: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 7px #ddd5c8, 0 18px 30px rgba(0,0,0,.15); border-radius: 2px; }
+.work .paint { width: 100%; height: 100%; display: grid; grid-template-columns: var(--y) 1fr; }
+.work .paint i:first-child { background: linear-gradient(160deg, #9ff0d3, var(--yes) 60%, #3fc79a); }
+.work .paint i:last-child { background: linear-gradient(160deg, #ffb3d4, var(--no) 60%, #d9367f); }
+.work .label { padding: 12px; background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.08); display: grid; gap: 6px; }
+.work .label .t { font: 700 19px/1.15 'Cormorant Garamond', serif; }
+.work .label .m { font-size: 12px; color: var(--mute); }
+.work .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pk { border-radius: 999px; padding: 8px 12px; font-size: 13px; }
+.pk-yes { color: var(--yes-d); background: transparent; box-shadow: inset 0 0 0 1.5px var(--yes-d); } .pk-no { color: var(--no-d); background: transparent; box-shadow: inset 0 0 0 1.5px var(--no-d); }
+.pk-yes.picked { background: var(--yes-d); color: #fff; } .pk-no.picked { background: var(--no-d); color: #fff; }
+.hb { height: 4px; }
+.listen { justify-self: start; font-size: 12px; font-weight: 600; color: var(--mute); text-decoration: underline; }
+.side h3 { margin: 0 0 12px; font: 600 26px 'Cormorant Garamond', serif; font-style: italic; }
+.slip-card, .slip-empty, .slip-tog { box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.slip-tog button.on { background: var(--ink); color: #fff; }
+.slip-amts button.on { color: #fff; }
+.slip-say, .slip-reroll { background: var(--panel2); }
+.slip-lock { color: #fff !important; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; padding: 0 16px 80px; } .top { flex-wrap: wrap; padding: 14px 16px; } .top nav { order: 3; width: 100%; } .room { padding: 16px 16px 0; } }
+@media (max-width: 600px) { .pair { gap: 26px; } .frame { padding: 8px; } .frame .canvas { width: 130px; height: 180px; } .frame img { height: 175px; } .placard { width: 140px; } .frame::before { width: 160px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">CONNECT</button>
+</header>
+<section class="room">
+  <h1>Two ways of seeing</h1>
+  <p class="sub">Room 1 · Ten open questions · Open all day</p>
+  <div class="pair">
+    <div class="portrait"><div class="frame h"><div class="canvas"><img src="../../public/mascots/haiko.png" alt="Haiko"></div></div><div class="placard"><b>Portrait of the Believer</b>Haiko ハイコ. Mint on white. Thinks everything is happening.</div></div>
+    <div class="portrait"><div class="frame i"><div class="canvas"><img src="../../public/mascots/iiena.png" alt="Iiena"></div></div><div class="placard"><b>Portrait of the Skeptic</b>Iiena イイナ. Pink on black. Reads the fine print first.</div></div>
+  </div>
+  <button class="guide" id="guide" data-guide>▶ AUDIO GUIDE</button>
+</section>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <aside class="side"><h3>Your visitor ticket</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(30, '#1d1b19') + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="work"><div class="art"><div class="paint" style="--y:${m.yes}%"><i></i><i></i></div></div>
+    <div class="label"><span class="t">${m.q}</span><span class="m">${m.topic} · closes in ${m.ends} · ${m.sides[0]} ${m.yes}%, ${m.sides[1]} ${100 - m.yes}%</span>${X.bar(m)}<div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div><button class="listen" data-say="${m.key}">listen to this one</button></div></article>`
+});
+const synth = window.speechSynthesis;
+function say(text) {
+  if (!synth) { X.toast(text); return; }
+  synth.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1;
+  u.onend = () => document.getElementById('guide').classList.remove('on');
+  document.getElementById('guide').classList.add('on'); synth.speak(u);
+  X.toast('Playing: ' + text.slice(0, 60) + (text.length > 60 ? '…' : ''));
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-guide]');
+  if (g) { if (g.classList.contains('on')) { synth && synth.cancel(); g.classList.remove('on'); return; } say('Welcome to room one. On the left, the Believer, Haiko, who backs the favourite. On the right, the Skeptic, Iiena, who fades the hype. Every work on this wall is an open question. Pick a side on any of them.'); }
+  const s = e.target.closest('[data-say]');
+  if (s) { const m = X.MARKETS.find(x => x.key === s.dataset.say); say(`${m.q} The crowd says ${m.sides[0]} at ${m.yes} percent, ${m.sides[1]} at ${100 - m.yes} percent. It closes in ${m.ends.replace('m', ' minutes').replace('h', ' hours').replace('d', ' days')}.`); }
+});
+</script>
+</body></html>

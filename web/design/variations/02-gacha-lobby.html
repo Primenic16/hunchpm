@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 02 Gacha Lobby</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #120a24; --panel: rgba(255,255,255,.07); --panel2: rgba(255,255,255,.12); }
+body { background: linear-gradient(180deg, #2a1650 0%, #120a24 55%); min-height: 100vh; }
+.top { display: flex; align-items: center; gap: 14px; padding: 16px 28px; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 22px; }
+.res { margin-left: auto; display: flex; gap: 8px; }
+.res button { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(0,0,0,.35); font: 700 13px var(--mono); }
+.res button i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; }
+.lobby { position: relative; height: 440px; margin: 0 28px; border-radius: 28px; overflow: hidden; background: radial-gradient(500px 300px at 30% 70%, rgba(124,245,201,.35), transparent 70%), radial-gradient(500px 300px at 72% 70%, rgba(255,94,168,.35), transparent 70%), linear-gradient(180deg, #3c2470, #1a0e35); }
+.lobby::before { content: ''; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 120%, rgba(255,255,255,.05) 0 6deg, transparent 6deg 12deg); }
+.lobby img { position: absolute; bottom: -10px; height: 470px; animation: breathe 4s ease-in-out infinite; }
+.lobby .h { left: 4%; } .lobby .i { right: 4%; animation-delay: -2s; }
+.banner { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 86%); padding: 20px; border-radius: 22px; background: rgba(18,10,36,.78); backdrop-filter: blur(12px); box-shadow: 0 0 0 1.5px rgba(255,220,120,.6), 0 20px 60px rgba(0,0,0,.5); text-align: center; display: grid; gap: 12px; z-index: 2; }
+.banner .tag { justify-self: center; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #ffd66b, #ffb3e0); color: #2a1650; font-weight: 800; font-size: 12px; letter-spacing: .12em; }
+.banner h1 { margin: 0; font-size: 26px; line-height: 1.1; }
+.banner .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.banner .pk { border-radius: 999px; padding: 12px 16px; }
+.tabs { display: flex; gap: 8px; padding: 22px 28px 0; overflow-x: auto; scrollbar-width: none; }
+.tabs button { padding: 8px 16px; border-radius: 999px; background: var(--panel); font-weight: 700; color: var(--mute); white-space: nowrap; }
+.tabs button.on { background: linear-gradient(90deg, var(--yes), #b8a4ff); color: #120a24; }
+.wrap { display: grid; grid-template-columns: 1fr 330px; gap: 24px; padding: 18px 28px 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.card { position: relative; border-radius: 20px; padding: 3px; background: linear-gradient(160deg, var(--cat), rgba(255,255,255,.08) 60%); overflow: hidden; }
+.card.rare { background: linear-gradient(160deg, #ffe08a, #ff9bd2 50%, #9ef7d8); }
+.card .in { border-radius: 17px; background: #1b1033; padding: 14px; display: grid; gap: 10px; height: 100%; }
+.card .port { height: 92px; border-radius: 12px; background: radial-gradient(circle at 50% 120%, var(--cat), transparent 70%), #24163f; display: grid; place-items: center; font: 800 34px var(--mono); color: rgba(255,255,255,.85); }
+.card .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); font-weight: 700; }
+.card .stars { color: #ffd66b; letter-spacing: 2px; }
+.card .q { font-weight: 800; font-size: 15px; line-height: 1.25; min-height: 56px; }
+.card .pk { border-radius: 999px; padding: 8px 12px; font-size: 14px; }
+.card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.28) 50%, transparent 60%); transform: translateX(-100%); transition: transform .7s; pointer-events: none; }
+.card:hover::after { transform: translateX(100%); }
+.side h3 { margin: 0 0 10px; font-size: 15px; }
+.slip-card.stage-locked { animation: pull .9s ease-out; }
+@keyframes pull { 0% { box-shadow: 0 0 0 0 rgba(255,230,140,.9); transform: rotateY(90deg); } 60% { box-shadow: 0 0 60px 20px rgba(255,230,140,.5); transform: rotateY(0); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes breathe { 50% { transform: translateY(-6px); } }
+@media (max-width: 980px) { .wrap { grid-template-columns: 1fr; padding: 16px; } .lobby { margin: 0 16px; } .tabs, .top { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 640px) { .lobby { height: 470px; } .lobby img { height: 300px; } .lobby .h { left: -14%; } .lobby .i { right: -14%; } .banner { top: 34%; } .res button:nth-child(2) { display: none; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <div class="res">
+    <button data-toast="Mockup: your coin balance shows here once connected."><i style="background:var(--money);color:#000">C</i>0.00</button>
+    <button data-toast="Mockup: your tickets this week show here."><i style="background:var(--you);color:#000">T</i>0</button>
+    <button data-toast="Mockup: wallet connect lives in the real app." style="padding:6px 14px;background:var(--you);color:#120a24">Connect</button>
+  </div>
+</header>
+<section class="lobby">
+  <img class="h" src="../../public/mascots/haiko.png" alt="Haiko">
+  <img class="i" src="../../public/mascots/iiena.png" alt="Iiena">
+  <div class="banner" id="banner"></div>
+</section>
+<nav class="tabs" id="tabs"></nav>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <aside class="side"><h3>Your ticket</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(32) + 'HUNCH';
+document.getElementById('tabs').innerHTML = X.filters();
+const feat = X.MARKETS.find(m => m.key === 'dota');
+const glyph = { PULSE: 'TPS', ESPORTS: 'GG', NBA: 'NBA', CRYPTO: '₿', DEV: '</>', META: '#' };
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="card ${m.vol > 9000 ? 'rare' : ''}" style="--cat:${X.CAT_COLOR[m.cat]}"><div class="in">
+    <div class="port">${glyph[m.cat]}</div>
+    <div class="meta"><span>${m.topic}</span><span class="stars">${'★'.repeat(m.vol > 9000 ? 5 : m.vol > 3000 ? 4 : 3)}</span></div>
+    <div class="q">${m.q}</div>${X.bar(m)}
+    ${X.pickBtn(m,0)}${X.pickBtn(m,1)}
+  </div></article>`,
+  after() {
+    document.getElementById('banner').innerHTML = `<span class="tag">FEATURED BANNER · ${feat.ends} LEFT</span><h1>${feat.q}</h1>${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+  }
+});
+</script>
+</body></html>

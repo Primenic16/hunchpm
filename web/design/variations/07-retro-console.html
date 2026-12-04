@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 07 Retro Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #0b0820; --panel: #15113a; --panel2: #221b5c; --ink: #f2f0ff; --mute: #9b95d6; --font: VT323, monospace; --mono: VT323, monospace; --r: 10px; --rb: 8px; }
+body { font-size: 22px; background: #05040f; }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); z-index: 90; }
+.screen { margin: 16px; min-height: calc(100vh - 32px); border-radius: 24px; background: radial-gradient(ellipse at center, #1a1450 0%, #0b0820 75%); box-shadow: inset 0 0 120px rgba(0,0,0,.8), 0 0 0 10px #1c1a2a, 0 0 0 12px #000; padding: 20px 26px 60px; }
+.title { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.title h1 { margin: 0; font: 22px 'Press Start 2P', monospace; color: #fff; text-shadow: 3px 3px 0 var(--no), -3px -3px 0 var(--yes); }
+.title .coin { margin-left: auto; font: 11px 'Press Start 2P', monospace; color: var(--money); animation: blink 1s steps(2) infinite; background: none; }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0; }
+.cats button { padding: 6px 10px; font: 10px 'Press Start 2P', monospace; color: var(--mute); border: 2px solid var(--panel2); border-radius: 6px; }
+.cats button.on { color: var(--bg); background: var(--money); border-color: var(--money); }
+.cols { display: grid; grid-template-columns: 1.1fr 1fr 320px; gap: 18px; }
+.box { border: 3px solid #fff; border-radius: 10px; padding: 12px; background: rgba(11,8,32,.85); box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--panel2); }
+.box h2 { margin: 0 0 10px; font: 11px 'Press Start 2P', monospace; color: var(--money); }
+.row { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; padding: 4px 6px; border-radius: 6px; cursor: pointer; line-height: 1.05; }
+.row .cur { color: var(--money); visibility: hidden; }
+.row.sel { background: var(--panel2); } .row.sel .cur { visibility: visible; animation: nudge .6s steps(2) infinite; }
+.row .p { color: var(--yes); }
+.detail { display: grid; gap: 12px; align-content: start; }
+.detail .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.portrait { border: 3px solid var(--yes); border-radius: 8px; padding: 4px; text-align: center; background: #0c2a26; image-rendering: pixelated; }
+.portrait.n { border-color: var(--no); background: #2a0c1e; }
+.portrait img { height: 120px; margin: 0 auto; object-fit: contain; }
+.portrait span { font: 9px 'Press Start 2P', monospace; }
+.detail .q { font-size: 28px; line-height: 1; color: #fff; }
+.hp { display: grid; gap: 4px; font: 9px 'Press Start 2P', monospace; }
+.hb { height: 16px; border: 2px solid #fff; border-radius: 4px; gap: 0; background: #000; }
+.hb-y, .hb-n { background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(0,0,0,.35) 6px 8px); }
+.pk { border-radius: 6px; font: 11px 'Press Start 2P', monospace; padding: 12px; border: 2px solid currentColor; box-shadow: none; }
+.pk b { font: inherit; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.help { font: 9px 'Press Start 2P', monospace; color: var(--mute); line-height: 1.8; }
+.slip-empty, .slip-card, .slip-tog { border: 3px solid #fff; border-radius: 10px; }
+.slip-q { font-size: 24px; line-height: 1; } .slip-side { font: 11px 'Press Start 2P', monospace; } .slip-win b { font-size: 28px; }
+.slip-lock { font: 12px 'Press Start 2P', monospace; } .slip-say { font-size: 20px; font-weight: 400; } .slip-meta, .slip-row { font-size: 20px; }
+.slip-art .slip-img { image-rendering: pixelated; }
+.slip-stamp { font: 12px 'Press Start 2P', monospace; }
+#hx-toast { font: 11px 'Press Start 2P', monospace; border: 3px solid #fff; border-radius: 8px; }
+@keyframes blink { 50% { opacity: 0; } } @keyframes nudge { 50% { transform: translateX(3px); } }
+@media (max-width: 1100px) { .cols { grid-template-columns: 1fr 1fr; } .cols .slipcol { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .screen { margin: 8px; padding: 14px 12px 60px; } .cols { grid-template-columns: 1fr; } .title h1 { font-size: 15px; } }
+</style></head>
+<body>
+<div class="screen">
+  <div class="title"><span id="logo"></span><h1>HUNCH</h1><button class="coin" data-toast="Mockup: wallet connect lives in the real app.">PRESS START TO CONNECT</button></div>
+  <nav class="cats" id="cats"></nav>
+  <div class="cols">
+    <section class="box"><h2>SELECT A MATCH</h2><div id="grid"></div></section>
+    <section class="box detail" id="detail"></section>
+    <section class="box slipcol"><h2>YOUR TICKET</h2><div id="slip"></div></section>
+  </div>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(34);
+document.getElementById('cats').innerHTML = X.filters();
+let cur = 0;
+const list = () => X.MARKETS.filter(m => X.state.filter === 'ALL' || m.cat === X.state.filter);
+function drawDetail() {
+  const L = list(); if (cur >= L.length) cur = 0;
+  document.querySelectorAll('.row').forEach((r, i) => r.classList.toggle('sel', i === cur));
+  const m = L[cur]; if (!m) return;
+  const hs = m.yes >= 50 ? '21-determined' : '11-pray', is = m.yes < 50 ? '01-smirk' : '21-thinking';
+  document.getElementById('detail').innerHTML = `<h2>${m.topic.toUpperCase()} · ${m.ends}</h2>
+    <div class="who"><div class="portrait"><img src="${X.sticker('haiko', hs, 'left')}" style="${X.faceStyle('haiko', hs, 'left')}" alt=""><span style="color:var(--yes)">P1 ${m.sides[0].toUpperCase()}</span></div><div class="portrait n"><img src="${X.sticker('iiena', is, 'right')}" style="${X.faceStyle('iiena', is, 'right')}" alt=""><span style="color:var(--no)">P2 ${m.sides[1].toUpperCase()}</span></div></div>
+    <div class="q">${m.q}</div>
+    <div class="hp"><span>P1 ${m.yes}% · P2 ${100-m.yes}%</span>${X.bar(m)}</div>
+    <div class="btns">${X.pickBtn(m,0,`<span>P1</span><b>${m.yes}%</b>`)}${X.pickBtn(m,1,`<span>P2</span><b>${100-m.yes}%</b>`)}</div>
+    <div class="help">↑↓ MOVE · ← P1 · → P2 · CLICK WORKS TOO</div>`;
+}
+X.mount({
+  grid: '#grid', slip: '#slip', after: drawDetail,
+  card: (m, i) => `<div class="row" data-i="${i}"><span class="cur">▶</span><span>${m.q}</span><span class="p">${m.yes}%</span></div>`
+});
+document.addEventListener('click', e => { const r = e.target.closest('.row'); if (r) { cur = +r.dataset.i; drawDetail(); } if (e.target.closest('[data-filter]')) { cur = 0; drawDetail(); } });
+document.addEventListener('keydown', e => {
+  const L = list();
+  if (e.key === 'ArrowDown') { cur = (cur + 1) % L.length; drawDetail(); e.preventDefault(); }
+  if (e.key === 'ArrowUp') { cur = (cur - 1 + L.length) % L.length; drawDetail(); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') document.querySelector(`[data-pick="${L[cur].key}|0"]`)?.click();
+  if (e.key === 'ArrowRight') document.querySelector(`[data-pick="${L[cur].key}|1"]`)?.click();
+});
+</script>
+</body></html>

@@ -1,0 +1,176 @@
+{
+ "fps": 30,
+ "total": 1377,
+ "lines": [
+  {
+   "id": "t01",
+   "speaker": "haiko",
+   "text": "Hi! I'm Haiko.",
+   "scene": 1,
+   "start": 48,
+   "dur": 50,
+   "audio": false
+  },
+  {
+   "id": "t02",
+   "speaker": "iiena",
+   "text": "And I'm Iiena. She says yes to everything.",
+   "scene": 1,
+   "start": 106,
+   "dur": 104,
+   "audio": false
+  },
+  {
+   "id": "t03",
+   "speaker": "haiko",
+   "text": "Every market on Hunch is one simple question.",
+   "scene": 2,
+   "start": 231,
+   "dur": 104,
+   "audio": false
+  },
+  {
+   "id": "t04",
+   "speaker": "iiena",
+   "text": "You pick yes, or you pick no. That's it.",
+   "scene": 2,
+   "start": 343,
+   "dur": 115,
+   "audio": false
+  },
+  {
+   "id": "t05",
+   "speaker": "haiko",
+   "text": "The odds are real. They move with every bet, right on Solana.",
+   "scene": 3,
+   "start": 479,
+   "dur": 148,
+   "audio": false
+  },
+  {
+   "id": "t06",
+   "speaker": "iiena",
+   "text": "And a robot ref settles it. No arguing. Not even with me.",
+   "scene": 3,
+   "start": 634,
+   "dur": 148,
+   "audio": false
+  },
+  {
+   "id": "t07",
+   "speaker": "haiko",
+   "text": "Stack your picks into a combo.",
+   "scene": 4,
+   "start": 803,
+   "dur": 83,
+   "audio": false
+  },
+  {
+   "id": "t08",
+   "speaker": "iiena",
+   "text": "Then post your slip, so everyone knows who called it.",
+   "scene": 4,
+   "start": 893,
+   "dur": 126,
+   "audio": false
+  },
+  {
+   "id": "t09",
+   "speaker": "haiko",
+   "text": "It's free to play on devnet, right now!",
+   "scene": 5,
+   "start": 1040,
+   "dur": 104,
+   "audio": false
+  },
+  {
+   "id": "t10",
+   "speaker": "iiena",
+   "text": "So. Are you a yes, or a no?",
+   "scene": 5,
+   "start": 1152,
+   "dur": 104,
+   "audio": false
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "from": 0,
+   "to": 221
+  },
+  {
+   "scene": 2,
+   "from": 221,
+   "to": 469
+  },
+  {
+   "scene": 3,
+   "from": 469,
+   "to": 793
+  },
+  {
+   "scene": 4,
+   "from": 793,
+   "to": 1030
+  },
+  {
+   "scene": 5,
+   "from": 1030,
+   "to": 1377
+  }
+ ],
+ "music": true,
+ "sfx": [
+  {
+   "at": 0,
+   "file": "pop",
+   "vol": 0.5
+  },
+  {
+   "at": 215,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 463,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 787,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 1024,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 42,
+   "file": "pop",
+   "vol": 0.45
+  },
+  {
+   "at": 100,
+   "file": "pop",
+   "vol": 0.45
+  },
+  {
+   "at": 638,
+   "file": "stamp",
+   "vol": 0.6
+  },
+  {
+   "at": 899,
+   "file": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": 1266,
+   "file": "chime",
+   "vol": 0.55
+  }
+ ]
+}

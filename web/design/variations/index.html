@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 20 Looks</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+.wrap { max-width: 1400px; margin: 0 auto; padding: 28px 28px 60px; }
+h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); display: flex; align-items: center; gap: 12px; }
+.sub { color: var(--mute); margin: 8px 0 24px; max-width: 760px; line-height: 1.45; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; }
+a.look { display: grid; gap: 10px; text-decoration: none; color: inherit; background: var(--panel); border-radius: 18px; padding: 12px; transition: transform .15s, box-shadow .15s; }
+a.look:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--you); }
+.thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #000; }
+.thumb iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.name { display: flex; align-items: baseline; gap: 10px; font-weight: 800; font-size: 19px; }
+.name i { font: 800 13px var(--mono); color: var(--you); font-style: normal; }
+.what { color: var(--mute); font-size: 14px; line-height: 1.4; margin: 0; }
+.pick { color: var(--money); font-size: 13px; font-weight: 700; }
+@media (max-width: 520px) { .wrap { padding: 18px 16px 60px; } .grid { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+<div class="wrap">
+  <h1 id="h"></h1>
+  <p class="sub">Twenty homepage looks for HUNCH, all with the same markets so you only compare the style. Every page works: pick YES or NO, set a stake, lock it in, preview a win or a loss, and switch the mascot between Auto, Haiko, Iiena or no one. Numbers are made up and nothing is ever placed.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script src="kit.js?v=4"></script>
+<script>
+document.getElementById('h').innerHTML = HUNCH.logo(44) + 'HUNCH: 20 looks';
+const LOOKS = [
+  ['01-arena-broadcast', 'Arena Broadcast', 'Fighting-game TV. Haiko and Iiena face off over a main event, health bars meet at a VS badge, live bets slide in like stream alerts.', 'Closest to the plan in DESIGN_DIRECTION.md'],
+  ['02-gacha-lobby', 'Gacha Lobby', 'Anime game home screen. Both mascots stand in the lobby, markets are collectible cards with star ratings and a shine on hover.'],
+  ['03-clean-terminal', 'Clean Terminal', 'Serious trading desk. One dense table, no art until your ticket. The safest look, the least HUNCH.'],
+  ['04-pearl-daylight', 'Pearl Daylight', 'Light theme, airy and friendly. White cards, soft shadows, big "Call it YES, fade it NO" headline.'],
+  ['05-swipe-deck', 'Swipe Deck', 'One market at a time. Right for YES with Haiko, left for NO with Iiena, down to skip. Arrow keys work.'],
+  ['06-manga-panels', 'Manga Panels', 'Comic page. Black ink, halftone dots, speech bubbles, panels of different sizes. Mint and pink are the only colours.'],
+  ['07-retro-console', 'Retro Console', 'Old game console on a CRT. Pick a match from a menu with a blinking cursor, P1 vs P2 portraits. Arrow keys work.'],
+  ['08-street-mag', 'Street Mag', 'Fashion magazine cover. Huge type, neon yellow, tilted clippings with mascot stickers.'],
+  ['09-live-feed', 'Live Feed', 'Social timeline. Haiko and Iiena post their takes with the market inside, you like, reply and bet from the feed.'],
+  ['10-stadium-scoreboard', 'Stadium Scoreboard', 'Arena jumbotron. LED odds as the score, the mascots on the big screen, a scrolling ticker underneath.'],
+  ['11-tarot-table', 'Tarot Table', 'Mystic card reading. Haiko is The Believer, Iiena The Skeptic, every market is a card you turn over to pick a side.', 'New batch'],
+  ['12-y2k-desktop', 'Y2K Desktop', 'Old computer desktop. Markets and your ticket are windows you can drag, minimise and close, with a start menu and taskbar.'],
+  ['13-morning-paper', 'Morning Paper', 'The Daily Hunch. Newspaper front page, the main event as the lead story, markets as columns, your ticket in the sidebar.'],
+  ['14-fight-poster', 'Fight Poster', 'Old boxing poster. Haiko vs Iiena in big slab letters, a tale of the tape for the main event, markets as the undercard.'],
+  ['15-board-game', 'Board Game', 'Markets are spaces on a board. Roll the dice to land on one, or tap any space. The mascots sit in the middle.'],
+  ['16-bento-grid', 'Bento Grid', 'Sleek tiles of different sizes, like a modern product page. Live totals change with the filter.'],
+  ['17-scrapbook', 'Scrapbook', 'Notebook paper, washi tape and handwriting. Markets are sticky notes, the mascots are stuck-on stickers.'],
+  ['18-race-track', 'Race Track', 'Each market is a two-lane race: YES lane vs NO lane, cars stop at the crowd odds. Replay the start any time.'],
+  ['19-weather-forecast', 'Weather Forecast', 'TV weather. Odds shown as a chance of YES with sun or rain icons, or switch to what 10 pays back.'],
+  ['20-gallery-wall', 'Gallery Wall', 'Quiet art museum. The mascots are framed portraits, markets are paintings split by the odds, with a spoken audio guide.'],
+];
+document.getElementById('grid').innerHTML = LOOKS.map(([f, n, w, p], i) => `<a class="look" href="${f}.html"><div class="thumb"><iframe src="${f}.html" loading="lazy" tabindex="-1" title="${n}"></iframe></div><div class="name"><i>${String(i + 1).padStart(2, '0')}</i>${n}</div><p class="what">${w}</p>${p ? `<span class="pick">${p}</span>` : ''}</a>`).join('');
+function fit() { document.querySelectorAll('.thumb').forEach(t => { t.querySelector('iframe').style.transform = `scale(${t.clientWidth / 1440})`; }); }
+addEventListener('resize', fit); fit();
+</script>
+</body></html>

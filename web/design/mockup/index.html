@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUNCH re-layout mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Static mockup of design/REDESIGN_PLAN.md. Same Vapor Candy colours as the app. Not wired to anything. */
+:root {
+  --bg: #150b22; --panel: #211235; --panel-2: #2b1844; --line-c: #3d2660; --text: #fff4fb; --muted: #b39acb; --ink: #150b22;
+  --yes: #7cf5c9; --no: #ff5ea8; --sun: #fff36b; --violet: #c6a4ff;
+  --d: "Bricolage Grotesque", system-ui, sans-serif; --m: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 500 15px/1.35 var(--d); -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; }
+.num { font-family: var(--m); font-variant-numeric: tabular-nums; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: rgba(21, 11, 34, .92); backdrop-filter: blur(8px); border-bottom: 1.5px solid var(--line-c); }
+.logo { display: flex; align-items: center; gap: 8px; font: 800 22px var(--d); letter-spacing: -.02em; }
+.logo img { width: 30px; height: 30px; border-radius: 9px; }
+.logo small { font: 800 9px var(--m); color: var(--sun); border: 1px solid var(--sun); border-radius: 5px; padding: 1px 4px; }
+.search { flex: 1; max-width: 520px; margin: 0 auto; background: var(--panel); border: 1.5px solid var(--line-c); border-radius: 999px; padding: 9px 16px; color: var(--muted); font-size: 14px; }
+.tbtn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line-c); background: transparent; color: var(--text); font: 700 14px var(--d); padding: 8px 14px; border-radius: 12px; }
+.tbtn.solid { background: var(--violet); color: var(--ink); border-color: var(--violet); box-shadow: 0 3px 0 #8a63d8; }
+.tbtn.coin b { color: var(--sun); font-family: var(--m); }
+.right-btns { display: flex; gap: 8px; align-items: center; }
+
+/* 3 columns */
+.shell { display: grid; grid-template-columns: 236px minmax(0, 1fr) 340px; gap: 20px; max-width: 1480px; margin: 0 auto; padding: 18px 20px 40px; align-items: start; }
+
+/* left menu */
+.menu { position: sticky; top: 76px; background: var(--panel); border: 1.5px solid var(--line-c); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.mi { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--text); }
+.mi .n { margin-left: auto; font: 600 11px var(--m); color: var(--muted); }
+.mi.on { background: var(--text); color: var(--ink); }
+.mi.on .n { color: var(--ink); }
+.mi .ic { width: 20px; text-align: center; }
+.mi .chev { color: var(--muted); font-size: 11px; width: 12px; }
+.mi.sub { padding-left: 30px; font-weight: 600; font-size: 13.5px; }
+.mi.subsub { padding-left: 52px; font-weight: 600; font-size: 13px; color: var(--muted); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--no); box-shadow: 0 0 0 3px rgba(255, 94, 168, .25); display: inline-block; }
+.sep { height: 1.5px; background: var(--line-c); margin: 6px 4px; }
+.pin { font: 800 10px var(--m); letter-spacing: .1em; color: var(--muted); padding: 6px 10px 2px; text-transform: uppercase; }
+
+/* middle */
+h2 { font-size: 20px; letter-spacing: -.02em; margin: 22px 0 10px; display: flex; align-items: baseline; gap: 10px; }
+h2:first-child { margin-top: 0; }
+h2 small { font: 600 12px var(--m); color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1.5px solid var(--line-c); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.tile-top { display: flex; justify-content: space-between; font: 600 12px var(--m); color: var(--muted); }
+.tile-top .lv { color: var(--no); font-weight: 800; }
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; gap: 6px; }
+.vs .t { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; }
+.vs .t img, .vs .t .mono { width: 44px; height: 44px; }
+.vs .v { font: 800 12px var(--m); color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.logo-img { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.mono { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; font: 800 11px var(--m); color: #fff; flex: none; }
+
+/* team-colour outcome button */
+.ob { --c: #444; --t: #fff; border: 0; border-radius: 11px; background: var(--c); color: var(--t); font: 800 14px var(--d); padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 3px 0 rgba(0,0,0,.45); cursor: pointer; min-width: 0; }
+.ob span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob b { font-family: var(--m); font-weight: 800; }
+.ob.dark { outline: 1.5px solid rgba(255,255,255,.55); outline-offset: -1.5px; }
+.ob.yes { --c: var(--yes); --t: var(--ink); }
+.ob.no { --c: var(--no); --t: #fff; }
+.ob.sel { outline: 2.5px solid var(--sun); outline-offset: 2px; }
+
+.list { background: var(--panel); border: 1.5px solid var(--line-c); border-radius: 18px; overflow: hidden; }
+.row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 280px; gap: 14px; align-items: center; padding: 12px 16px; border-top: 1.5px solid var(--line-c); }
+.row:first-child { border-top: 0; }
+.when { font: 600 12px var(--m); color: var(--muted); line-height: 1.4; }
+.when .lv { color: var(--no); font-weight: 800; }
+.teams { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.team { display: flex; align-items: center; gap: 10px; font-weight: 700; min-width: 0; }
+.team small { font: 600 11px var(--m); color: var(--muted); }
+.bar { height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--l) 0 var(--p), #0d0718 var(--p) calc(var(--p) + 3px), var(--r) calc(var(--p) + 3px)); margin: 0 0 0 40px; opacity: .9; }
+.btns { display: flex; flex-direction: column; gap: 8px; }
+.btns.three { flex-direction: row; }
+.btns.three .ob { flex: 1; flex-direction: column; gap: 2px; padding: 8px 6px; font-size: 12.5px; }
+.btns.yn { flex-direction: row; }
+.btns.yn .ob { flex: 1; }
+.q { display: flex; align-items: center; gap: 12px; font-weight: 700; min-width: 0; }
+.q img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex: none; }
+.q span { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* right: bet slip */
+.slip { position: sticky; top: 76px; background: var(--panel); border: 1.5px solid var(--line-c); border-radius: 18px; overflow: hidden; }
+.slip-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1.5px solid var(--line-c); font: 800 12px var(--m); letter-spacing: .1em; color: var(--yes); }
+.slip-b { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.pickline { display: flex; align-items: center; gap: 10px; }
+.pickline .txt { min-width: 0; }
+.pickline b { display: block; }
+.pickline small { color: var(--muted); font-size: 12.5px; }
+.talk { display: grid; grid-template-columns: 54px 1fr; gap: 8px; align-items: end; }
+.talk.r { grid-template-columns: 1fr 54px; }
+.talk img { width: 54px; height: 64px; object-fit: contain; object-position: bottom; }
+.bub { background: var(--panel-2); border-radius: 14px 14px 14px 4px; padding: 8px 11px; font-size: 13px; line-height: 1.4; }
+.talk.r .bub { border-radius: 14px 14px 4px 14px; }
+.bub i { font: 800 10px var(--m); letter-spacing: .08em; font-style: normal; display: block; }
+.talk .bub i { color: var(--yes); }
+.talk.r .bub i { color: var(--no); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.facts div { background: #0d0718; border: 1.5px solid var(--line-c); border-radius: 10px; padding: 7px 9px; }
+.facts dt { font: 700 10px var(--d); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.facts dd { margin: 2px 0 0; font: 800 14px var(--m); }
+.chips { display: flex; gap: 6px; }
+.chip { flex: 1; text-align: center; border: 1.5px solid var(--line-c); border-radius: 9px; padding: 7px 0; font: 800 13px var(--m); }
+.chip.on { background: var(--yes); color: var(--ink); border-color: var(--yes); }
+.win { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 243, 107, .45); background: linear-gradient(90deg, rgba(255, 243, 107, .14), rgba(255, 243, 107, .03)); }
+.win span { font: 800 11px var(--d); letter-spacing: .06em; color: var(--sun); text-transform: uppercase; }
+.win b { font: 800 28px var(--m); color: var(--sun); }
+.place { border: 0; border-radius: 14px; padding: 14px; font: 800 17px var(--d); background: #5D76A9; color: #fff; box-shadow: 0 4px 0 #12173F; }
+.empty-duo { display: flex; justify-content: center; gap: 0; padding-top: 6px; }
+.empty-duo img { width: 90px; height: 110px; object-fit: contain; object-position: bottom; }
+.label { position: fixed; right: 12px; bottom: 12px; font: 800 11px var(--m); background: var(--sun); color: var(--ink); padding: 4px 8px; border-radius: 6px; z-index: 9; }
+
+/* phone */
+.phone-only { display: none !important; }
+.chiprow { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px 0; scrollbar-width: none; }
+.c2 { flex: none; border: 1.5px solid var(--line-c); border-radius: 999px; padding: 7px 13px; font: 700 13.5px var(--d); white-space: nowrap; }
+.c2.on { background: var(--text); color: var(--ink); border-color: var(--text); }
+.c2.menu-btn { background: var(--violet); color: var(--ink); border-color: var(--violet); }
+.mob-bar { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(21, 11, 34, .96); border-top: 1.5px solid var(--line-c); padding: 6px 4px 10px; z-index: 6; }
+.mob-bar div { text-align: center; font: 700 11px var(--d); color: var(--muted); }
+.mob-bar div.on { color: var(--text); }
+.mob-bar div i { display: block; font-style: normal; font-size: 18px; }
+.drawer-scrim, .sheet-scrim { display: none; }
+
+@media (max-width: 1180px) { .shell { grid-template-columns: 220px minmax(0, 1fr); } .slip-col { display: none; } }
+@media (max-width: 760px) {
+  .top { padding: 10px 14px; gap: 10px; }
+  .search, .right-btns .hide-m { display: none; }
+  .right-btns { margin-left: auto; }
+  .chiprow.phone-only { display: flex !important; }
+  .mob-bar.phone-only { display: grid !important; }
+  .shell { display: block; padding: 12px 14px 90px; }
+  .menu-col { display: none; }
+  .tiles { grid-template-columns: 1fr; }
+  .tiles .tile:nth-child(n + 2) { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .when { display: flex; gap: 8px; }
+  .row.vsrow { grid-template-columns: minmax(0, 1fr) 128px; grid-template-areas: "w w" "t b"; }
+  .row.vsrow .when { grid-area: w; } .row.vsrow .teams { grid-area: t; } .row.vsrow .btns { grid-area: b; }
+  .row.vsrow .btns .ob span { display: none; }
+  .row.vsrow .btns .ob { justify-content: center; height: 30px; }
+  .row.vsrow .team { height: 30px; }
+  .bar { display: none; }
+  body.drawer .drawer-scrim { display: block; position: fixed; inset: 0; background: rgba(4, 3, 10, .6); z-index: 7; }
+  body.drawer .menu-col { display: block; position: fixed; left: 0; top: 0; bottom: 0; width: 84%; z-index: 8; padding: 14px; background: var(--bg); overflow-y: auto; }
+  body.drawer .menu { position: static; }
+  body.sheet .sheet-scrim { display: block; position: fixed; inset: 0; background: rgba(4, 3, 10, .6); z-index: 7; }
+  body.sheet .slip-col { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; max-height: 88vh; overflow-y: auto; }
+  body.sheet .slip { position: static; border-radius: 22px 22px 0 0; }
+}
+</style>
+</head>
+<body>
+<script>/* #drawer or #sheet shows the phone menu drawer / bet sheet */ document.body.className = location.hash.slice(1);</script>
+<div class="label">MOCKUP · not wired</div>
+
+<header class="top">
+  <div class="logo"><img src="../../public/favicon.svg" onerror="this.style.display='none'" alt="">HUNCH <small>DEVNET</small></div>
+  <div class="search">Search markets, teams, players…</div>
+  <div class="right-btns">
+    <span class="tbtn coin"><b>$1,955</b></span>
+    <span class="tbtn hide-m">Connect</span>
+    <span class="tbtn solid hide-m">My bets · 3</span>
+    <span class="tbtn">⚙</span>
+  </div>
+</header>
+
+<div class="phone-only chiprow">
+  <span class="c2 menu-btn">☰ Markets</span><span class="c2"><span class="live-dot"></span> Live</span><span class="c2 on">🏀 NBA</span><span class="c2">⚽ Soccer</span><span class="c2">🎮 Esports</span><span class="c2">🪙 Crypto</span><span class="c2">🏛️ Politics</span>
+</div>
+
+<div class="drawer-scrim"></div><div class="sheet-scrim"></div>
+<div class="shell">
+  <!-- LEFT: markets menu with dropdowns -->
+  <aside class="menu-col">
+    <nav class="menu">
+      <div class="mi"><span class="ic"><span class="live-dot"></span></span>Live now<span class="n">6</span></div>
+      <div class="mi"><span class="ic">🔥</span>Trending</div>
+      <div class="mi"><span class="ic">⏳</span>Ending soon</div>
+      <div class="sep"></div>
+      <div class="pin">Your picks</div>
+      <div class="mi on"><span class="ic">🏀</span>NBA<span class="n">38</span></div>
+      <div class="mi"><span class="ic">🪙</span>Crypto<span class="n">791</span></div>
+      <div class="sep"></div>
+      <div class="mi"><span class="chev">▾</span>Sports<span class="n">40k</span></div>
+      <div class="mi sub"><span class="ic">🏈</span>NFL<span class="n">212</span></div>
+      <div class="mi sub"><span class="chev">▾</span>⚽ Soccer<span class="n">31k</span></div>
+      <div class="mi subsub">Premier League<span class="n">420</span></div>
+      <div class="mi subsub">La Liga<span class="n">380</span></div>
+      <div class="mi subsub">Champions League<span class="n">96</span></div>
+      <div class="mi subsub">More leagues…</div>
+      <div class="mi sub"><span class="ic">🏒</span>NHL<span class="n">180</span></div>
+      <div class="mi sub"><span class="ic">🎾</span>Tennis<span class="n">640</span></div>
+      <div class="mi"><span class="chev">▸</span>Esports<span class="n">559</span></div>
+      <div class="mi"><span class="chev">▸</span>Politics<span class="n">1.4k</span></div>
+      <div class="mi"><span class="chev">▸</span>Culture<span class="n">310</span></div>
+      <div class="mi"><span class="chev">▸</span>Tech<span class="n">220</span></div>
+      <div class="mi"><span class="ic">✦</span>HUNCH originals<span class="n">8</span></div>
+    </nav>
+  </aside>
+
+  <!-- MIDDLE: the list -->
+  <main>
+    <h2>Live &amp; up next</h2>
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-top"><span>NBA</span><span>Tue 04:00</span></div>
+        <div class="vs">
+          <div class="t"><img src="https://a.espncdn.com/i/teamlogos/nba/500/mem.png" alt="">Grizzlies</div><div class="v">VS</div>
+          <div class="t"><img src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="">Hornets</div>
+        </div>
+        <div class="two"><button class="ob sel" style="--c:#5D76A9"><span>MEM</span><b>59%</b></button><button class="ob" style="--c:#00788C"><span>CHA</span><b>41%</b></button></div>
+      </div>
+      <div class="tile">
+        <div class="tile-top"><span>CS2 · PGL Major</span><span class="lv">● LIVE</span></div>
+        <div class="vs">
+          <div class="t"><img src="https://polymarket-upload.s3.us-east-2.amazonaws.com/team_logos/esports/cs2/FaZe-3yG2zCTx9k5k.png" alt="">FaZe</div><div class="v">VS</div>
+          <div class="t"><span class="mono" style="background:#36a3e2;width:44px;height:44px;font-size:14px">WC</span>Wildcard</div>
+        </div>
+        <div class="two"><button class="ob" style="--c:#ff0000"><span>FaZe</span><b>69%</b></button><button class="ob" style="--c:#36a3e2;--t:#081018"><span>Wildcard</span><b>31%</b></button></div>
+      </div>
+      <div class="tile">
+        <div class="tile-top"><span>Egypt · Premier</span><span>Today 18:00</span></div>
+        <div class="vs">
+          <div class="t"><span class="mono" style="background:#1f6f5c;width:44px;height:44px;font-size:14px">EG</span>El Gouna</div><div class="v">VS</div>
+          <div class="t"><img src="https://polymarket-upload.s3.us-east-2.amazonaws.com/team_logos/cafcl/zamalek-sc-42368.png" alt="">Zamalek</div>
+        </div>
+        <div class="btns three" style="display:flex;gap:6px"><button class="ob" style="--c:#1f6f5c"><span>EG</span><b>17%</b></button><button class="ob" style="--c:#4a3a63"><span>Draw</span><b>27%</b></button><button class="ob" style="--c:#cd2e06"><span>ZAM</span><b>57%</b></button></div>
+      </div>
+    </div>
+
+    <h2>NBA · Tuesday <small>games first</small></h2>
+    <div class="list">
+      <div class="row vsrow">
+        <div class="when">04:00<br><span>NBA</span></div>
+        <div class="teams">
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/mem.png" alt="">Grizzlies <small>12-5</small></div>
+          <div class="bar" style="--l:#5D76A9;--r:#00788C;--p:59%"></div>
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="">Hornets <small>4-11</small></div>
+        </div>
+        <div class="btns"><button class="ob sel" style="--c:#5D76A9"><span>Grizzlies</span><b>59%</b></button><button class="ob" style="--c:#00788C"><span>Hornets</span><b>41%</b></button></div>
+      </div>
+      <div class="row vsrow">
+        <div class="when">04:00<br><span>NBA</span></div>
+        <div class="teams">
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/por.png" alt="">Trail Blazers <small>10-6</small></div>
+          <div class="bar" style="--l:#E03A3E;--r:#006BB6;--p:42%"></div>
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/phi.png" alt="">76ers <small>14-3</small></div>
+        </div>
+        <div class="btns"><button class="ob" style="--c:#E03A3E"><span>Trail Blazers</span><b>42%</b></button><button class="ob" style="--c:#006BB6"><span>76ers</span><b>58%</b></button></div>
+      </div>
+      <div class="row vsrow">
+        <div class="when">04:30<br><span>NBA</span></div>
+        <div class="teams">
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt="">Thunder <small>10-7</small></div>
+          <div class="bar" style="--l:#007AC1;--r:#FDBB30;--p:64%"></div>
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="">Pacers <small>5-12</small></div>
+        </div>
+        <div class="btns"><button class="ob" style="--c:#007AC1"><span>Thunder</span><b>64%</b></button><button class="ob" style="--c:#FDBB30;--t:#081018"><span>Pacers</span><b>36%</b></button></div>
+      </div>
+      <div class="row vsrow">
+        <div class="when">04:30<br><span>NBA</span></div>
+        <div class="teams">
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="">Bucks <small>1-16</small></div>
+          <div class="bar" style="--l:#EEE1C6;--r:#CE1141;--p:21%"></div>
+          <div class="team"><img class="logo-img" src="https://a.espncdn.com/i/teamlogos/nba/500/tor.png" alt="">Raptors <small>6-10</small></div>
+        </div>
+        <div class="btns"><button class="ob" style="--c:#EEE1C6;--t:#081018"><span>Bucks</span><b>21%</b></button><button class="ob" style="--c:#CE1141"><span>Raptors</span><b>79%</b></button></div>
+      </div>
+    </div>
+
+    <h2>NBA · Questions <small>yes / no, below the games</small></h2>
+    <div class="list">
+      <div class="row">
+        <div class="when">Sun</div>
+        <div class="q"><img src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt=""><span>Will the Thunder win 60+ games this season?</span></div>
+        <div class="btns yn"><button class="ob yes"><span>Yes</span><b>38%</b></button><button class="ob no"><span>No</span><b>62%</b></button></div>
+      </div>
+      <div class="row">
+        <div class="when">Dec 31</div>
+        <div class="q"><img src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt=""><span>Will the Bucks trade Giannis before 2027?</span></div>
+        <div class="btns yn"><button class="ob yes"><span>Yes</span><b>14%</b></button><button class="ob no"><span>No</span><b>86%</b></button></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT: bet slip with the girls -->
+  <aside class="slip-col">
+    <div class="slip">
+      <div class="slip-h"><span>BET SLIP</span><span style="color:var(--muted)">✕</span></div>
+      <div class="slip-b">
+        <div class="pickline"><img class="logo-img" style="width:40px;height:40px" src="https://a.espncdn.com/i/teamlogos/nba/500/mem.png" alt="">
+          <div class="txt"><b>Grizzlies to win</b><small>vs Hornets · Tue 04:00</small></div></div>
+        <div class="two"><button class="ob sel" style="--c:#5D76A9"><span>Grizzlies</span><b>59%</b></button><button class="ob" style="--c:#00788C"><span>Hornets</span><b>41%</b></button></div>
+        <div class="talk"><img src="../../public/mascots/haiko.png" alt="Haiko"><div class="bub"><i>HAIKO · FAVOURITE</i>Grizzlies won 4 of their last 5. Hornets are 1-6 on the road.</div></div>
+        <div class="talk r"><div class="bub"><i>IIENA · UNDERDOG</i>Ja is listed questionable. If he sits, this flips.</div><img src="../../public/mascots/iiena.png" alt="Iiena"></div>
+        <dl class="facts" style="margin:0">
+          <div><dt>Odds 24h</dt><dd>52% → 59%</dd></div>
+          <div><dt>Ref</dt><dd>Polymarket</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">$5</span><span class="chip on">$10</span><span class="chip">$25</span><span class="chip">MAX</span></div>
+        <div class="win"><span>To win<br><small class="num" style="color:var(--muted);font-size:12px">x1.69</small></span><b>$16.90</b></div>
+        <button class="place">Place bet · $10</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<nav class="mob-bar phone-only"><div class="on"><i>⌂</i>Markets</div><div><i>🔥</i>Feed</div><div><i>⚔</i>1v1</div><div><i>🏆</i>Board</div><div><i>🎟</i>Bets</div></nav>
+</body>
+</html>

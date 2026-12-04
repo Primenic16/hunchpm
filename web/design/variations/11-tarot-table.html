@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 11 Tarot Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #140a20; --panel: #22123a; --panel2: #2f1a4d; --gold: #e8c77a; --mute: #b8a6d4; }
+body { background: radial-gradient(900px 500px at 50% 10%, #3a1d5e 0%, transparent 70%), repeating-radial-gradient(circle at 50% 50%, #1a0d2a 0 2px, #160b24 2px 4px); }
+.serif { font-family: Cinzel, serif; letter-spacing: .08em; }
+.top { display: flex; align-items: center; gap: 14px; padding: 16px 28px; border-bottom: 1px solid rgba(232,199,122,.25); }
+.brand { display: flex; gap: 10px; align-items: center; font: 800 24px Cinzel, serif; letter-spacing: .14em; color: var(--gold); }
+.top nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { padding: 6px 12px; border-radius: 999px; color: var(--mute); font: 600 13px Cinzel, serif; letter-spacing: .08em; white-space: nowrap; }
+.top nav button.on { color: #140a20; background: var(--gold); }
+.connect { margin-left: auto; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); font: 600 13px Cinzel, serif; letter-spacing: .1em; white-space: nowrap; }
+.spread { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 26px; max-width: 1100px; margin: 34px auto 10px; padding: 0 24px; align-items: end; }
+.tcard { position: relative; border-radius: 18px; padding: 14px; background: linear-gradient(180deg, #2d1849, #1b0e2e); box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 8px #1b0e2e, inset 0 0 0 9px rgba(232,199,122,.5), 0 20px 50px rgba(0,0,0,.5); text-align: center; }
+.tcard .num { font: 800 15px Cinzel, serif; color: var(--gold); letter-spacing: .3em; }
+.tcard .ttl { font: 800 17px Cinzel, serif; color: var(--gold); letter-spacing: .16em; margin-top: 6px; }
+.tcard img { height: 250px; margin: 6px auto 0; object-fit: contain; }
+.tcard.hy { transform: rotate(-4deg); } .tcard.ni { transform: rotate(4deg); }
+.tcard.mid { padding: 26px 22px; display: grid; gap: 14px; }
+.tcard.mid h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+.tcard.mid .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.eye { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold); font-size: 26px; }
+.tag { text-align: center; color: var(--mute); margin: 18px 0 26px; font-style: italic; }
+.wrap { display: grid; grid-template-columns: 1fr 340px; gap: 26px; max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.card { perspective: 900px; min-height: 300px; }
+.inner { position: relative; height: 100%; min-height: 300px; transition: transform .6s; transform-style: preserve-3d; }
+.card.open .inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; padding: 16px; display: grid; gap: 10px; align-content: space-between; background: linear-gradient(180deg, #2d1849, #1b0e2e); box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 7px #1b0e2e, inset 0 0 0 8px rgba(232,199,122,.45); }
+.front { text-align: center; }
+.front .num { font: 800 22px Cinzel, serif; color: var(--gold); letter-spacing: .2em; }
+.front .q { font-weight: 800; font-size: 16px; line-height: 1.25; }
+.front .sigil { width: 70px; height: 70px; margin: 0 auto; border-radius: 50%; background: conic-gradient(var(--yes) 0 var(--y), var(--no) 0); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); }
+.reveal { justify-self: center; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); font: 600 12px Cinzel, serif; letter-spacing: .12em; }
+.bk { transform: rotateY(180deg); }
+.bk .meta { font: 600 11px Cinzel, serif; letter-spacing: .14em; color: var(--gold); }
+.bk .q { font-weight: 800; font-size: 14px; line-height: 1.25; }
+.bk .btns { display: grid; gap: 6px; }
+.bk .again { justify-self: center; font: 600 11px Cinzel, serif; color: var(--mute); letter-spacing: .12em; }
+.side h3 { margin: 0 0 12px; font: 800 18px Cinzel, serif; letter-spacing: .16em; color: var(--gold); }
+.slip-card, .slip-empty { box-shadow: inset 0 0 0 1px rgba(232,199,122,.5); }
+@media (max-width: 900px) { .spread { grid-template-columns: 1fr 1fr; } .tcard.mid { grid-column: 1 / -1; grid-row: 1; } .tcard img { height: 180px; } .wrap { grid-template-columns: 1fr; } .top { flex-wrap: wrap; padding: 12px 16px; } .top nav { order: 3; width: 100%; } }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr 1fr; gap: 10px; } .front .q { font-size: 14px; } .spread { gap: 14px; padding: 0 16px; } .wrap { padding: 0 16px 80px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">CONNECT</button>
+</header>
+<section class="spread">
+  <div class="tcard hy"><div class="num">I</div><img id="hImg" alt="Haiko"><div class="ttl">THE BELIEVER</div></div>
+  <div class="tcard mid" id="feat"></div>
+  <div class="tcard ni"><div class="num">II</div><img id="iImg" alt="Iiena"><div class="ttl">THE SKEPTIC</div></div>
+</section>
+<p class="tag">Ten cards on the table. Turn one over, pick your side.</p>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <aside class="side"><h3>YOUR READING</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(30) + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+const hI = document.getElementById('hImg'), iI = document.getElementById('iImg');
+hI.src = X.sticker('haiko', '15-smug', 'left'); hI.style.cssText = X.faceStyle('haiko', '15-smug', 'left');
+iI.src = X.sticker('iiena', '21-thinking', 'right'); iI.style.cssText = X.faceStyle('iiena', '21-thinking', 'right');
+const ROMAN = ['III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const open = new Set();
+const feat = X.MARKETS.find(m => m.key === 'btc');
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: (m) => { const i = X.MARKETS.indexOf(m); return `<article class="card ${open.has(m.key) ? 'open' : ''}" data-k="${m.key}"><div class="inner">
+    <div class="face front"><div class="num">${ROMAN[i]}</div><div class="sigil" style="--y:${m.yes}%"></div><div class="q">${m.q}</div><button class="reveal" data-flip="${m.key}">TURN CARD</button></div>
+    <div class="face bk"><div class="meta">${m.topic.toUpperCase()} · ${m.ends}</div><div class="q">${m.q}</div>${X.bar(m)}<div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div><button class="again" data-flip="${m.key}">turn back</button></div>
+  </div></article>`; },
+  after() {
+    document.getElementById('feat').innerHTML = `<div class="eye">✦</div><div class="serif" style="color:var(--gold);font-size:13px">THE QUESTION · ${feat.ends}</div><h1>${feat.q}</h1>${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+  }
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-flip]'); if (!b) return; const k = b.dataset.flip; open.has(k) ? open.delete(k) : open.add(k); b.closest('.card').classList.toggle('open'); });
+</script>
+</body></html>

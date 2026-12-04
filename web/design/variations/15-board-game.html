@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 15 Board Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #2a6b4f; --panel: #fffaf0; --panel2: #f1e6cf; --ink: #22301f; --mute: #6c745f; --line: rgba(0,0,0,.12); --you: #22301f; --money: #22301f; --yes-d: #0b8a62; --no-d: #c41f6c; }
+body { background: radial-gradient(circle at 50% 40%, #3b8a66, #1f4f3a 80%); color: var(--ink); }
+.top { display: flex; align-items: center; gap: 14px; padding: 14px 28px; color: #fff; }
+.brand { display: flex; gap: 10px; align-items: center; font: 30px 'Lilita One', sans-serif; letter-spacing: .02em; }
+.top nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { font: 16px 'Lilita One', sans-serif; padding: 4px 12px; border-radius: 999px; color: #d8f0e2; white-space: nowrap; }
+.top nav button.on { background: #fff; color: var(--ink); }
+.connect { margin-left: auto; font: 16px 'Lilita One', sans-serif; padding: 7px 16px; border-radius: 999px; background: #ffd34d; color: var(--ink); box-shadow: 0 3px 0 #b8902a; white-space: nowrap; }
+.wrap { display: grid; grid-template-columns: 1fr 330px; gap: 24px; max-width: 1280px; margin: 0 auto; padding: 8px 24px 80px; align-items: start; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, minmax(120px, auto)); gap: 8px; padding: 12px; border-radius: 22px; background: #f6ead0; box-shadow: 0 0 0 6px #8a5a2b, 0 20px 50px rgba(0,0,0,.4); }
+.tile { position: relative; border-radius: 14px; padding: 10px; background: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); display: grid; align-content: space-between; gap: 6px; text-align: left; transition: transform .15s, opacity .2s; border-top: 10px solid var(--cat); }
+.tile:hover { transform: translateY(-2px); }
+.tile .t { font: 13px 'Lilita One', sans-serif; letter-spacing: .04em; color: var(--mute); }
+.tile .q { font-weight: 800; font-size: 13px; line-height: 1.2; }
+.tile .p { font: 800 13px var(--mono); display: flex; justify-content: space-between; } .tile .p .y { color: var(--yes-d); } .tile .p .n { color: var(--no-d); }
+.tile.dim { opacity: .35; }
+.tile.sel { box-shadow: 0 0 0 4px #ffd34d, inset 0 -4px 0 rgba(0,0,0,.08); }
+.tile.corner { place-content: center; text-align: center; border-top: 0; background: #ffd34d; font: 22px/1.05 'Lilita One', sans-serif; }
+.tile.corner small { display: block; font: 700 11px var(--font); margin-top: 4px; }
+.token { position: absolute; right: 8px; top: -18px; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c6a4ff 45%, #6b4bd8); box-shadow: 0 4px 8px rgba(0,0,0,.35); z-index: 3; }
+.center { grid-row: 2 / 4; grid-column: 2 / 4; border-radius: 16px; background: radial-gradient(circle at 50% 30%, #fff, #f1e6cf); display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: end; overflow: hidden; }
+.center img { height: 230px; object-fit: contain; object-position: bottom; }
+.center .l { justify-self: end; } .center .r { justify-self: start; }
+.mid { align-self: center; display: grid; gap: 10px; padding: 12px 4px; text-align: center; }
+.mid h2 { margin: 0; font: 20px/1.15 'Lilita One', sans-serif; }
+.mid .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dice { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.die { width: 46px; height: 46px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px var(--ink), 0 4px 0 var(--ink); display: grid; place-items: center; font: 26px 'Lilita One', sans-serif; }
+.die.spin { animation: spin .5s linear; }
+.roll { font: 18px 'Lilita One', sans-serif; padding: 10px 18px; border-radius: 14px; background: #ff6b3d; color: #fff; box-shadow: 0 4px 0 #a8401f; }
+.roll:active { transform: translateY(3px); box-shadow: none; }
+.pk-yes { color: var(--yes-d); background: rgba(11,138,98,.1); } .pk-no { color: var(--no-d); background: rgba(196,31,108,.08); }
+.pk-yes.picked { background: var(--yes-d); color: #fff; } .pk-no.picked { background: var(--no-d); color: #fff; }
+.side h3 { margin: 0 0 10px; font: 26px 'Lilita One', sans-serif; color: #fff; }
+.slip-card, .slip-empty, .slip-tog { background: var(--panel); }
+.slip-say, .slip-reroll { background: var(--panel2); }
+.slip-tog button.on { background: var(--ink); color: #fff; }
+.slip-amts button.on { color: #fff; }
+.slip-lock { color: #fff !important; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1050px) { .wrap { grid-template-columns: 1fr; padding: 8px 16px 80px; } .top { flex-wrap: wrap; padding: 12px 16px; } .top nav { order: 3; width: 100%; } }
+@media (max-width: 720px) {
+  .board { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .board > .tile { grid-area: auto !important; }
+  .center { grid-area: auto !important; grid-column: 1 / -1 !important; grid-row: 1 !important; grid-template-columns: 1fr 1fr; }
+  .mid { grid-column: 1 / -1; grid-row: 1; padding: 14px; }
+  .center img { height: 150px; }
+}
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">Connect</button>
+</header>
+<div class="wrap">
+  <div class="board" id="board"></div>
+  <aside class="side"><h3>Your Ticket</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(34) + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+const PATH = [[1,1],[1,2],[1,3],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1]];
+const SPACES = ['start', 0, 1, 2, 3, 4, 'timeout', 5, 6, 7, 8, 9];
+let pos = 0, sel = X.MARKETS[1], rolling = false, die = 1;
+const DIE = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+const hs = '01-cheer', is = '04-arms-crossed';
+function board(st) {
+  const tiles = SPACES.map((s, i) => {
+    const [r, c] = PATH[i], tok = pos === i ? '<span class="token" aria-label="Your token"></span>' : '';
+    const area = `grid-area:${r}/${c}`;
+    if (s === 'start') return `<div class="tile corner" style="${area}">${tok}START<small>roll to pick a market</small></div>`;
+    if (s === 'timeout') return `<div class="tile corner" style="${area};background:#c6a4ff">${tok}TIME OUT<small>land here, roll again</small></div>`;
+    const m = X.MARKETS[s], dim = st.filter !== 'ALL' && m.cat !== st.filter ? ' dim' : '', on = sel === m ? ' sel' : '';
+    return `<button class="tile${dim}${on}" style="${area};--cat:${X.CAT_COLOR[m.cat]}" data-space="${i}">${tok}<span class="t">${m.topic}</span><span class="q">${m.q}</span><span class="p"><span class="y">${m.yes}%</span><span class="n">${100 - m.yes}%</span></span></button>`;
+  }).join('');
+  const center = `<div class="center"><img class="l" src="${X.sticker('haiko', hs, 'left')}" style="${X.faceStyle('haiko', hs, 'left')}" alt="Haiko">
+    <div class="mid"><div class="dice"><span class="die" id="die">${DIE[die - 1]}</span><button class="roll" data-roll>Roll</button></div>
+      <h2>${sel.q}</h2><div style="font:700 12px var(--mono);color:var(--mute)">${sel.topic} · ends in ${sel.ends}</div>${X.bar(sel)}<div class="row">${X.pickBtn(sel,0)}${X.pickBtn(sel,1)}</div></div>
+    <img class="r" src="${X.sticker('iiena', is, 'right')}" style="${X.faceStyle('iiena', is, 'right')}" alt="Iiena"></div>`;
+  document.getElementById('board').innerHTML = tiles + center;
+}
+X.mount({ slip: '#slip', after: board });
+function land() {
+  const s = SPACES[pos];
+  if (typeof s === 'number') { sel = X.MARKETS[s]; X.render(); }
+  else if (s === 'timeout') { X.render(); X.toast('Time out. Roll again.'); }
+  else X.render();
+}
+function roll() {
+  if (rolling) return; rolling = true;
+  die = 1 + Math.floor(Math.random() * 6);
+  let steps = die;
+  const d = document.getElementById('die'); d.classList.add('spin');
+  const step = () => { pos = (pos + 1) % SPACES.length; X.render(); if (--steps > 0) setTimeout(step, 160); else { rolling = false; land(); } };
+  setTimeout(step, 300);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-roll]')) roll();
+  const t = e.target.closest('[data-space]'); if (t) { pos = +t.dataset.space; sel = X.MARKETS[SPACES[pos]]; X.render(); }
+});
+</script>
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HUNCH Brand Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  /* each theme only sets these tokens; every mockup and logo below reads them */
+  :root, [data-theme="arcade"] { --bg:#0c0b16; --panel:#15132a; --panel2:#1c1937; --line:#2c2850; --text:#f3f1ff; --muted:#8f8ab3; --yes:#2ee6a6; --no:#ff4d8d; --accent:#8b6bff; --sun:#ffd447; --ink:#0c0b16; --onyes:#0c0b16; }
+  [data-theme="court"]  { --bg:#0a1020; --panel:#111a30; --panel2:#18233f; --line:#25335a; --text:#f4f1ea; --muted:#8a97b5; --yes:#2ad4c9; --no:#ff5470; --accent:#ff8a3d; --sun:#ffc857; --ink:#0a1020; --onyes:#06201e; }
+  [data-theme="candy"]  { --bg:#150b22; --panel:#211235; --panel2:#2b1844; --line:#3d2660; --text:#fff4fb; --muted:#b39acb; --yes:#7cf5c9; --no:#ff5ea8; --accent:#c6a4ff; --sun:#fff36b; --ink:#150b22; --onyes:#10221b; }
+  [data-theme="paper"]  { --bg:#fff6e6; --panel:#ffffff; --panel2:#fff0d6; --line:#1a1530; --text:#1a1530; --muted:#6d6585; --yes:#00b874; --no:#ff3d6e; --accent:#3d5afe; --sun:#ffcc1f; --ink:#1a1530; --onyes:#ffffff; }
+  [data-theme="lime"]   { --bg:#07090c; --panel:#0f1318; --panel2:#151b22; --line:#232c36; --text:#eef6f2; --muted:#7f8d99; --yes:#c6ff3d; --no:#ff2fb3; --accent:#3de0ff; --sun:#c6ff3d; --ink:#07090c; --onyes:#101800; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Bricolage Grotesque", system-ui, sans-serif; transition: background .25s, color .25s; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: clamp(30px, 5vw, 52px); letter-spacing: -.035em; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 26px; max-width: 640px; }
+  h2 { font-size: 20px; margin: 34px 0 12px; letter-spacing: -.02em; }
+  h2 small { color: var(--muted); font-weight: 700; font-size: 13px; margin-left: 8px; }
+
+  /* pickers */
+  .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .theme { cursor: pointer; text-align: left; border: 2px solid transparent; border-radius: 16px; padding: 12px; color: inherit; font: inherit; }
+  .theme.on { border-color: var(--text); }
+  .theme b { display: block; font-size: 15px; }
+  .theme span { font-size: 12px; opacity: .75; }
+  .chips { display: flex; gap: 4px; margin-top: 10px; }
+  .chips i { width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 0 0 1px #0002; }
+
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .logo-opt { cursor: pointer; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 16px 12px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: inherit; font: inherit; }
+  .logo-opt.on { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .logo-opt { position: relative; }
+  .logo-opt svg { width: 84px; height: 84px; }
+  .new { position: absolute; top: 8px; left: 8px; font: 800 10px "JetBrains Mono", monospace; font-style: normal; background: var(--yes); color: var(--onyes); border-radius: 6px; padding: 2px 6px; }
+  .logo-opt b { font-size: 14px; }
+  .logo-opt span { font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* preview */
+  .preview { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+  .shell { background: var(--bg); border: 2px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 2px solid var(--line); }
+  .lockup { display: flex; align-items: center; gap: 9px; }
+  .lockup svg { width: 38px; height: 38px; }
+  .word { font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+  .bar .sp { flex: 1; }
+  .pill { font-weight: 800; font-size: 13px; border-radius: 12px; padding: 8px 12px; background: var(--panel2); border: 2px solid var(--line); }
+  .pill.hot { background: var(--no); color: #fff; border-color: transparent; box-shadow: 0 3px 0 #0005; }
+  .body { padding: 18px 16px; display: grid; gap: 14px; }
+  .hero-t { font-size: 30px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; margin: 0; }
+  .hero-t em { font-style: normal; color: var(--accent); }
+  .card { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 11px; }
+  .card-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
+  .sticker { background: var(--panel2); border-radius: 8px; padding: 3px 8px; }
+  .timer { color: var(--sun); }
+  .q { font-size: 19px; font-weight: 800; margin: 0; letter-spacing: -.02em; }
+  .names { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
+  .names .y { color: var(--yes); } .names .n { color: var(--no); }
+  .tug { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: var(--panel2); }
+  .tug .a { width: 58%; background: var(--yes); } .tug .b { flex: 1; background: var(--no); }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn { border: 0; border-radius: 13px; padding: 12px; font: 800 15px "Bricolage Grotesque", sans-serif; display: flex; justify-content: space-between; box-shadow: 0 4px 0 #0006; cursor: pointer; }
+  .btn.y { background: var(--yes); color: var(--onyes); } .btn.n { background: var(--no); color: #fff; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0006; }
+
+  /* the slip, as the share image would look */
+  .slip { aspect-ratio: 4 / 5; border-radius: 22px; padding: 18px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px;
+    background: repeating-linear-gradient(-45deg, #fff1 0 14px, transparent 14px 32px), linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000)); }
+  .slip-top { display: flex; justify-content: space-between; align-items: center; color: #fff; font-weight: 800; }
+  .slip-top .lockup svg { width: 30px; height: 30px; }
+  .slip-top .word { font-size: 18px; }
+  .ticket { flex: 1; background: var(--panel); color: var(--text); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--yes); }
+  .ticket .q { font-size: 22px; }
+  .side { align-self: flex-start; background: var(--yes); color: var(--onyes); font-weight: 800; border-radius: 10px; padding: 6px 12px; }
+  .tear { border-top: 2px dashed var(--line); margin: 4px -4px; }
+  .win small { display: block; color: var(--muted); font-size: 11px; font-weight: 800; }
+  .win b { font-size: 34px; color: var(--sun); }
+  [data-theme="paper"] .win b { color: #e0a800; }
+
+  .verdict { margin-top: 26px; background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+  .verdict b { color: var(--text); }
+  @media (max-width: 820px) { .preview { grid-template-columns: 1fr; } .slip { max-width: 380px; } }
+</style>
+</head>
+<body data-theme="arcade">
+<div class="wrap">
+  <h1>HUNCH brand lab</h1>
+  <p class="lede">Pick a color theme and a logo; everything below repaints live. The first theme is what the site uses today.</p>
+
+  <h2>Color themes <small>click one</small></h2>
+  <div class="themes" id="themes"></div>
+
+  <h2>Logo ideas <small>click one</small></h2>
+  <div class="logos" id="logos"></div>
+
+  <h2>How it looks <small id="combo"></small></h2>
+  <div class="preview">
+    <div class="shell">
+      <div class="bar">
+        <div class="lockup"><span class="mark"></span><span class="word">HUNCH</span></div>
+        <span class="sp"></span>
+        <span class="pill mono">$ 833</span>
+        <span class="pill hot">📊 Portfolio</span>
+      </div>
+      <div class="body">
+        <p class="hero-t">Pick a side. <em>The chain is the referee.</em></p>
+        <div class="card">
+          <div class="card-top"><span class="sticker">🏀 NBA</span><span class="timer mono">⏰ 4h 12m</span></div>
+          <p class="q">Trail Blazers at Knicks: who wins?</p>
+          <div class="names"><span class="y">Knicks 58%</span><span class="n">42% Trail Blazers</span></div>
+          <div class="tug"><div class="a"></div><div class="b"></div></div>
+          <div class="picks"><button class="btn y">Knicks <span class="mono">58%</span></button><button class="btn n">Blazers <span class="mono">42%</span></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="slip">
+      <div class="slip-top"><div class="lockup"><span class="mark"></span><span class="word">HUNCH</span></div><span>@primenic_eth</span></div>
+      <div class="ticket">
+        <span class="mono" style="font-size:11px;color:var(--muted)">NBA · OPEN</span>
+        <p class="q">Jalen Brunson: Points O/U 29.5</p>
+        <span class="side">Over 29.5 <span class="mono">@ 43%</span></span>
+        <div class="tear"></div>
+        <div class="win"><small class="mono">TO WIN</small><b class="mono">$10.74</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<script>
+const THEMES = [
+  { id: "arcade", name: "Midnight Arcade", note: "Today's look. Dark violet, mint vs hot pink.", sw: ["#0c0b16", "#2ee6a6", "#ff4d8d", "#8b6bff", "#ffd447"], bg: "#15132a", fg: "#f3f1ff" },
+  { id: "court",  name: "Court Night", note: "Navy arena + basketball orange. Most 'sports'.", sw: ["#0a1020", "#2ad4c9", "#ff5470", "#ff8a3d", "#ffc857"], bg: "#111a30", fg: "#f4f1ea" },
+  { id: "candy",  name: "Vapor Candy", note: "Grape night, mint, bubblegum. Most anime.", sw: ["#150b22", "#7cf5c9", "#ff5ea8", "#c6a4ff", "#fff36b"], bg: "#211235", fg: "#fff4fb" },
+  { id: "paper",  name: "Paper Pop", note: "Light cream + black ink outlines. Stands out on CT.", sw: ["#fff6e6", "#00b874", "#ff3d6e", "#3d5afe", "#ffcc1f"], bg: "#fff0d6", fg: "#1a1530" },
+  { id: "lime",   name: "Electric Lime", note: "Near-black, acid lime vs magenta. Loudest.", sw: ["#07090c", "#c6ff3d", "#ff2fb3", "#3de0ff", "#c6ff3d"], bg: "#0f1318", fg: "#eef6f2" },
+];
+
+// Logo marks: all colors come from the theme tokens, so each mark recolors with the theme.
+// 8-bit H: left leg lime, right leg magenta, bar white (arcade/anime feel)
+const pixelH = (() => {
+  const cells = [];
+  for (let r = 1; r <= 6; r++) { cells.push([1, r, "var(--yes)"], [2, r, "var(--yes)"], [5, r, "var(--no)"], [6, r, "var(--no)"]); }
+  cells.push([3, 3, "var(--text)"], [4, 3, "var(--text)"], [3, 4, "var(--text)"], [4, 4, "var(--text)"]);
+  return `<svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="26" fill="var(--ink)" stroke="var(--line)" stroke-width="4"/>${cells.map(([c, r, f]) => `<rect x="${12 + c * 12}" y="${12 + r * 12}" width="12" height="12" fill="${f}"/>`).join("")}</svg>`;
+})();
+
+const LOGOS = [
+  { id: "bolt", isNew: true, name: "Bolt H", note: "The bar is a lightning bolt: a hunch hits you. Lime on black reads like a charge.",
+    svg: `<svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="32" fill="var(--ink)" stroke="var(--line)" stroke-width="4"/><rect x="24" y="22" width="20" height="76" rx="7" fill="var(--text)"/><rect x="76" y="22" width="20" height="76" rx="7" fill="var(--text)"/><polygon points="48,48 72,48 62,58 82,58 46,86 56,68 38,68" fill="var(--yes)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></svg>` },
+  { id: "updown", isNew: true, name: "Up / Down H", note: "Left leg is an up arrow, right leg a down arrow. The whole product in one letter.",
+    svg: `<svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="32" fill="var(--ink)" stroke="var(--line)" stroke-width="4"/><polygon points="36,18 56,40 46,40 46,100 26,100 26,40 16,40" fill="var(--yes)"/><polygon points="84,102 104,80 94,80 94,20 74,20 74,80 64,80" fill="var(--no)"/><rect x="42" y="53" width="36" height="14" rx="7" fill="var(--text)"/></svg>` },
+  { id: "glitch", isNew: true, name: "Glitch H", note: "Chromatic split in magenta + cyan. Very CT, very 'online'.",
+    svg: `<svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="32" fill="var(--ink)" stroke="var(--line)" stroke-width="4"/><text x="55" y="86" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="76" fill="var(--no)">H</text><text x="65" y="86" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="76" fill="var(--accent)">H</text><text x="60" y="86" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="76" fill="var(--yes)">H</text><rect x="14" y="58" width="92" height="5" fill="var(--ink)"/></svg>` },
+  { id: "pixel", isNew: true, name: "Pixel H", note: "8-bit H, lime leg vs magenta leg. Arcade energy, crisp at tiny sizes.", svg: pixelH },
+  { id: "ticket", isNew: true, name: "Ticket H", note: "A bet ticket with notches, H stamped on it. Ties straight to the slips.",
+    svg: `<svg viewBox="0 0 120 120"><path d="M16 18h88a8 8 0 0 1 8 8v22a12 12 0 0 0 0 24v22a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V72a12 12 0 0 0 0-24V26a8 8 0 0 1 8-8z" fill="var(--yes)" stroke="var(--ink)" stroke-width="4"/><line x1="88" y1="26" x2="88" y2="94" stroke="var(--ink)" stroke-width="4" stroke-dasharray="6 6"/><text x="50" y="82" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="60" fill="var(--ink)">H</text><circle cx="100" cy="60" r="5" fill="var(--no)"/></svg>` },
+  { id: "hoop", isNew: true, name: "Hoop H", note: "A ball whose seams draw an H. Sports first, still reads as the letter.",
+    svg: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="var(--yes)" stroke="var(--ink)" stroke-width="5"/><path d="M40 10 Q26 60 40 110 M80 10 Q94 60 80 110 M8 60 H112" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="60" r="9" fill="var(--no)" stroke="var(--ink)" stroke-width="4"/></svg>` },
+  { id: "split", name: "Split H", note: "Two legs = two sides. YES leg, NO leg, one bar joins them.",
+    svg: `<svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="32" fill="var(--ink)" stroke="var(--line)" stroke-width="4"/><rect x="28" y="26" width="22" height="68" rx="8" fill="var(--yes)"/><rect x="70" y="26" width="22" height="68" rx="8" fill="var(--no)"/><rect x="38" y="50" width="44" height="20" rx="10" fill="var(--text)"/></svg>` },
+  { id: "rise", name: "Gut Chart", note: "The H's bar is a price line breaking upward: a hunch paying off.",
+    svg: `<svg viewBox="0 0 120 120"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--no)"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="32" fill="url(#g1)"/><rect x="26" y="26" width="16" height="68" rx="7" fill="#fff"/><rect x="78" y="26" width="16" height="68" rx="7" fill="#fff"/><polyline points="34,72 52,58 64,68 92,40" fill="none" stroke="var(--ink)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="34,72 52,58 64,68 92,40" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+  { id: "bubble", name: "Thought Bubble", note: "A hunch is a thought. Speech-bubble H with thinking dots.",
+    svg: `<svg viewBox="0 0 120 120"><path d="M28 10h64a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22H52l-16 14v-14h-8A22 22 0 0 1 6 72V32a22 22 0 0 1 22-22z" fill="var(--accent)"/><text x="60" y="72" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="56" fill="var(--ink)">H</text><circle cx="96" cy="104" r="7" fill="var(--sun)"/><circle cx="110" cy="114" r="4" fill="var(--sun)"/></svg>` },
+  { id: "coin", name: "Coin Flip", note: "A coin split YES/NO on the diagonal. Reads as 'pick a side' at a glance.",
+    svg: `<svg viewBox="0 0 120 120"><defs><clipPath id="c1"><circle cx="60" cy="60" r="52"/></clipPath></defs><g clip-path="url(#c1)"><rect width="120" height="120" fill="var(--no)"/><polygon points="0,0 120,0 0,120" fill="var(--yes)"/></g><circle cx="60" cy="60" r="52" fill="none" stroke="var(--ink)" stroke-width="6"/><circle cx="60" cy="60" r="34" fill="var(--ink)"/><text x="60" y="78" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" fill="var(--text)">H</text></svg>` },
+  { id: "sticker", name: "Sticker Spark", note: "Tilted sticker H with a spark: the 'I just know' moment. Most meme-able.",
+    svg: `<svg viewBox="0 0 120 120"><g transform="rotate(-8 60 60)"><rect x="12" y="16" width="96" height="88" rx="24" fill="var(--ink)"/><rect x="8" y="12" width="96" height="88" rx="24" fill="var(--sun)" stroke="var(--ink)" stroke-width="5"/><text x="56" y="80" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="62" fill="var(--ink)">H</text></g><path d="M100 6 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="var(--no)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>` },
+];
+
+// SVG presentation attributes ignore var(); move them into one style="" per element so marks follow the theme.
+for (const l of LOGOS) {
+  l.svg = l.svg.replace(/<(\w+)([^>]*)>/g, (tag, name, attrs) => {
+    const styles = [];
+    const rest = attrs.replace(/\s(fill|stroke|stop-color)="(var\([^)]+\))"/g, (_, k, v) => { styles.push(`${k}:${v}`); return ""; });
+    return styles.length ? `<${name}${rest.replace(/\/$/, "")} style="${styles.join(";")}"${rest.endsWith("/") ? "/" : ""}>` : tag;
+  });
+}
+
+let theme = "lime", logo = "bolt"; // opens on the new Electric Lime set
+
+function render() {
+  document.body.dataset.theme = theme;
+  document.getElementById("themes").innerHTML = THEMES.map((t) =>
+    `<button class="theme ${t.id === theme ? "on" : ""}" data-t="${t.id}" style="background:${t.bg};color:${t.fg}"><b>${t.name}</b><span>${t.note}</span><div class="chips">${t.sw.map((c) => `<i style="background:${c}"></i>`).join("")}</div></button>`).join("");
+  document.getElementById("logos").innerHTML = LOGOS.map((l) =>
+    `<button class="logo-opt ${l.id === logo ? "on" : ""}" data-l="${l.id}">${l.isNew ? "<i class=\"new\">NEW</i>" : ""}${l.svg}<b>${l.name}</b><span>${l.note}</span></button>`).join("");
+  const mark = LOGOS.find((l) => l.id === logo).svg;
+  document.querySelectorAll(".mark").forEach((m) => (m.innerHTML = mark));
+  const t = THEMES.find((x) => x.id === theme), l = LOGOS.find((x) => x.id === logo);
+  document.getElementById("combo").textContent = `${t.name} + ${l.name}`;
+  document.getElementById("verdict").innerHTML = `<b>My pick for Electric Lime:</b> Up / Down H. It says what HUNCH is (back it up or down) with no words, the lime and magenta legs match the YES/NO buttons, and it stays readable as a tiny tab icon. Runner-up: Bolt H if you want more energy, Pixel H if you want more arcade.`;
+  try { localStorage.setItem("hunch-lab-theme", theme); localStorage.setItem("hunch-lab-logo", logo); } catch {}
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-t]"), l = e.target.closest("[data-l]");
+  if (t) { theme = t.dataset.t; render(); }
+  if (l) { logo = l.dataset.l; render(); }
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 08 Street Mag</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #efeadf; --panel: #fffdf8; --panel2: #e6e0d2; --ink: #141414; --mute: #5f5a50; --line: #141414; --money: #141414; --you: #e8ff3a; --yes-d: #079068; --no-d: #d8216f; }
+body { background: var(--bg); }
+.top { display: flex; align-items: center; gap: 14px; padding: 12px 28px; background: var(--ink); color: var(--bg); }
+.brand { display: flex; gap: 10px; align-items: center; font: 26px Anton, sans-serif; letter-spacing: .04em; }
+.top nav { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { font: 15px Anton, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #9d968a; white-space: nowrap; padding: 4px 0; border-bottom: 3px solid transparent; }
+.top nav button.on { color: var(--you); border-color: var(--you); }
+.connect { margin-left: auto; padding: 8px 16px; background: var(--you); color: var(--ink); font: 16px Anton, sans-serif; letter-spacing: .08em; border-radius: 8px; white-space: nowrap; }
+.cover { position: relative; margin: 22px 28px 0; height: 430px; border-radius: 14px; overflow: hidden; background: var(--you); }
+.cover .mast { position: absolute; left: 24px; top: 8px; font: clamp(80px, 15vw, 210px)/.85 Anton, sans-serif; letter-spacing: -.01em; color: var(--ink); }
+.cover .issue { position: absolute; right: 24px; top: 20px; font: 700 13px var(--mono); text-align: right; }
+.cover img { position: absolute; bottom: -20px; height: 400px; z-index: 2; }
+.cover .h { right: 32%; } .cover .i { right: 4%; }
+.cover .story { position: absolute; left: 24px; bottom: 22px; width: min(420px, 46%); z-index: 3; background: var(--ink); color: var(--bg); padding: 16px; border-radius: 10px; transform: rotate(-1.5deg); display: grid; gap: 10px; }
+.cover .story h2 { margin: 0; font: 30px/1 Anton, sans-serif; text-transform: uppercase; }
+.cover .story .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tape { position: absolute; z-index: 4; width: 110px; height: 26px; background: rgba(255,255,255,.55); transform: rotate(-8deg); top: 14px; left: 48%; }
+.wrap { display: grid; grid-template-columns: 1fr 330px; gap: 26px; padding: 28px 28px 80px; }
+.grid { columns: 3 240px; column-gap: 18px; }
+.card { break-inside: avoid; margin-bottom: 18px; background: var(--panel); border-radius: 10px; padding: 16px; display: grid; gap: 10px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); transform: rotate(var(--rot)); transition: transform .2s; position: relative; }
+.card:hover { transform: rotate(0) scale(1.02); }
+.card .kick { font: 13px Anton, sans-serif; letter-spacing: .12em; color: var(--cat); -webkit-text-stroke: .3px var(--ink); }
+.card .q { font: 24px/1.02 Anton, sans-serif; text-transform: uppercase; }
+.card .num { font: 800 46px/.9 var(--mono); color: var(--yes-d); } .card .num.n { color: var(--no-d); }
+.card .num small { font: 700 12px var(--font); color: var(--mute); }
+.card .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card .stk { position: absolute; right: -8px; top: -14px; width: 62px; transform: rotate(10deg); }
+.hb { height: 8px; background: var(--panel2); }
+.pk { border-radius: 8px; box-shadow: none; } .pk-yes { color: var(--yes-d); background: #d9f6ea; } .pk-no { color: var(--no-d); background: #ffe1ee; }
+.pk-yes.picked { background: var(--yes-d); color: #fff; } .pk-no.picked { background: var(--no-d); color: #fff; }
+.side h3 { margin: 0 0 10px; font: 22px Anton, sans-serif; letter-spacing: .06em; }
+.slip-card { transform: rotate(1deg); box-shadow: 4px 6px 0 rgba(0,0,0,.15); }
+.slip-q { font: 22px/1.05 Anton, sans-serif; text-transform: uppercase; font-weight: 400; }
+.side-yes .slip-side { color: var(--yes-d); } .side-no .slip-side { color: var(--no-d); }
+.slip-lock { font: 20px Anton, sans-serif !important; letter-spacing: .1em; color: #fff !important; }
+.side-yes .slip-lock { background: var(--yes-d); } .side-no .slip-lock { background: var(--no-d); }
+.slip-say { background: var(--you); }
+.slip-amts button.on { background: var(--ink); color: var(--you); }
+.slip-stamp.win { color: var(--yes-d); border-color: var(--yes-d); }
+@media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; padding: 18px 16px 80px; } .cover { margin: 14px 16px 0; } .top { padding: 12px 16px; } }
+@media (max-width: 700px) { .cover .issue { display: none; } .cover { height: 520px; } .cover img { height: 260px; bottom: 150px; } .cover .h { right: 42%; } .cover .i { right: -4%; } .cover .story { width: auto; right: 16px; left: 16px; } .top nav { display: none; } .mnav { display: flex !important; } }
+.mnav { display: none; gap: 8px; overflow-x: auto; padding: 14px 16px 0; scrollbar-width: none; }
+.mnav button { font: 15px Anton, sans-serif; letter-spacing: .06em; padding: 6px 12px; border-radius: 8px; background: var(--panel2); white-space: nowrap; }
+.mnav button.on { background: var(--ink); color: var(--you); }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">CONNECT</button>
+</header>
+<section class="cover">
+  <div class="mast">HUNCH</div>
+  <div class="issue">ISSUE 01<br>NOV 2026<br>YES / NO / NOW</div>
+  <span class="tape"></span>
+  <img class="h" src="../../public/mascots/haiko.png" alt="Haiko">
+  <img class="i" src="../../public/mascots/iiena.png" alt="Iiena">
+  <div class="story" id="story"></div>
+</section>
+<nav class="mnav" id="mnav"></nav>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <aside class="side"><h3>YOUR SLIP</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(30, '#2a2a2a') + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+document.getElementById('mnav').innerHTML = X.filters();
+const feat = X.MARKETS.find(m => m.key === 'subs');
+const rots = [-1.2, .8, -.4, 1.4, -.9, .5, -1.6, 1, -.3, .7];
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: (m, i) => {
+    const fav = m.yes >= 50;
+    return `<article class="card" style="--rot:${rots[i % 10]}deg;--cat:${X.CAT_COLOR[m.cat]}">
+    ${i % 3 === 0 ? `<img class="stk" src="${X.sticker(fav ? 'haiko' : 'iiena', fav ? '03-point-wink' : '08-shrug-told-you')}" alt="">` : ''}
+    <span class="kick">${m.topic.toUpperCase()} / ${m.ends}</span>
+    <div class="q">${m.q}</div>
+    <div class="num ${fav ? '' : 'n'}">${fav ? m.yes : 100 - m.yes}%<small> say ${fav ? m.sides[0] : m.sides[1]}</small></div>
+    ${X.bar(m)}<div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`;
+  },
+  after() { document.getElementById('story').innerHTML = `<span style="font:700 12px var(--mono);color:var(--you)">COVER STORY</span><h2>${feat.q}</h2>${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`; }
+});
+</script>
+</body></html>

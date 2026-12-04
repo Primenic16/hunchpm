@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 18 Race Track</title>
+<link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #17181c; --panel: #212329; --panel2: #2d3038; --ink: #f4f4f6; --mute: #9497a3; --line: rgba(255,255,255,.08); --you: #ffcf33; --money: #ffcf33; }
+body { background: var(--bg); }
+.race { font-family: 'Racing Sans One', sans-serif; }
+.top { display: flex; align-items: center; gap: 14px; padding: 14px 28px; }
+.brand { display: flex; gap: 10px; align-items: center; font: 30px 'Racing Sans One', sans-serif; font-style: italic; }
+.top nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { font: 17px 'Racing Sans One', sans-serif; padding: 4px 12px; border-radius: 8px; color: var(--mute); white-space: nowrap; }
+.top nav button.on { background: var(--you); color: #111; }
+.connect { margin-left: auto; font: 17px 'Racing Sans One', sans-serif; padding: 7px 16px; border-radius: 10px; background: var(--ink); color: #111; white-space: nowrap; }
+.grid-hero { position: relative; margin: 6px 28px 0; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #2b2e36, #1b1c21); display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: end; min-height: 330px; }
+.grid-hero::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 22px; background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 22px 22px; opacity: .9; }
+.grid-hero img { height: 300px; object-fit: contain; object-position: bottom; }
+.grid-hero .l { justify-self: end; } .grid-hero .r { justify-self: start; }
+.feat { align-self: center; display: grid; gap: 12px; padding: 40px 8px 20px; text-align: center; }
+.feat .lbl { font: 18px 'Racing Sans One', sans-serif; color: var(--you); letter-spacing: .06em; }
+.feat h1 { margin: 0; font-size: 26px; line-height: 1.15; }
+.feat .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wrap { display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 24px 28px 80px; }
+.bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.bar-top h3, .side h3 { margin: 0; font: 26px 'Racing Sans One', sans-serif; font-style: italic; }
+.replay { font: 16px 'Racing Sans One', sans-serif; padding: 6px 14px; border-radius: 10px; background: var(--panel2); }
+.grid { display: grid; gap: 12px; }
+.heat { background: var(--panel); border-radius: 16px; padding: 14px 16px; display: grid; gap: 10px; }
+.heat .hd { display: flex; justify-content: space-between; gap: 10px; font: 700 12px var(--mono); color: var(--mute); }
+.heat .q { font-weight: 800; font-size: 16px; line-height: 1.2; }
+.lanes { display: grid; gap: 6px; }
+.lane { position: relative; height: 34px; border-radius: 8px; background: repeating-linear-gradient(90deg, #2b2e36 0 40px, #30333c 40px 80px); overflow: hidden; }
+.lane::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 12px; background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 12px 12px; }
+.lane .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+.lane.y .fill { background: linear-gradient(90deg, transparent, rgba(124,245,201,.55)); } .lane.n .fill { background: linear-gradient(90deg, transparent, rgba(255,94,168,.55)); }
+.lane .car { position: absolute; top: 4px; left: 0; height: 26px; padding: 0 10px; border-radius: 8px; display: flex; align-items: center; gap: 6px; font: 800 13px var(--mono); color: #111; transition: left 1.2s cubic-bezier(.2,.8,.2,1); white-space: nowrap; transform: translateX(-100%); }
+.lane.y .car { background: var(--yes); } .lane.n .car { background: var(--no); }
+.heat .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.slip-lock { font-family: 'Racing Sans One', sans-serif !important; font-size: 20px !important; }
+@media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; padding: 16px 16px 80px; } .grid-hero { margin: 6px 16px 0; } .top { flex-wrap: wrap; padding: 12px 16px; } .top nav { order: 3; width: 100%; } }
+@media (max-width: 700px) { .grid-hero { grid-template-columns: 1fr 1fr; } .feat { grid-column: 1 / -1; grid-row: 1; padding: 36px 14px 6px; } .grid-hero img { height: 180px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">CONNECT</button>
+</header>
+<section class="grid-hero">
+  <img class="l" id="hImg" alt="Haiko">
+  <div class="feat" id="feat"></div>
+  <img class="r" id="iImg" alt="Iiena">
+</section>
+<div class="wrap">
+  <div><div class="bar-top"><h3>Today's heats</h3><button class="replay" data-replay>Replay start</button></div><div class="grid" id="grid"></div></div>
+  <aside class="side"><h3 style="margin-bottom:10px">Pit wall</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(32) + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+const hI = document.getElementById('hImg'), iI = document.getElementById('iImg');
+hI.src = X.sticker('haiko', '21-determined', 'left'); hI.style.cssText = X.faceStyle('haiko', '21-determined', 'left');
+iI.src = X.sticker('iiena', '01-smirk', 'right'); iI.style.cssText = X.faceStyle('iiena', '01-smirk', 'right');
+const feat = X.MARKETS.find(m => m.key === 'tps');
+let first = true;
+const lane = (cls, name, p) => `<div class="lane ${cls}"><div class="fill" data-w="${p}"></div><div class="car" data-w="${p}">${name} ${p}%</div></div>`;
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="heat"><div class="hd"><span>${m.topic.toUpperCase()}</span><span>FINISH IN ${m.ends.toUpperCase()} · ${m.bettors} IN</span></div><div class="q">${m.q}</div>
+    <div class="lanes">${lane('y', m.sides[0], m.yes)}${lane('n', m.sides[1], 100 - m.yes)}</div><div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`,
+  after() {
+    document.getElementById('feat').innerHTML = `<span class="lbl">MAIN RACE · ${feat.ends} TO THE FLAG</span><h1>${feat.q}</h1><div class="lanes">${lane('y', feat.sides[0], feat.yes)}${lane('n', feat.sides[1], 100 - feat.yes)}</div><div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+    go(false);
+  }
+});
+function go(fromZero) {
+  const els = document.querySelectorAll('[data-w]');
+  const set = () => els.forEach(e => { const p = +e.dataset.w; e.classList.contains('car') ? (e.style.left = 'max(' + p + '%, 130px)') : (e.style.width = 'max(' + p + '%, 130px)'); });
+  if (first || fromZero) { first = false; els.forEach(e => { e.classList.contains('car') ? (e.style.left = '0') : (e.style.width = '0'); }); requestAnimationFrame(() => requestAnimationFrame(set)); }
+  else { els.forEach(e => { e.style.transition = 'none'; }); set(); requestAnimationFrame(() => els.forEach(e => { e.style.transition = ''; })); }
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-replay]')) go(true); });
+</script>
+</body></html>

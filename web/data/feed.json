@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "ch-113450846359697-itGWs4jjuE3sTxapjKPGbEn31zgvQFgVJhCV4Nq7SA9",
+      "kind": "accept",
+      "wallet": "itGWs4jjuE3sTxapjKPGbEn31zgvQFgVJhCV4Nq7SA9",
+      "pda": "G8AKPbUMLiyvZ5N11zx86BPEFPR8jJVwowHo2eWwRHgU",
+      "q": "Agave ships a new GitHub release by Nov 28?",
+      "side": "no",
+      "usdc": 2,
+      "challengeId": "113450846359697",
+      "sig": "5cSAVRfHqoUxaEyuACWhRWEe1vi6sDzSnQn2fqTeEN3RWyJvCJ5ZBSxZtbcpBrHTeA78pLkEAViwRaZj8a23Ygvo",
+      "vs": "9upJ…",
+      "at": 1795318262429
+    },
+    {
+      "id": "ch-113450846359697-9upJqFvZX29oPET3S1Ni8gz7DgQzmM2AXcMC3df7kXec",
+      "kind": "challenge",
+      "wallet": "9upJqFvZX29oPET3S1Ni8gz7DgQzmM2AXcMC3df7kXec",
+      "pda": "G8AKPbUMLiyvZ5N11zx86BPEFPR8jJVwowHo2eWwRHgU",
+      "q": "Agave ships a new GitHub release by Nov 28?",
+      "side": "yes",
+      "usdc": 2,
+      "challengeId": "113450846359697",
+      "sig": "4D9jABpxSFXosvur8f7PydxEDioY9aPELh3JvHNoT2RNM9XN1CQdyF3NwBXmwg1LB4Ep2HrSgshujowgBHB9uwsw",
+      "vs": "itGW…",
+      "at": 1795318260477
+    }
+  ]
+}

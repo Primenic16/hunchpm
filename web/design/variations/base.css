@@ -1,0 +1,75 @@
+/* Shared defaults for every variation. Each page sets the tokens and adds its own look. */
+:root {
+  --bg: #150b22; --panel: #211235; --panel2: #2b1844; --ink: #f6f0ff; --mute: #b9a8d6; --line: rgba(255,255,255,.1);
+  --yes: #7cf5c9; --no: #ff5ea8; --you: #c6a4ff; --money: #fff36b; --yes-ink: #06281d; --no-ink: #3a0620;
+  --r: 16px; --rb: 12px; --font: 'Bricolage Grotesque', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+img { max-width: 100%; display: block; }
+b, .num { font-variant-numeric: tabular-nums; }
+
+/* health bar */
+.hb { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--line); gap: 2px; }
+.hb-y { background: var(--yes); } .hb-n { background: var(--no); }
+
+/* pick buttons */
+.pk { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--rb); font-weight: 700; transition: transform .08s, box-shadow .08s, filter .15s; min-width: 0; }
+.pk span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk b { font-family: var(--mono); }
+.pk-yes { background: color-mix(in srgb, var(--yes) 16%, transparent); color: var(--yes); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--yes) 55%, transparent); }
+.pk-no { background: color-mix(in srgb, var(--no) 16%, transparent); color: var(--no); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--no) 55%, transparent); }
+.pk:hover { filter: brightness(1.15); }
+.pk:active { transform: translateY(1px); }
+.pk-yes.picked { background: var(--yes); color: var(--yes-ink); }
+.pk-no.picked { background: var(--no); color: var(--no-ink); }
+
+/* slip */
+.slip-empty { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r); background: var(--panel); color: var(--mute); }
+.slip-empty .slip-img { width: 84px; flex: none; }
+.slip-empty p { margin: 0; font-weight: 700; color: var(--ink); }
+.slip-empty small { font-weight: 500; color: var(--mute); }
+.slip-card { position: relative; border-radius: var(--r); background: var(--panel); overflow: hidden; }
+.slip-art { position: relative; display: flex; align-items: flex-end; gap: 10px; padding: 12px 14px 0; background: linear-gradient(180deg, color-mix(in srgb, var(--yes) 22%, transparent), transparent); }
+.slip-art.who-iiena { background: linear-gradient(180deg, color-mix(in srgb, var(--no) 24%, transparent), transparent); }
+.slip-art .slip-img { width: 118px; flex: none; animation: pop .35s cubic-bezier(.2,1.6,.4,1); }
+.slip-say { margin-bottom: 14px; padding: 8px 10px; border-radius: 12px; background: var(--bg); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.slip-reroll { position: absolute; top: 8px; right: 10px; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: var(--bg); color: var(--mute); }
+.slip-body { padding: 12px 14px 14px; display: grid; gap: 8px; position: relative; }
+.slip-meta { font-size: 12px; color: var(--mute); font-weight: 600; }
+.slip-q { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.slip-side { font-weight: 800; font-size: 15px; }
+.side-yes .slip-side { color: var(--yes); } .side-no .slip-side { color: var(--no); }
+.slip-side b { font-family: var(--mono); }
+.slip-amts { display: flex; gap: 6px; }
+.slip-amts button { flex: 1; padding: 8px 0; border-radius: 10px; background: var(--panel2); font-family: var(--mono); font-weight: 700; }
+.slip-amts button.on { background: var(--you); color: #1a0d2e; }
+.slip-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--mute); }
+.slip-row b { font-family: var(--mono); color: var(--ink); }
+.slip-win b { color: var(--money); font-size: 20px; }
+.slip-lock { padding: 13px; border-radius: var(--rb); background: var(--you); color: #1a0d2e; font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 color-mix(in srgb, var(--you) 55%, #000); }
+.side-yes .slip-lock { background: var(--yes); color: var(--yes-ink); box-shadow: 0 3px 0 color-mix(in srgb, var(--yes) 50%, #000); }
+.side-no .slip-lock { background: var(--no); color: var(--no-ink); box-shadow: 0 3px 0 color-mix(in srgb, var(--no) 50%, #000); }
+.slip-lock:active { transform: translateY(2px); box-shadow: none; }
+.slip-clear { padding: 8px; color: var(--mute); font-size: 13px; font-weight: 700; }
+.slip-res { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
+.slip-res button { padding: 6px 12px; border-radius: 999px; background: var(--panel2); font-weight: 700; }
+.slip-res button.on { background: var(--ink); color: var(--bg); }
+.slip-stamp { position: absolute; right: 14px; top: 46px; transform: rotate(-12deg); border: 3px solid var(--money); color: var(--money); font-family: var(--mono); font-weight: 800; padding: 2px 8px; border-radius: 8px; opacity: .9; animation: stamp .3s ease-out; }
+.slip-stamp.loss { border-color: var(--no); color: var(--no); }
+.slip-stamp.win { border-color: var(--yes); color: var(--yes); }
+.slip-tog { display: flex; gap: 4px; margin-top: 8px; padding: 4px; border-radius: 999px; background: var(--panel); }
+.slip-tog button { flex: 1; padding: 6px 0; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--mute); }
+.slip-tog button.on { background: var(--panel2); color: var(--ink); }
+.empty { color: var(--mute); }
+
+#hx-toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; z-index: 99; background: #0d0716; color: #fff; padding: 10px 16px; border-radius: 999px; font: 700 14px var(--font); box-shadow: 0 8px 30px rgba(0,0,0,.4); transition: .25s; max-width: calc(100vw - 32px); text-align: center; }
+#hx-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.back { position: fixed; left: 12px; bottom: 12px; z-index: 50; font: 700 12px var(--font); padding: 6px 10px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; text-decoration: none; }
+
+@keyframes pop { from { transform: scale(.6) translateY(10px); opacity: 0; } }
+@keyframes stamp { from { transform: rotate(-12deg) scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

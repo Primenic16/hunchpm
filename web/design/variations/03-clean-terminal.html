@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 03 Clean Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #0a0b0e; --panel: #121419; --panel2: #1b1e25; --ink: #e8ebf1; --mute: #7d8594; --line: #1f232b; --font: Inter, system-ui, sans-serif; --r: 10px; --rb: 8px; }
+.top { display: flex; align-items: center; gap: 18px; height: 52px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; gap: 8px; align-items: center; font-weight: 700; letter-spacing: .02em; }
+.top nav { display: flex; gap: 2px; }
+.top nav button { padding: 6px 10px; border-radius: 6px; color: var(--mute); font-size: 13px; font-weight: 600; }
+.top nav button.on { color: var(--ink); background: var(--panel2); }
+.top .sp { flex: 1; }
+.stat { font: 500 12px var(--mono); color: var(--mute); } .stat b { color: var(--ink); }
+.connect { padding: 7px 12px; border-radius: 6px; background: var(--yes); color: #04251a; font-weight: 700; font-size: 13px; }
+.wrap { display: grid; grid-template-columns: 1fr 320px; min-height: calc(100vh - 52px); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mute); padding: 12px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); }
+td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:hover td { background: #0f1115; }
+.mk { display: flex; gap: 10px; align-items: center; }
+.mk i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.mk .t { font-weight: 600; } .mk small { display: block; color: var(--mute); font-size: 12px; margin-top: 2px; }
+td.n { font-family: var(--mono); color: var(--mute); white-space: nowrap; }
+.prob { width: 150px; } .prob .hb { height: 4px; } .prob b { font: 700 13px var(--mono); display: block; margin-bottom: 4px; color: var(--yes); }
+.pk { padding: 6px 10px; font-size: 13px; border-radius: 6px; min-width: 92px; }
+.side { border-left: 1px solid var(--line); padding: 16px; }
+.side h3 { margin: 0 0 12px; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
+.slip-art .slip-img { width: 72px; } .slip-say { font-size: 12px; }
+.slip-q { font-size: 15px; }
+.hide-s { }
+@media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 1px solid var(--line); } .stat { display: none; } }
+@media (max-width: 700px) { .hide-s { display: none; } .top nav { overflow-x: auto; max-width: 52vw; scrollbar-width: none; } td, th { padding: 10px 8px; } .prob { width: 70px; } .pk { min-width: 0; } .pk span { display: none; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <span class="sp"></span>
+  <span class="stat">24h vol <b>65,620</b></span><span class="stat">open <b>10</b></span>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">Connect</button>
+</header>
+<div class="wrap">
+  <main><table><thead><tr><th>Market</th><th>Chance</th><th>Buy</th><th class="hide-s">Vol</th><th class="hide-s">Ends</th></tr></thead><tbody id="grid"></tbody></table></main>
+  <aside class="side"><h3>Order ticket</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(24, '#15181e') + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<tr>
+    <td><div class="mk"><i style="background:${X.CAT_COLOR[m.cat]}"></i><div><div class="t">${m.q}</div><small>${m.topic} · ${m.bettors} traders</small></div></div></td>
+    <td class="prob"><b>${m.yes}%</b>${X.bar(m)}</td>
+    <td><div style="display:flex;gap:6px">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></td>
+    <td class="n hide-s">${X.money(m.vol)}</td><td class="n hide-s">${m.ends}</td></tr>`
+});
+</script>
+</body></html>

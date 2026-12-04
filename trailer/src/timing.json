@@ -1,0 +1,204 @@
+{
+ "fps": 30,
+ "total": 1499,
+ "lines": [
+  {
+   "id": "t01",
+   "speaker": "haiko",
+   "text": "Hi! I'm Haiko.",
+   "scene": 1,
+   "start": 48,
+   "dur": 48,
+   "audio": false
+  },
+  {
+   "id": "t02",
+   "speaker": "iiena",
+   "text": "And I'm Iiena. She says yes to everything.",
+   "scene": 1,
+   "start": 103,
+   "dur": 97,
+   "audio": false
+  },
+  {
+   "id": "t03",
+   "speaker": "haiko",
+   "text": "Every market on Hunch is one simple question.",
+   "scene": 2,
+   "start": 218,
+   "dur": 97,
+   "audio": false
+  },
+  {
+   "id": "t04",
+   "speaker": "iiena",
+   "text": "You pick yes, or you pick no. That's it.",
+   "scene": 2,
+   "start": 323,
+   "dur": 107,
+   "audio": false
+  },
+  {
+   "id": "h01",
+   "speaker": "haiko",
+   "text": "And we're your AI agents. We help before every bet.",
+   "scene": 6,
+   "start": 448,
+   "dur": 117,
+   "audio": false
+  },
+  {
+   "id": "h02",
+   "speaker": "iiena",
+   "text": "Lineups, injuries, odds moves. Know before you bet.",
+   "scene": 6,
+   "start": 573,
+   "dur": 97,
+   "audio": false
+  },
+  {
+   "id": "t05",
+   "speaker": "haiko",
+   "text": "The odds are real. They move with every bet, right on Solana.",
+   "scene": 3,
+   "start": 688,
+   "dur": 137,
+   "audio": false
+  },
+  {
+   "id": "t06",
+   "speaker": "iiena",
+   "text": "And a robot ref settles it. No arguing. Not even with me.",
+   "scene": 3,
+   "start": 832,
+   "dur": 137,
+   "audio": false
+  },
+  {
+   "id": "t07",
+   "speaker": "haiko",
+   "text": "Stack your picks into a combo.",
+   "scene": 4,
+   "start": 987,
+   "dur": 77,
+   "audio": false
+  },
+  {
+   "id": "t08",
+   "speaker": "iiena",
+   "text": "Then post your slip, so everyone knows who called it.",
+   "scene": 4,
+   "start": 1072,
+   "dur": 117,
+   "audio": false
+  },
+  {
+   "id": "t09",
+   "speaker": "haiko",
+   "text": "It's free to play on devnet, right now!",
+   "scene": 5,
+   "start": 1207,
+   "dur": 97,
+   "audio": false
+  },
+  {
+   "id": "t10",
+   "speaker": "iiena",
+   "text": "So. Are you a yes, or a no?",
+   "scene": 5,
+   "start": 1312,
+   "dur": 97,
+   "audio": false
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "from": 0,
+   "to": 208
+  },
+  {
+   "scene": 2,
+   "from": 208,
+   "to": 438
+  },
+  {
+   "scene": 6,
+   "from": 438,
+   "to": 678
+  },
+  {
+   "scene": 3,
+   "from": 678,
+   "to": 977
+  },
+  {
+   "scene": 4,
+   "from": 977,
+   "to": 1197
+  },
+  {
+   "scene": 5,
+   "from": 1197,
+   "to": 1499
+  }
+ ],
+ "music": true,
+ "sfx": [
+  {
+   "at": 0,
+   "file": "pop",
+   "vol": 0.5
+  },
+  {
+   "at": 202,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 432,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 672,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 971,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 1191,
+   "file": "whoosh",
+   "vol": 0.55
+  },
+  {
+   "at": 42,
+   "file": "pop",
+   "vol": 0.45
+  },
+  {
+   "at": 97,
+   "file": "pop",
+   "vol": 0.45
+  },
+  {
+   "at": 836,
+   "file": "stamp",
+   "vol": 0.6
+  },
+  {
+   "at": 1078,
+   "file": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": 1419,
+   "file": "chime",
+   "vol": 0.55
+  }
+ ]
+}

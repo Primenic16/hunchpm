@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 05 Swipe Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+body { min-height: 100vh; background: linear-gradient(90deg, rgba(124,245,201,.12), transparent 30%, transparent 70%, rgba(255,94,168,.14)), var(--bg); }
+.top { display: flex; align-items: center; gap: 12px; padding: 14px 24px; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 20px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 auto; }
+.chips button { padding: 7px 13px; border-radius: 999px; background: var(--panel); font-weight: 700; font-size: 13px; color: var(--mute); white-space: nowrap; }
+.chips button.on { background: var(--ink); color: var(--bg); }
+.connect { padding: 9px 14px; border-radius: 12px; background: var(--you); color: #1a0d2e; font-weight: 800; white-space: nowrap; }
+.stage { display: grid; grid-template-columns: 1fr minmax(300px, 420px) 1fr; gap: 20px; align-items: end; padding: 10px 24px 90px; }
+.corner { align-self: end; display: grid; justify-items: center; gap: 8px; color: var(--mute); font-weight: 700; text-align: center; }
+.corner img { width: min(260px, 100%); transition: transform .2s; }
+.corner.l img { transform-origin: bottom left; } .corner.r img { transform-origin: bottom right; }
+.corner.hot img { transform: scale(1.08) rotate(-2deg); }
+.corner .who { font-size: 14px; } .corner.l .who { color: var(--yes); } .corner.r .who { color: var(--no); }
+.deck { position: relative; height: 480px; }
+.dcard { position: absolute; inset: 0; border-radius: 26px; background: var(--panel); padding: 22px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.45); transition: transform .35s cubic-bezier(.3,.7,.3,1), opacity .35s; border-top: 6px solid var(--cat); }
+.dcard.behind { transform: translateY(16px) scale(.95); opacity: .55; filter: blur(.5px); }
+.dcard.behind2 { transform: translateY(30px) scale(.9); opacity: .25; }
+.dcard.fly-yes { transform: translateX(140%) rotate(18deg); opacity: 0; }
+.dcard.fly-no { transform: translateX(-140%) rotate(-18deg); opacity: 0; }
+.dcard.fly-skip { transform: translateY(-120%); opacity: 0; }
+.dcard .meta { display: flex; justify-content: space-between; font: 700 12px var(--mono); color: var(--mute); }
+.dcard h1 { margin: 0; font-size: 28px; line-height: 1.1; }
+.dcard .big { display: flex; justify-content: space-between; align-items: end; font: 800 44px var(--mono); }
+.dcard .big .y { color: var(--yes); } .dcard .big .n { color: var(--no); }
+.dcard .big small { display: block; font: 700 13px var(--font); color: var(--mute); }
+.dcard .hb { height: 16px; }
+.acts { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; }
+.acts .pk { padding: 16px; font-size: 17px; border-radius: 18px; justify-content: center; }
+.skip { width: 54px; border-radius: 18px; background: var(--panel2); color: var(--mute); font-weight: 800; }
+.hint { text-align: center; color: var(--mute); font-size: 13px; margin-top: 10px; }
+.slipbox { position: fixed; right: 20px; bottom: 20px; width: 330px; z-index: 10; }
+.done { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--mute); }
+.done button { margin-top: 10px; padding: 10px 16px; border-radius: 12px; background: var(--you); color: #1a0d2e; font-weight: 800; }
+@media (max-width: 1100px) { .slipbox { position: static; width: auto; margin: 0 24px 80px; } }
+@media (max-width: 760px) { .stage > * { min-width: 0; } .stage { grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 10px 16px 20px; } .mid { grid-column: 1 / -1; grid-row: 1; } .deck { height: 440px; } .corner img { width: 150px; } .top { flex-wrap: wrap; padding: 12px 16px; } .chips { order: 3; width: 100%; margin: 0; } .slipbox { margin: 0 16px 80px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav class="chips" id="chips"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">Connect</button>
+</header>
+<section class="stage">
+  <div class="corner l" id="cl"><img id="ch" src="../../public/mascots/stickers-hd/haiko/haiko-21-determined.webp" alt="Haiko"><span class="who">Haiko says YES →</span></div>
+  <div class="mid"><div class="deck" id="deck"></div><div class="hint">Arrow keys work too: ← NO · ↓ skip · → YES</div></div>
+  <div class="corner r" id="cr"><img id="ci" src="../../public/mascots/stickers-hd/iiena-left/iiena-04-arms-crossed.webp" alt="Iiena"><span class="who">← Iiena says NO</span></div>
+</section>
+<div class="slipbox" id="slip"></div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(30) + 'HUNCH';
+document.getElementById('chips').innerHTML = X.filters();
+document.getElementById('ch').style.cssText = X.faceStyle('haiko', '21-determined', 'left');
+document.getElementById('ci').style.cssText = X.faceStyle('iiena', '04-arms-crossed', 'right');
+let idx = 0, lastFilter = 'ALL', busy = false;
+const list = () => X.MARKETS.filter(m => X.state.filter === 'ALL' || m.cat === X.state.filter);
+function card(m, cls) {
+  return `<article class="dcard ${cls}" style="--cat:${X.CAT_COLOR[m.cat]}">
+    <div class="meta"><span>${m.topic.toUpperCase()}</span><span>${m.ends} left</span></div>
+    <h1>${m.q}</h1><div></div>
+    <div><div class="big"><span class="y"><small>${m.sides[0]}</small>${m.yes}%</span><span class="n" style="text-align:right"><small>${m.sides[1]}</small>${100-m.yes}%</span></div>${X.bar(m)}</div>
+    ${cls ? '' : `<div class="acts">${X.pickBtn(m,1,`← ${m.sides[1]}`)}<button class="skip" data-skip title="Skip">↓</button>${X.pickBtn(m,0,`${m.sides[0]} →`)}</div>`}
+  </article>`;
+}
+function drawDeck() {
+  if (X.state.filter !== lastFilter) { idx = 0; lastFilter = X.state.filter; }
+  const L = list(), d = document.getElementById('deck');
+  if (idx >= L.length) { d.innerHTML = `<div class="done"><div><b style="color:var(--ink);font-size:20px">That's every card.</b><br>Your picks are on the slip.<br><button data-restart>Shuffle again</button></div></div>`; return; }
+  d.innerHTML = [2, 1, 0].map(o => L[idx + o] ? card(L[idx + o], o === 2 ? 'behind2' : o === 1 ? 'behind' : '') : '').join('');
+}
+function fly(kind) {
+  if (busy) return; busy = true;
+  const top = document.querySelector('.dcard:not(.behind):not(.behind2)');
+  if (top) top.classList.add('fly-' + kind);
+  setTimeout(() => { idx++; busy = false; drawDeck(); }, 330);
+}
+X.mount({ slip: '#slip', after: drawDeck, onPick: st => fly(st.pick.side ? 'no' : 'yes') });
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-skip]')) fly('skip');
+  if (e.target.closest('[data-restart]')) { idx = 0; drawDeck(); }
+});
+document.addEventListener('keydown', e => {
+  const m = list()[idx]; if (!m || busy) return;
+  if (e.key === 'ArrowRight') document.querySelector(`[data-pick="${m.key}|0"]`)?.click();
+  if (e.key === 'ArrowLeft') document.querySelector(`[data-pick="${m.key}|1"]`)?.click();
+  if (e.key === 'ArrowDown') fly('skip');
+});
+document.addEventListener('mouseover', e => {
+  const p = e.target.closest('.dcard .pk');
+  document.getElementById('cl').classList.toggle('hot', !!p && p.classList.contains('pk-yes'));
+  document.getElementById('cr').classList.toggle('hot', !!p && p.classList.contains('pk-no'));
+});
+</script>
+</body></html>

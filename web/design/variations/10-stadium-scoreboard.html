@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 10 Stadium Scoreboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #07070a; --panel: #111117; --panel2: #1c1c25; --ink: #f4f4f6; --mute: #8a8a99; --led: #ffb21a; --line: #22222c; }
+body { background: radial-gradient(1000px 400px at 50% 0%, rgba(255,178,26,.12), transparent 70%), var(--bg); }
+.top { display: flex; align-items: center; gap: 14px; padding: 14px 28px; }
+.brand { display: flex; gap: 10px; align-items: center; font: 32px 'Bebas Neue', sans-serif; letter-spacing: .06em; }
+.top nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { font: 20px 'Bebas Neue', sans-serif; letter-spacing: .08em; padding: 4px 12px; border-radius: 8px; color: var(--mute); white-space: nowrap; }
+.top nav button.on { background: var(--led); color: #000; }
+.connect { margin-left: auto; font: 20px 'Bebas Neue', sans-serif; letter-spacing: .08em; padding: 6px 16px; border-radius: 10px; background: var(--ink); color: #000; white-space: nowrap; }
+.jumbo { margin: 8px 28px 0; border-radius: 20px; padding: 14px; background: #15151c; box-shadow: inset 0 0 0 2px #2a2a35, 0 30px 80px rgba(0,0,0,.6); }
+.screen { position: relative; border-radius: 12px; overflow: hidden; background: #000; display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: end; min-height: 330px; }
+.screen::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.35) 30%, transparent 31%); background-size: 4px 4px; pointer-events: none; }
+.screen img { height: 320px; object-fit: contain; object-position: bottom; }
+.screen .l { justify-self: start; } .screen .r { justify-self: end; }
+.board { align-self: center; text-align: center; display: grid; gap: 8px; padding: 18px 0; z-index: 2; }
+.board .lbl { font: 18px 'Bebas Neue', sans-serif; letter-spacing: .3em; color: var(--led); }
+.board .teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.board .tm { font: 30px/1 'Bebas Neue', sans-serif; letter-spacing: .04em; }
+.board .sc { font: 800 74px/1 var(--mono); letter-spacing: -.04em; text-shadow: 0 0 18px currentColor; }
+.board .y { color: var(--yes); } .board .n { color: var(--no); }
+.board .clock { font: 800 20px var(--mono); color: #000; background: var(--led); padding: 4px 10px; border-radius: 6px; justify-self: center; text-shadow: none; }
+.board .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 8px; }
+.ticker { margin-top: 12px; overflow: hidden; white-space: nowrap; font: 700 14px var(--mono); color: var(--led); border-top: 1px solid #2a2a35; padding-top: 10px; }
+.ticker span { display: inline-block; animation: roll 40s linear infinite; }
+.wrap { display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 24px 28px 80px; }
+.grid { display: grid; gap: 10px; }
+.card { display: grid; grid-template-columns: 110px 1fr 220px; gap: 16px; align-items: center; background: var(--panel); border-radius: 14px; padding: 14px 16px; border-left: 4px solid var(--cat); }
+.card .tag { font: 18px/1 'Bebas Neue', sans-serif; letter-spacing: .1em; color: var(--mute); } .card .tag b { display: block; color: var(--led); font: 800 13px var(--mono); margin-top: 4px; }
+.card .q { font-weight: 800; font-size: 16px; line-height: 1.25; }
+.card .q .hb { margin-top: 8px; height: 6px; }
+.card .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.card .pk { flex-direction: column; gap: 0; padding: 6px 8px; } .card .pk b { font-size: 20px; } .card .pk span { font-size: 12px; }
+.side h3 { margin: 0 0 10px; font: 24px 'Bebas Neue', sans-serif; letter-spacing: .1em; color: var(--led); }
+.slip-win b { color: var(--led); }
+@keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; padding: 16px 16px 80px; } .jumbo { margin: 8px 16px 0; } .top { padding: 12px 16px; flex-wrap: wrap; } .top nav { order: 3; width: 100%; } }
+@media (max-width: 700px) { .screen { grid-template-columns: 1fr 1fr; } .board { grid-column: 1 / -1; grid-row: 1; } .screen img { height: 190px; } .board .sc { font-size: 50px; } .card { grid-template-columns: 1fr; gap: 10px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">CONNECT</button>
+</header>
+<section class="jumbo">
+  <div class="screen">
+    <img class="l" src="../../public/mascots/haiko.png" alt="Haiko">
+    <div class="board" id="board"></div>
+    <img class="r" src="../../public/mascots/iiena.png" alt="Iiena">
+  </div>
+  <div class="ticker"><span id="tick"></span></div>
+</section>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <aside class="side"><h3>YOUR TICKET</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(32, '#1c1c25') + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+const feat = X.MARKETS.find(m => m.key === 'lakers');
+const t = X.MARKETS.map(m => `${m.q.toUpperCase()}  ${m.yes}% ▲`).join('   ·   ');
+document.getElementById('tick').textContent = t + '   ·   ' + t + '   ·   ';
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="card" style="--cat:${X.CAT_COLOR[m.cat]}"><div class="tag">${m.topic}<b>${m.ends}</b></div><div class="q">${m.q}${X.bar(m)}</div><div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`,
+  after() {
+    document.getElementById('board').innerHTML = `<span class="lbl">TONIGHT · NBA</span>
+      <div class="teams"><div><div class="tm">${feat.sides[0].toUpperCase()}</div><div class="sc y">${feat.yes}</div></div><span class="clock">${feat.ends}</span><div><div class="tm">${feat.sides[1].toUpperCase()}</div><div class="sc n">${100 - feat.yes}</div></div></div>
+      <div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+  }
+});
+</script>
+</body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 06 Manga Panels</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #fbfaf6; --panel: #fff; --panel2: #f1efe8; --ink: #111; --mute: #555; --line: #111; --yes-d: #0a9b6e; --no-d: #e0267a; --money: #111; --you: #111; }
+body { background: var(--bg); }
+.paper { background-image: radial-gradient(#0000001a 1px, transparent 1.2px); background-size: 6px 6px; }
+.top { display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 4px solid var(--ink); background: #fff; }
+.brand { display: flex; gap: 10px; align-items: center; font: 34px Bangers, sans-serif; letter-spacing: .04em; }
+.top nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { padding: 4px 12px; border: 2.5px solid var(--ink); border-radius: 10px; font: 18px Bangers, sans-serif; letter-spacing: .05em; background: #fff; white-space: nowrap; }
+.top nav button.on { background: var(--ink); color: #fff; }
+.connect { margin-left: auto; padding: 6px 14px; border: 2.5px solid var(--ink); border-radius: 10px; font: 20px Bangers, sans-serif; letter-spacing: .05em; background: var(--yes); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+.page { display: grid; grid-template-columns: 1fr 330px; gap: 18px; padding: 18px 24px 80px; }
+.cover { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.pnl { position: relative; border: 3.5px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+.cover .pnl { min-height: 300px; }
+.cover .p1 { background: radial-gradient(circle at 40% 60%, #b8ffe7, #fff 70%); }
+.cover .p3 { background: radial-gradient(circle at 60% 60%, #ffc3de, #fff 70%); }
+.cover .p1 img, .cover .p3 img { position: absolute; bottom: -10px; height: 300px; left: 50%; transform: translateX(-50%); }
+.speed { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 50%, #0000 0 4deg, #00000014 4deg 5deg); }
+.bubble { position: absolute; z-index: 2; background: #fff; border: 3px solid var(--ink); border-radius: 50%; padding: 12px 18px; font: 22px Bangers, sans-serif; letter-spacing: .04em; text-align: center; }
+.p1 .bubble { top: 14px; left: 12px; } .p3 .bubble { top: 14px; right: 12px; }
+.p2 { display: grid; align-content: center; gap: 12px; padding: 18px; text-align: center; }
+.p2 .sfx { font: 54px/0.9 Bangers, sans-serif; letter-spacing: .03em; -webkit-text-stroke: 2px var(--ink); color: var(--money); }
+.p2 .sfx .y { color: var(--yes); } .p2 .sfx .n { color: var(--no); }
+.p2 h1 { margin: 0; font-size: 22px; line-height: 1.15; }
+.p2 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; grid-auto-flow: dense; }
+.card { padding: 14px; display: grid; gap: 10px; align-content: start; grid-column: span 2; }
+.card.wide { grid-column: span 3; } .card.big { grid-column: span 4; }
+.card .cap { justify-self: start; background: var(--ink); color: #fff; padding: 2px 10px; border-radius: 6px; font: 16px Bangers, sans-serif; letter-spacing: .08em; }
+.card .q { font-weight: 800; font-size: 17px; line-height: 1.2; }
+.card .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hb { height: 14px; border: 2.5px solid var(--ink); background: #fff; gap: 0; }
+.hb-n { border-left: 2.5px solid var(--ink); }
+.pk { border: 2.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); background: #fff; }
+.pk-yes { color: var(--yes-d); } .pk-no { color: var(--no-d); }
+.pk-yes.picked { background: var(--yes); color: var(--ink); } .pk-no.picked { background: var(--no); color: var(--ink); }
+.pk:active { box-shadow: none; transform: translate(3px, 3px); }
+.side h3 { margin: 0 0 10px; font: 26px Bangers, sans-serif; letter-spacing: .05em; }
+.slip-card, .slip-empty { border: 3.5px solid var(--ink); }
+.slip-tog { border: 2.5px solid var(--ink); }
+.slip-tog button.on { background: var(--ink); color: #fff; }
+.slip-say { background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; font-family: Bangers, sans-serif; font-size: 18px; letter-spacing: .03em; font-weight: 400; }
+.side-yes .slip-side { color: var(--yes-d); } .side-no .slip-side { color: var(--no-d); }
+.slip-lock { border: 3px solid var(--ink); font: 24px Bangers, sans-serif !important; letter-spacing: .06em; box-shadow: 4px 4px 0 var(--ink) !important; color: var(--ink) !important; }
+.slip-amts button.on { background: var(--ink); color: #fff; }
+.slip-stamp { color: var(--ink) !important; border-color: var(--ink) !important; font-family: Bangers, sans-serif; font-size: 24px; }
+@media (max-width: 1000px) { .page { grid-template-columns: 1fr; padding: 14px; } .cover { grid-template-columns: 1fr 1fr; } .cover .p2 { grid-column: 1 / -1; grid-row: 1; } .cover .pnl { min-height: 230px; } .cover .p1 img, .cover .p3 img { height: 230px; } }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .card, .card.wide, .card.big { grid-column: auto; } .top { flex-wrap: wrap; } .top nav { order: 3; width: 100%; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">CONNECT!</button>
+</header>
+<div class="page paper">
+  <main>
+    <section class="cover">
+      <div class="pnl p1"><div class="speed"></div><div class="bubble">IT'S<br>HAPPENING!</div><img src="../../public/mascots/haiko.png" alt="Haiko"></div>
+      <div class="pnl p2" id="p2"></div>
+      <div class="pnl p3"><div class="speed"></div><div class="bubble">FADE<br>IT.</div><img src="../../public/mascots/iiena.png" alt="Iiena"></div>
+    </section>
+    <div class="grid" id="grid"></div>
+  </main>
+  <aside class="side"><h3>YOUR TICKET</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(36, '#111') + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+const feat = X.MARKETS.find(m => m.key === 'btc');
+const size = i => [ 'big', '', '', 'wide', 'wide', '', '', '', 'big', '' ][i] || '';
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: (m, i) => `<article class="pnl card ${size(i)}"><span class="cap">${m.topic.toUpperCase()} · ${m.ends}</span>
+    <div class="q">${m.q}</div>${X.bar(m)}<div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`,
+  after() {
+    document.getElementById('p2').innerHTML = `<div class="sfx"><span class="y">YES</span> VS <span class="n">NO</span></div><h1>${feat.q}</h1>${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+  }
+});
+</script>
+</body></html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 12 Y2K Desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #1d6f8a; --panel: #f3f0fa; --panel2: #e2dcf0; --ink: #1c1330; --mute: #6a5f84; --line: rgba(0,0,0,.12); --you: #6b4bd8; --money: #1c1330; --yes-d: #0d8f66; --no-d: #d4247a; }
+body { min-height: 100vh; background: radial-gradient(circle at 30% 20%, #5fd4e8, transparent 50%), radial-gradient(circle at 80% 80%, #c86bff, transparent 50%), linear-gradient(135deg, #2aa7c4, #6b4bd8); padding-bottom: 60px; }
+.desk { position: relative; min-height: calc(100vh - 48px); padding: 18px; }
+.icons { position: absolute; left: 18px; top: 18px; display: grid; gap: 18px; width: 84px; }
+.icon { display: grid; justify-items: center; gap: 4px; color: #fff; font-size: 12px; font-weight: 700; text-shadow: 0 1px 2px #000; text-align: center; }
+.icon i { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 24px; background: linear-gradient(180deg, #fff, #d9d2ee); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.win { position: absolute; background: var(--panel); border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 18px 40px rgba(0,0,0,.35); overflow: hidden; color: var(--ink); }
+.win.min .body { display: none; }
+.win.hidden { display: none; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; background: linear-gradient(180deg, #8a6cf0, #5b3cc9); color: #fff; font-weight: 800; font-size: 13px; cursor: grab; user-select: none; touch-action: none; }
+.win.top .bar { background: linear-gradient(180deg, #ff7ab8, #d93d8a); }
+.bar .ctl { margin-left: auto; display: flex; gap: 5px; }
+.bar .ctl button { width: 22px; height: 20px; border-radius: 6px; background: rgba(255,255,255,.25); font-weight: 800; font-size: 12px; line-height: 1; }
+.bar .ctl button:hover { background: rgba(255,255,255,.45); }
+.body { padding: 12px; }
+#wMarkets { left: 130px; top: 20px; width: 560px; }
+#wTicket { left: 720px; top: 40px; width: 330px; }
+#wHaiko { left: 130px; top: 515px; width: 230px; }
+#wIiena { left: 380px; top: 515px; width: 230px; }
+.mascot .body { padding: 0; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+.mascot img { height: 220px; margin: 0 auto; object-fit: contain; }
+.mascot .cap { padding: 6px 10px; font-size: 12px; font-weight: 700; background: var(--panel); }
+.list { display: grid; gap: 8px; max-height: 360px; overflow: auto; padding-right: 4px; }
+.row { display: grid; grid-template-columns: 1fr 190px; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.row .q { font-weight: 800; font-size: 14px; line-height: 1.2; }
+.row .m { font: 600 11px var(--mono); color: var(--mute); margin-bottom: 4px; }
+.row .hb { margin-top: 6px; height: 6px; }
+.row .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.row .pk { flex-direction: column; gap: 0; padding: 6px; font-size: 12px; } .row .pk b { font-size: 15px; }
+.pk-yes { color: var(--yes-d); } .pk-no { color: var(--no-d); }
+.tabs { display: flex; gap: 4px; margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
+.tabs button { padding: 5px 10px; border-radius: 8px; background: var(--panel2); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.tabs button.on { background: var(--you); color: #fff; }
+.slip-card, .slip-empty, .slip-tog { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.slip-say { background: var(--panel2); }
+.slip-reroll { background: var(--panel2); }
+.slip-amts button.on { color: #fff; }
+.task { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(230,224,245,.9)); backdrop-filter: blur(10px); box-shadow: 0 -1px 0 rgba(0,0,0,.15); z-index: 40; }
+.start { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; border-radius: 999px; background: linear-gradient(180deg, #8a6cf0, #5b3cc9); color: #fff; font-weight: 800; }
+.tb { padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,.6); white-space: nowrap; }
+.tb.off { opacity: .5; }
+.tbs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.clock { margin-left: auto; font: 700 13px var(--mono); color: var(--ink); padding: 0 8px; }
+.menu { position: fixed; left: 8px; bottom: 54px; width: 230px; background: var(--panel); border-radius: 14px; padding: 8px; box-shadow: 0 18px 40px rgba(0,0,0,.35); z-index: 41; display: none; color: var(--ink); }
+.menu.show { display: grid; gap: 2px; }
+.menu .hd { display: flex; align-items: center; gap: 8px; padding: 8px; font-weight: 800; }
+.menu button { text-align: left; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+.menu button:hover { background: var(--panel2); }
+.pair { display: contents; }
+.back { bottom: 58px; }
+@media (max-width: 1100px) {
+  .icons { display: none; }
+  .desk { display: grid; gap: 14px; padding: 14px; }
+  .win { position: relative; left: auto !important; top: auto !important; width: auto !important; }
+  .bar { cursor: default; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mascot img { height: 170px; }
+}
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } .tbs { display: none; } }
+</style></head>
+<body>
+<div class="desk" id="desk">
+  <div class="icons">
+    <button class="icon" data-open="wMarkets"><i>📈</i>Markets.exe</button>
+    <button class="icon" data-open="wTicket"><i>🎫</i>Ticket.exe</button>
+    <button class="icon" data-open="wHaiko"><i>💚</i>haiko.png</button>
+    <button class="icon" data-open="wIiena"><i>💗</i>iiena.png</button>
+  </div>
+  <section class="win" id="wMarkets"><div class="bar"><span id="logo"></span>Markets.exe<div class="ctl"><button data-min="wMarkets" title="Minimise">_</button><button data-close="wMarkets" title="Close">×</button></div></div>
+    <div class="body"><div class="tabs" id="nav"></div><div class="list" id="grid"></div></div></section>
+  <section class="win top" id="wTicket"><div class="bar">Ticket.exe<div class="ctl"><button data-min="wTicket" title="Minimise">_</button><button data-close="wTicket" title="Close">×</button></div></div>
+    <div class="body"><div id="slip"></div></div></section>
+  <div class="pair">
+    <section class="win mascot" id="wHaiko"><div class="bar">haiko.png<div class="ctl"><button data-min="wHaiko" title="Minimise">_</button><button data-close="wHaiko" title="Close">×</button></div></div>
+      <div class="body"><img id="hImg" alt="Haiko"><div class="cap">“it's happening. lock it in.”</div></div></section>
+    <section class="win mascot" id="wIiena"><div class="bar">iiena.png<div class="ctl"><button data-min="wIiena" title="Minimise">_</button><button data-close="wIiena" title="Close">×</button></div></div>
+      <div class="body"><img id="iImg" alt="Iiena"><div class="cap">“fade it. read the rules first.”</div></div></section>
+  </div>
+</div>
+<div class="menu" id="menu"><div class="hd" id="mlogo"></div><div id="mfil"></div><button data-toast="Mockup: wallet connect lives in the real app.">Connect wallet</button><button data-tile>Tidy windows</button></div>
+<div class="task"><button class="start" data-start><span id="slogo"></span>start</button><div class="tbs" id="tbs"></div><span class="clock" id="clock"></span></div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = ''; document.getElementById('slogo').innerHTML = X.logo(24);
+document.getElementById('mlogo').innerHTML = X.logo(26) + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+document.getElementById('mfil').innerHTML = X.CATS.map(c => `<button data-filter="${c}">Show ${c === 'ALL' ? 'all markets' : c.toLowerCase()}</button>`).join('');
+const hI = document.getElementById('hImg'), iI = document.getElementById('iImg');
+hI.src = X.sticker('haiko', '03-point-wink', 'left'); hI.style.cssText = X.faceStyle('haiko', '03-point-wink', 'left');
+iI.src = X.sticker('iiena', '01-smirk', 'right'); iI.style.cssText = X.faceStyle('iiena', '01-smirk', 'right');
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<div class="row"><div><div class="m">${m.topic} · ${m.ends}</div><div class="q">${m.q}</div>${X.bar(m)}</div><div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></div>`,
+  onPick() { show('wTicket'); }
+});
+const WINS = { wMarkets: 'Markets.exe', wTicket: 'Ticket.exe', wHaiko: 'haiko.png', wIiena: 'iiena.png' };
+const el = id => document.getElementById(id);
+let z = 10;
+function front(w) { w.style.zIndex = ++z; document.querySelectorAll('.win').forEach(x => x.classList.toggle('top', x === w)); }
+function show(id) { const w = el(id); w.classList.remove('hidden', 'min'); front(w); tasks(); }
+function tasks() { el('tbs').innerHTML = Object.entries(WINS).map(([id, n]) => { const w = el(id); return `<button class="tb ${w.classList.contains('hidden') || w.classList.contains('min') ? 'off' : ''}" data-task="${id}">${n}</button>`; }).join(''); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-min],[data-close],[data-task],[data-open],[data-start],[data-tile]');
+  if (!b) { if (!e.target.closest('.menu')) el('menu').classList.remove('show'); return; }
+  const d = b.dataset;
+  if (d.min) { el(d.min).classList.toggle('min'); tasks(); }
+  if (d.close) { el(d.close).classList.add('hidden'); tasks(); }
+  if (d.task) { const w = el(d.task); if (w.classList.contains('hidden') || w.classList.contains('min')) show(d.task); else { w.classList.add('min'); tasks(); } }
+  if (d.open) show(d.open);
+  if ('start' in d) { el('menu').classList.toggle('show'); return; }
+  if ('tile' in d) { Object.keys(WINS).forEach(id => { el(id).style.left = ''; el(id).style.top = ''; show(id); }); el('menu').classList.remove('show'); }
+});
+document.querySelectorAll('.win').forEach(w => {
+  w.addEventListener('pointerdown', () => front(w));
+  const bar = w.querySelector('.bar');
+  bar.addEventListener('pointerdown', e => {
+    if (e.target.closest('button') || innerWidth <= 1100) return;
+    const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+    const mv = ev => { w.style.left = Math.max(0, ev.clientX - sx) + 'px'; w.style.top = Math.max(0, ev.clientY - sy) + 'px'; };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  });
+});
+function tick() { el('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+tick(); setInterval(tick, 10000); tasks(); front(el('wTicket'));
+</script>
+</body></html>

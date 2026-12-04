@@ -1,0 +1,213 @@
+{
+  "combos": [
+    {
+      "id": "56WgaHZe84RaPyC86Xs4ijvfj4WbHwjkDP38Udo3e6bCM1wVVW4Lh9CDktxrZGNenUbbr8xSvNf783FwAYqq2f6Y",
+      "wallet": "Azj3iWkq5FU4DYw4HqucVLzmQ6HTnUioqxSkUbJdAXr8",
+      "stake": 2.56,
+      "mult": 45.26115822291471,
+      "payout": 115.86,
+      "status": "OPEN",
+      "at": 1795298976510,
+      "legs": [
+        {
+          "key": "p6774407",
+          "polyId": "6774407",
+          "pda": "ABHkeYokM36fjoVnYbjX4UTtY7qopCWxdsUvBd2w6VzS",
+          "side": "yes",
+          "price": 0.415,
+          "q": "Trail Blazers vs. Knicks",
+          "sideLabel": "Trail Blazers",
+          "endTs": 1795307400,
+          "result": null
+        },
+        {
+          "key": "p6774409",
+          "polyId": "6774409",
+          "pda": null,
+          "side": "yes",
+          "price": 0.335,
+          "q": "Grizzlies vs. Timberwolves",
+          "sideLabel": "Grizzlies",
+          "endTs": 1795309200,
+          "result": null
+        },
+        {
+          "key": "p6774410",
+          "polyId": "6774410",
+          "pda": null,
+          "side": "no",
+          "price": 0.915,
+          "q": "Pelicans vs. Spurs",
+          "sideLabel": "Spurs",
+          "endTs": 1795309200,
+          "result": null
+        },
+        {
+          "key": "p6774411",
+          "polyId": "6774411",
+          "pda": null,
+          "side": "no",
+          "price": 0.16500000000000004,
+          "q": "Celtics vs. Kings",
+          "sideLabel": "Kings",
+          "endTs": 1795316400,
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "48ifhNiZ8SA3RH8CNSy22d1XB9ZuntPdMKVA3KaFybBXKQwxQGnoRkRwoTg4nbnZzxkpvkCnCbacDA5LFjMXTmgP",
+      "wallet": "8hXnjob2dbvCYmKrno2tEMJnrvK2MTKM5xN149gvQ4c9",
+      "stake": 1,
+      "mult": 6.607546513649799,
+      "payout": 6.6,
+      "status": "OPEN",
+      "at": 1795298536500,
+      "legs": [
+        {
+          "key": "p6774407",
+          "polyId": "6774407",
+          "pda": "ABHkeYokM36fjoVnYbjX4UTtY7qopCWxdsUvBd2w6VzS",
+          "side": "yes",
+          "price": 0.405,
+          "q": "Trail Blazers vs. Knicks",
+          "sideLabel": "Trail Blazers",
+          "endTs": 1795307400,
+          "result": null
+        },
+        {
+          "key": "p6774408",
+          "polyId": "6774408",
+          "pda": "AKzreeeEay8pnDKhTkf8cC1RY5BW2t4dx5aVRhCPeQkC",
+          "side": "yes",
+          "price": 0.355,
+          "q": "Clippers vs. Mavericks",
+          "sideLabel": "Clippers",
+          "endTs": 1795309200,
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "3hjMZsRoDPrVArkEjRMFiCpE8AizrFcsS9XYKyjFzsPjDTRJqxjLdsC1msGvvEyuH48UvZM6MgYUfXodAsiCPysJ",
+      "wallet": "Azj3iWkq5FU4DYw4HqucVLzmQ6HTnUioqxSkUbJdAXr8",
+      "stake": 5,
+      "mult": 14.947947705785054,
+      "payout": 74.73,
+      "status": "OPEN",
+      "at": 1795298231816,
+      "legs": [
+        {
+          "key": "p7216168",
+          "polyId": "7216168",
+          "pda": null,
+          "side": "yes",
+          "price": 0.385,
+          "q": "Valorant: FlyQuest vs Team Envy (BO3) - VCT Americas Kickoff: North America Group Stage",
+          "sideLabel": "FlyQuest",
+          "endTs": 1795320000,
+          "result": null
+        },
+        {
+          "key": "p6823061",
+          "polyId": "6823061",
+          "pda": null,
+          "side": "yes",
+          "price": 0.46499999999999997,
+          "q": "Arkansas State vs. Louisiana Tech: O/U 55.5",
+          "sideLabel": "Over",
+          "endTs": 1795305600,
+          "result": null
+        },
+        {
+          "key": "p7210988",
+          "polyId": "7210988",
+          "pda": null,
+          "side": "yes",
+          "price": 0.355,
+          "q": "Counter-Strike: BBL vs Sinners (BO3) - RUSH Brno Playoffs",
+          "sideLabel": "BBL",
+          "endTs": 1795307400,
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "9dBq2KMmXhDx2w3G81Vo16rwNyd3L2KdnsSXEvK3Eb38xHLKEahVVo8A8wX2rmCoRJk9JTuHeFD2fbr6EW6YB88",
+      "wallet": "8hXnjob2dbvCYmKrno2tEMJnrvK2MTKM5xN149gvQ4c9",
+      "stake": 46,
+      "mult": 5.387720958588983,
+      "payout": 247.83,
+      "status": "OPEN",
+      "at": 1795297324921,
+      "legs": [
+        {
+          "key": "p6774407",
+          "polyId": "6774407",
+          "pda": "ABHkeYokM36fjoVnYbjX4UTtY7qopCWxdsUvBd2w6VzS",
+          "side": "yes",
+          "price": 0.405,
+          "q": "Trail Blazers vs. Knicks",
+          "sideLabel": "Trail Blazers",
+          "endTs": 1795307400,
+          "result": null
+        },
+        {
+          "key": "p6774408",
+          "polyId": "6774408",
+          "pda": "AKzreeeEay8pnDKhTkf8cC1RY5BW2t4dx5aVRhCPeQkC",
+          "side": "no",
+          "price": 0.645,
+          "q": "Clippers vs. Mavericks",
+          "sideLabel": "Mavericks",
+          "endTs": 1795309200,
+          "result": null
+        },
+        {
+          "key": "p6774409",
+          "polyId": "6774409",
+          "pda": null,
+          "side": "no",
+          "price": 0.675,
+          "q": "Grizzlies vs. Timberwolves",
+          "sideLabel": "Timberwolves",
+          "endTs": 1795309200,
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "4FoBJqXLM1AYBV4veP6SsjrUvAPrUKEeBsRELP4UBpC2xhUhB8YQTxrobJnJdnv3CnSgeLoSGftRzqaKvNdtvXcn",
+      "wallet": "8hXnjob2dbvCYmKrno2tEMJnrvK2MTKM5xN149gvQ4c9",
+      "stake": 1,
+      "mult": 4.497573677358267,
+      "payout": 4.49,
+      "status": "OPEN",
+      "at": 1795296728806,
+      "legs": [
+        {
+          "key": "p6774407",
+          "polyId": "6774407",
+          "pda": "ABHkeYokM36fjoVnYbjX4UTtY7qopCWxdsUvBd2w6VzS",
+          "side": "no",
+          "price": 0.595,
+          "q": "Trail Blazers vs. Knicks",
+          "sideLabel": "Knicks",
+          "endTs": 1795307400,
+          "result": null
+        },
+        {
+          "key": "p6774408",
+          "polyId": "6774408",
+          "pda": "AKzreeeEay8pnDKhTkf8cC1RY5BW2t4dx5aVRhCPeQkC",
+          "side": "yes",
+          "price": 0.355,
+          "q": "Clippers vs. Mavericks",
+          "sideLabel": "Clippers",
+          "endTs": 1795309200,
+          "result": null
+        }
+      ]
+    }
+  ]
+}

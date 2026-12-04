@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 19 Weather Forecast</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #0e2a52; --panel: rgba(255,255,255,.1); --panel2: rgba(255,255,255,.16); --ink: #fff; --mute: #b9cbe6; --line: rgba(255,255,255,.15); --you: #ffd34d; --money: #ffd34d; --font: 'Rubik', system-ui, sans-serif; }
+body { background: linear-gradient(180deg, #2f7fd6 0%, #1a4c94 35%, #0e2a52 100%); min-height: 100vh; }
+.top { display: flex; align-items: center; gap: 14px; padding: 14px 28px; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 900; font-size: 24px; }
+.brand small { font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #e63946; letter-spacing: .08em; }
+.top nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--mute); white-space: nowrap; }
+.top nav button.on { background: #fff; color: #0e2a52; }
+.connect { margin-left: auto; padding: 8px 16px; border-radius: 999px; background: var(--you); color: #0e2a52; font-weight: 900; white-space: nowrap; }
+.studio { position: relative; margin: 6px 28px 0; border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: end; min-height: 340px; background: radial-gradient(circle at 50% 120%, rgba(255,211,77,.25), transparent 60%), rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line); }
+.studio img { height: 310px; object-fit: contain; object-position: bottom; }
+.studio .l { justify-self: end; } .studio .r { justify-self: start; }
+.map { align-self: center; margin: 20px 0; border-radius: 18px; padding: 16px; background: linear-gradient(160deg, #3d8f5f, #2f6f8f); box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); display: grid; gap: 10px; }
+.map .lbl { font: 700 12px var(--mono); letter-spacing: .1em; color: #e6fff2; }
+.map h1 { margin: 0; font-size: 22px; line-height: 1.15; }
+.map .big { display: flex; align-items: center; gap: 14px; }
+.map .big .ico { font-size: 54px; line-height: 1; }
+.map .big b { font: 900 56px/1 var(--font); }
+.map .big span { font-weight: 700; color: #e6fff2; }
+.map .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bar-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.bar-top h3, .side h3 { margin: 0; font-size: 22px; font-weight: 900; }
+.units { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--panel); }
+.units button { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--mute); }
+.units button.on { background: #fff; color: #0e2a52; }
+.wrap { display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 24px 28px 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.fc { border-radius: 18px; padding: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 8px; align-content: space-between; backdrop-filter: blur(8px); }
+.fc .day { display: flex; justify-content: space-between; font: 700 12px var(--mono); color: var(--mute); }
+.fc .ico { font-size: 40px; line-height: 1; }
+.fc .pct { font: 900 34px/1 var(--font); }
+.fc .pct small { font-size: 13px; font-weight: 700; color: var(--mute); display: block; margin-top: 2px; }
+.fc .q { font-weight: 700; font-size: 14px; line-height: 1.25; }
+.fc .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fc .pk { flex-direction: column; gap: 0; padding: 6px; font-size: 12px; }
+.ticker { margin: 0 28px; overflow: hidden; white-space: nowrap; background: #e63946; border-radius: 0 0 14px 14px; padding: 6px 0; font: 700 13px var(--mono); }
+.ticker span { display: inline-block; animation: roll 50s linear infinite; }
+@keyframes roll { to { transform: translateX(-50%); } }
+@media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; padding: 16px 16px 80px; } .studio, .ticker { margin-left: 16px; margin-right: 16px; } .top { flex-wrap: wrap; padding: 12px 16px; } .top nav { order: 3; width: 100%; } }
+@media (max-width: 700px) { .studio { grid-template-columns: 1fr 1fr; } .map { grid-column: 1 / -1; grid-row: 1; margin: 14px; } .studio img { height: 180px; } .grid { grid-template-columns: 1fr 1fr; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">Connect</button>
+</header>
+<section class="studio">
+  <img class="l" src="../../public/mascots/haiko.png" alt="Haiko">
+  <div class="map" id="map"></div>
+  <img class="r" src="../../public/mascots/iiena.png" alt="Iiena">
+</section>
+<div class="ticker"><span id="tick"></span></div>
+<div class="wrap">
+  <div><div class="bar-top"><h3>Your forecast</h3><div class="units" id="units"></div></div><div class="grid" id="grid"></div></div>
+  <aside class="side"><h3 style="margin-bottom:10px">Your umbrella</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(32) + 'HUNCH <small>FORECAST</small>';
+document.getElementById('nav').innerHTML = X.filters();
+let unit = 'chance';
+const icon = p => p >= 70 ? '☀️' : p >= 55 ? '🌤️' : p >= 45 ? '⛅' : p >= 30 ? '🌧️' : '⛈️';
+const show = (m) => unit === 'chance' ? `${m.yes}%<small>chance of ${m.sides[0]}</small>` : `${X.money(10 / (m.yes / 100))}<small>back if 10 on ${m.sides[0]} is right</small>`;
+const feat = X.MARKETS.find(m => m.key === 'agave');
+const t = X.MARKETS.map(m => `${icon(m.yes)} ${m.q} ${m.yes}%`).join('   ·   ');
+document.getElementById('tick').textContent = t + '   ·   ' + t + '   ·   ';
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="fc"><div class="day"><span>${m.topic.toUpperCase()}</span><span>${m.ends}</span></div><div class="ico">${icon(m.yes)}</div><div class="pct">${show(m)}</div><div class="q">${m.q}</div><div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`,
+  after() {
+    document.getElementById('units').innerHTML = `<button data-unit="chance" class="${unit === 'chance' ? 'on' : ''}">Chance</button><button data-unit="payout" class="${unit === 'payout' ? 'on' : ''}">Payout on 10</button>`;
+    document.getElementById('map').innerHTML = `<span class="lbl">TODAY'S HEADLINE · ${feat.ends.toUpperCase()}</span><h1>${feat.q}</h1><div class="big"><span class="ico">${icon(feat.yes)}</span><div><b>${feat.yes}%</b><br><span>chance of YES, says the crowd</span></div></div>${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+  }
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-unit]'); if (b) { unit = b.dataset.unit; X.render(); } });
+</script>
+</body></html>

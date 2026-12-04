@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 17 Scrapbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #f4ecdc; --panel: #fffdf6; --panel2: #f3ead3; --ink: #2b2433; --mute: #7b7186; --line: rgba(43,36,51,.15); --you: #2b2433; --money: #2b2433; --yes-d: #0b8a62; --no-d: #c41f6c; --font: 'Patrick Hand', system-ui, sans-serif; }
+body { background: var(--bg); background-image: linear-gradient(rgba(94,140,200,.18) 1px, transparent 1px); background-size: 100% 32px; font-size: 17px; }
+body::before { content: ''; position: fixed; top: 0; bottom: 0; left: 64px; border-left: 2px solid rgba(230,90,110,.35); pointer-events: none; }
+.hand { font-family: Caveat, cursive; }
+.top { display: flex; align-items: center; gap: 14px; padding: 16px 28px 16px 90px; }
+.brand { display: flex; gap: 10px; align-items: center; font: 700 40px Caveat, cursive; transform: rotate(-2deg); }
+.top nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px; }
+.top nav button { font: 700 22px Caveat, cursive; padding: 0 10px; border-radius: 999px; white-space: nowrap; }
+.top nav button.on { box-shadow: 0 0 0 2.5px var(--ink); }
+.connect { margin-left: auto; font: 700 22px Caveat, cursive; padding: 2px 16px; border-radius: 12px; background: #ffe26b; transform: rotate(2deg); box-shadow: 2px 3px 0 var(--ink); white-space: nowrap; }
+.spread { position: relative; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 20px; align-items: center; max-width: 1150px; margin: 10px auto 0; padding: 0 24px 0 90px; }
+.sticker { position: relative; }
+.sticker img { height: 250px; object-fit: contain; margin: 0 auto; filter: drop-shadow(3px 5px 0 rgba(0,0,0,.15)); }
+.sticker.h { transform: rotate(-6deg); } .sticker.i { transform: rotate(5deg); }
+.sticker .note { text-align: center; font: 700 26px Caveat, cursive; margin-top: 2px; }
+.sticker.h .note { color: var(--yes-d); } .sticker.i .note { color: var(--no-d); }
+.tape { position: absolute; width: 90px; height: 26px; background: rgba(255,226,107,.75); top: -8px; left: 50%; transform: translateX(-50%) rotate(-4deg); z-index: 2; }
+.tape.p { background: rgba(255,150,200,.6); } .tape.g { background: rgba(124,245,201,.6); }
+.headline { position: relative; background: var(--panel); padding: 26px 22px 20px; border-radius: 6px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); transform: rotate(-1deg); display: grid; gap: 10px; }
+.headline h1 { margin: 0; font: 700 40px/1 Caveat, cursive; }
+.headline h1 u { text-decoration-color: var(--no); text-decoration-thickness: 4px; }
+.headline .q { font-size: 20px; line-height: 1.25; }
+.headline .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wrap { display: grid; grid-template-columns: 1fr 330px; gap: 30px; max-width: 1240px; margin: 26px auto 0; padding: 0 24px 80px 90px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px 20px; }
+.note-card { position: relative; background: var(--panel); padding: 22px 16px 14px; border-radius: 4px; box-shadow: 3px 4px 0 rgba(0,0,0,.1); display: grid; gap: 8px; transform: rotate(var(--rot)); transition: transform .15s; }
+.note-card:hover { transform: rotate(0deg) scale(1.02); }
+.note-card.yellow { background: #fff6b8; } .note-card.blue { background: #dff0ff; }
+.note-card .meta { font: 700 20px Caveat, cursive; color: var(--mute); }
+.note-card .q { font-size: 18px; line-height: 1.25; }
+.note-card .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.note-card .pk { flex-direction: column; gap: 0; padding: 4px 6px; font-size: 18px; line-height: 1; } .note-card .pk b { font-size: 20px; }
+.doodle { font: 700 22px Caveat, cursive; display: flex; justify-content: space-between; }
+.doodle .y { color: var(--yes-d); } .doodle .n { color: var(--no-d); }
+.hb { height: 10px; border: 2px solid var(--ink); border-radius: 8px 3px 9px 4px; gap: 0; }
+.pk { font: 700 21px Caveat, cursive; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; background: transparent !important; box-shadow: none !important; border: 2.5px solid currentColor; }
+.pk b { font-family: Caveat, cursive; font-size: 22px; }
+.pk-yes { color: var(--yes-d); } .pk-no { color: var(--no-d); }
+.pk.picked.pk-yes { background: rgba(124,245,201,.55) !important; color: var(--ink); } .pk.picked.pk-no { background: rgba(255,94,168,.4) !important; color: var(--ink); }
+.side h3 { margin: 0 0 10px; font: 700 34px Caveat, cursive; transform: rotate(-2deg); }
+.slip-card, .slip-empty { background: var(--panel); border-radius: 4px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); }
+.slip-tog { background: var(--panel); box-shadow: 3px 4px 0 rgba(0,0,0,.1); }
+.slip-tog button.on { background: #ffe26b; color: var(--ink); }
+.slip-say { background: #fff6b8; font-size: 15px; }
+.slip-reroll { background: var(--panel2); }
+.slip-q { font-size: 19px; }
+.slip-lock { font: 700 26px Caveat, cursive !important; color: var(--ink) !important; }
+.slip-amts button.on { background: #ffe26b; }
+.slip-stamp { font-family: Caveat, cursive; font-size: 28px; }
+@media (max-width: 900px) { body::before { left: 18px; } .top { padding: 12px 16px 12px 30px; flex-wrap: wrap; } .top nav { order: 3; width: 100%; } .spread { grid-template-columns: 1fr 1fr; padding: 0 16px 0 30px; } .headline { grid-column: 1 / -1; grid-row: 1; } .sticker img { height: 170px; } .wrap { grid-template-columns: 1fr; padding: 0 16px 80px 30px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">connect ✎</button>
+</header>
+<section class="spread">
+  <div class="sticker h"><span class="tape g"></span><img id="hImg" alt="Haiko"><div class="note">"it's happening!!"</div></div>
+  <div class="headline" id="head"></div>
+  <div class="sticker i"><span class="tape p"></span><img id="iImg" alt="Iiena"><div class="note">"fade it."</div></div>
+</section>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <aside class="side"><h3>my slip ♡</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(40, '#2b2433') + 'hunch';
+document.getElementById('nav').innerHTML = X.filters();
+const hI = document.getElementById('hImg'), iI = document.getElementById('iImg');
+hI.src = X.sticker('haiko', '02-thumbs-up', 'left'); hI.style.cssText = X.faceStyle('haiko', '02-thumbs-up', 'left');
+iI.src = X.sticker('iiena', '02-tongue-wink', 'right'); iI.style.cssText = X.faceStyle('iiena', '02-tongue-wink', 'right');
+const feat = X.MARKETS.find(m => m.key === 'subs');
+const COL = ['', 'yellow', 'blue'], TAPE = ['', 'g', 'p'];
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: (m, i) => `<article class="note-card ${COL[i % 3]}" style="--rot:${[-2, 1.5, -1, 2][i % 4]}deg"><span class="tape ${TAPE[(i + 1) % 3]}"></span><div class="meta">${m.topic.toLowerCase()} · ${m.ends} left</div><div class="q">${m.q}</div>
+    <div class="doodle"><span class="y">${m.sides[0].toLowerCase()} ${m.yes}%</span><span class="n">${100 - m.yes}% ${m.sides[1].toLowerCase()}</span></div>${X.bar(m)}<div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`,
+  after() {
+    document.getElementById('head').innerHTML = `<span class="tape"></span><h1>today's <u>big hunch</u></h1><div class="q">${feat.q}</div>${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+  }
+});
+</script>
+</body></html>

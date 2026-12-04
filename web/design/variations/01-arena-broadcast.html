@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 01 Arena Broadcast</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+body { background: radial-gradient(1200px 500px at 50% -10%, #3a1d5e 0%, transparent 60%), var(--bg); }
+.top { display: flex; align-items: center; gap: 16px; padding: 14px 28px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(21,11,34,.85); backdrop-filter: blur(10px); z-index: 20; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 22px Oswald, sans-serif; letter-spacing: .06em; }
+.chips { display: flex; gap: 6px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+.chips button { padding: 7px 14px; border-radius: 999px; background: var(--panel); font-weight: 700; font-size: 14px; color: var(--mute); white-space: nowrap; }
+.chips button.on { background: var(--ink); color: var(--bg); }
+.cta { padding: 9px 16px; border-radius: 12px; background: var(--you); color: #1a0d2e; font-weight: 800; box-shadow: 0 3px 0 #7b5bb8; white-space: nowrap; }
+.wrap { display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 24px 28px 80px; max-width: 1380px; margin: 0 auto; }
+.side { position: sticky; top: 84px; align-self: start; }
+.side h3 { margin: 0 0 10px; font: 700 14px Oswald, sans-serif; letter-spacing: .12em; color: var(--mute); }
+
+/* hero: the main event */
+.hero { position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(100deg, rgba(124,245,201,.25), transparent 35%, transparent 65%, rgba(255,94,168,.28)), #1c0f2e; min-height: 360px; display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: end; }
+.hero .fighter { height: 360px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 0 24px rgba(0,0,0,.5)); }
+.hero .f-l { justify-self: start; } .hero .f-r { justify-self: end; }
+.hero .mid { align-self: center; text-align: center; padding: 20px 0; display: grid; gap: 12px; }
+.live { display: inline-flex; align-items: center; gap: 6px; justify-self: center; font: 700 12px var(--mono); padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.4); }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; animation: blink 1.2s infinite; }
+.mid .tag { font: 700 13px Oswald, sans-serif; letter-spacing: .3em; color: var(--money); }
+.mid h1 { margin: 0; font: 700 clamp(28px, 3.4vw, 44px)/1 Oswald, sans-serif; text-transform: uppercase; }
+.hud { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.hud .hb { height: 18px; }
+.hud .l .hb { flex-direction: row-reverse; }
+.hud .vs { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--bg); font: 700 18px Oswald, sans-serif; box-shadow: 0 0 0 4px rgba(255,255,255,.15); }
+.hud .pct { font: 800 30px var(--mono); }
+.hud .l .pct { color: var(--yes); text-align: left; } .hud .r .pct { color: var(--no); text-align: right; }
+.plates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.plates .pk { padding: 14px 16px; font-size: 18px; }
+
+/* match cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { background: var(--panel); border-radius: 16px; overflow: hidden; display: grid; gap: 12px; padding-bottom: 14px; border-left: 4px solid var(--cat); }
+.strip { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(0,0,0,.25); font: 700 12px Oswald, sans-serif; letter-spacing: .14em; }
+.strip .timer { background: #fff; color: var(--bg); padding: 2px 8px; border-radius: 6px; font-family: var(--mono); letter-spacing: 0; }
+.card .q { padding: 0 14px; font-size: 17px; font-weight: 800; line-height: 1.2; min-height: 42px; }
+.card .duel { padding: 0 14px; display: grid; grid-template-columns: 1fr 28px 1fr; gap: 6px; align-items: center; }
+.card .duel .hb { height: 12px; }
+.card .duel .a { transform: scaleX(-1); }
+.card .duel .v { font: 700 11px Oswald, sans-serif; text-align: center; color: var(--mute); }
+.card .btns { padding: 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card .foot { padding: 0 14px; display: flex; justify-content: space-between; font: 600 12px var(--mono); color: var(--mute); }
+
+.lower { position: fixed; left: 24px; bottom: 56px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: linear-gradient(90deg, #fff, #eee); color: var(--bg); border-radius: 12px; font-weight: 700; font-size: 14px; transform: translateX(-120%); transition: transform .3s; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.lower.show { transform: none; }
+.lower .dot { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font: 800 12px var(--mono); }
+@keyframes blink { 50% { opacity: .2; } }
+
+@media (max-width: 980px) { .wrap { grid-template-columns: 1fr; padding: 16px; } .side { position: static; } .top { padding: 12px 16px; } }
+@media (max-width: 640px) {
+  .hero { grid-template-columns: minmax(0,1fr) minmax(0,1fr); min-height: 0; }
+  .hero > * { min-width: 0; } .hero .fighter { max-width: 100%; }
+  .wrap > * { min-width: 0; } .cta { margin-left: auto; }
+  .grid { grid-template-columns: 1fr; }
+  .hero .mid { grid-column: 1 / -1; grid-row: 1; padding: 18px 14px 0; }
+  .hero .fighter { height: 200px; }
+  .top .chips { display: none; } .mobile-chips { display: flex !important; margin-top: 14px; }
+}
+.mobile-chips { display: none; }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav class="chips" id="chips"></nav>
+  <button class="cta" data-toast="Mockup: wallet connect lives in the real app.">Connect</button>
+</header>
+<div class="wrap">
+  <main>
+    <section class="hero">
+      <img class="fighter f-l" src="../../public/mascots/haiko.png" alt="Haiko">
+      <div class="mid">
+        <span class="live"><i></i>LIVE · 402 IN THE ARENA</span>
+        <span class="tag">MAIN EVENT · ROUND 1</span>
+        <h1>Lakers at Celtics</h1>
+        <div class="hud">
+          <div class="l"><div class="pct" id="hy"></div></div><div class="vs">VS</div><div class="r"><div class="pct" id="hn"></div></div>
+        </div>
+        <div id="heroBar"></div>
+        <div class="plates" id="heroPlates"></div>
+      </div>
+      <img class="fighter f-r" src="../../public/mascots/iiena.png" alt="Iiena">
+    </section>
+    <nav class="chips mobile-chips" id="chips2"></nav>
+    <div class="grid" id="grid"></div>
+  </main>
+  <aside class="side"><h3>YOUR BATTLE TICKET</h3><div id="slip"></div></aside>
+</div>
+<div class="lower" id="lower"><span class="dot" id="ldot"></span><span id="ltxt"></span></div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(32) + 'HUNCH';
+document.getElementById('chips').innerHTML = X.filters();
+document.getElementById('chips2').innerHTML = X.filters();
+const hero = X.MARKETS.find(m => m.key === 'lakers');
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="card" style="--cat:${X.CAT_COLOR[m.cat]}">
+    <div class="strip"><span>${m.topic.toUpperCase()}</span><span class="timer">${m.ends}</span></div>
+    <div class="q">${m.q}</div>
+    <div class="duel"><div class="hb a"><div class="hb-y" style="width:${m.yes}%"></div><div class="hb-n" style="width:${100-m.yes}%;opacity:.15"></div></div><div class="v">VS</div><div class="hb"><div class="hb-y" style="width:${m.yes}%;opacity:.15"></div><div class="hb-n" style="width:${100-m.yes}%"></div></div></div>
+    <div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div>
+    <div class="foot"><span>${m.bettors} fighters</span><span>${X.money(m.vol)} vol</span></div>
+  </article>`,
+  after() {
+    document.getElementById('hy').textContent = hero.yes + '%';
+    document.getElementById('hn').textContent = (100 - hero.yes) + '%';
+    document.getElementById('heroBar').innerHTML = X.bar(hero);
+    document.getElementById('heroPlates').innerHTML = X.pickBtn(hero, 0, `<span>P1 · ${hero.sides[0]}</span><b>${hero.yes}%</b>`) + X.pickBtn(hero, 1, `<span>P2 · ${hero.sides[1]}</span><b>${100-hero.yes}%</b>`);
+  }
+});
+const feed = [['YES', '@soltrader took Lakers · 40'], ['NO', '@anon faded BTC $55k · 25'], ['YES', '@gm_dev took Agave ships · 10'], ['NO', '@ct_kid took Xtreme · 50']];
+let fi = 0; const lower = document.getElementById('lower');
+setInterval(() => {
+  const [s, t] = feed[fi++ % feed.length];
+  const d = document.getElementById('ldot'); d.textContent = s; d.style.background = s === 'YES' ? 'var(--yes)' : 'var(--no)';
+  document.getElementById('ltxt').textContent = t; lower.classList.add('show');
+  setTimeout(() => lower.classList.remove('show'), 3200);
+}, 5200);
+</script>
+</body></html>

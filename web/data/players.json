@@ -1,0 +1,31 @@
+{
+  "players": {
+    "8hXnjob2dbvCYmKrno2tEMJnrvK2MTKM5xN149gvQ4c9": {
+      "handle": "primenic_eth",
+      "baseline": 2076.706326011652,
+      "volume": 11,
+      "trades": 2,
+      "sigs": [
+        "53pM6kdjmFfP6A7Yzif1Ybuo3VCYrghZ3XtF4SzHDYXXjztLQC4sJZpE2U9RDvUMhPHLvaRWPCGdMxPX1jAmAN4T",
+        "48ifhNiZ8SA3RH8CNSy22d1XB9ZuntPdMKVA3KaFybBXKQwxQGnoRkRwoTg4nbnZzxkpvkCnCbacDA5LFjMXTmgP"
+      ],
+      "joined": 1795297697861,
+      "lastClaim": 1795297736292,
+      "claimed": 1000
+    },
+    "Azj3iWkq5FU4DYw4HqucVLzmQ6HTnUioqxSkUbJdAXr8": {
+      "handle": "",
+      "baseline": 1100,
+      "volume": 17.56,
+      "trades": 3,
+      "sigs": [
+        "UWoqzMBo3UZhFV9Qgezjf8fqzRpZzG3hF7fwuAvJbsChksZK2AEV7Yx8xgtXS2urzxdPiMXM7y9tBqouEvnunQg",
+        "3hjMZsRoDPrVArkEjRMFiCpE8AizrFcsS9XYKyjFzsPjDTRJqxjLdsC1msGvvEyuH48UvZM6MgYUfXodAsiCPysJ",
+        "56WgaHZe84RaPyC86Xs4ijvfj4WbHwjkDP38Udo3e6bCM1wVVW4Lh9CDktxrZGNenUbbr8xSvNf783FwAYqq2f6Y"
+      ],
+      "joined": 1795297978265,
+      "lastClaim": 1795297981426,
+      "claimed": 100
+    }
+  }
+}

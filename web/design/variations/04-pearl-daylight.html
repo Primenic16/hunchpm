@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 04 Pearl Daylight</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #f5f2fb; --panel: #fff; --panel2: #f0ebf8; --ink: #1d1530; --mute: #6f6688; --line: rgba(29,21,48,.08); --money: #b57a00; --you: #7c5cff; --yes-d: #0d8f68; --no-d: #d2266f; }
+body { background: radial-gradient(900px 500px at 10% -10%, #d9fff1, transparent 60%), radial-gradient(900px 500px at 100% 0%, #ffe0ef, transparent 55%), var(--bg); }
+.top { display: flex; align-items: center; gap: 16px; padding: 18px 32px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; }
+.top nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; box-shadow: 0 2px 10px rgba(60,30,120,.06); overflow-x: auto; scrollbar-width: none; }
+.top nav button { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--mute); white-space: nowrap; }
+.top nav button.on { background: var(--ink); color: #fff; }
+.connect { margin-left: auto; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 800; white-space: nowrap; }
+.hero { margin: 8px 32px 0; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 20px; padding: 28px 36px; border-radius: 28px; background: #fff; box-shadow: 0 10px 40px rgba(60,30,120,.08); overflow: hidden; position: relative; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 50px); line-height: 1.02; letter-spacing: -.02em; }
+.hero h1 .y { color: var(--yes-d); } .hero h1 .n { color: var(--no-d); }
+.hero p { margin: 0 0 18px; color: var(--mute); font-size: 17px; max-width: 460px; }
+.hero .duo { position: relative; height: 250px; }
+.hero .duo img { position: absolute; bottom: -28px; height: 280px; }
+.hero .duo .a { left: 0; } .hero .duo .b { right: 0; }
+.quick { display: flex; gap: 8px; flex-wrap: wrap; }
+.quick button { padding: 9px 14px; border-radius: 999px; background: var(--panel2); font-weight: 700; font-size: 14px; }
+.wrap { display: grid; grid-template-columns: 1fr 340px; gap: 24px; padding: 24px 32px 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 20px; padding: 16px; display: grid; gap: 12px; box-shadow: 0 4px 18px rgba(60,30,120,.06); transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(60,30,120,.1); }
+.card .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--mute); }
+.card .meta i { width: 22px; height: 22px; border-radius: 7px; background: var(--cat); opacity: .9; }
+.card .meta span:last-child { margin-left: auto; font-family: var(--mono); }
+.card .q { font-size: 17px; font-weight: 800; line-height: 1.22; min-height: 42px; }
+.card .hb { height: 8px; background: var(--panel2); }
+.card .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pk { border-radius: 14px; padding: 11px 12px; }
+.pk-yes { color: var(--yes-d); background: #e4fbf3; box-shadow: none; } .pk-no { color: var(--no-d); background: #ffe8f2; box-shadow: none; }
+.pk-yes.picked { background: var(--yes-d); color: #fff; } .pk-no.picked { background: var(--no-d); color: #fff; }
+.side h3 { margin: 0 0 10px; font-size: 16px; }
+.slip-card, .slip-empty, .slip-tog { box-shadow: 0 6px 24px rgba(60,30,120,.08); }
+.slip-say { background: var(--panel2); }
+.side-yes .slip-side { color: var(--yes-d); } .side-no .slip-side { color: var(--no-d); }
+.side-yes .slip-lock { color: #fff; background: var(--yes-d); box-shadow: 0 3px 0 #06573f; } .side-no .slip-lock { color: #fff; background: var(--no-d); box-shadow: 0 3px 0 #8d0f45; }
+.slip-amts button.on { color: #fff; }
+.slip-stamp.win { color: var(--yes-d); border-color: var(--yes-d); }
+#hx-toast { background: var(--ink); }
+@media (max-width: 980px) { .wrap { grid-template-columns: 1fr; padding: 16px; } .hero { margin: 0 16px; grid-template-columns: 1fr; padding: 22px; } .top { padding: 14px 16px; flex-wrap: wrap; } .top nav { order: 3; width: 100%; } .hero .duo { height: 200px; } .hero .duo img { height: 230px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">Connect</button>
+</header>
+<section class="hero">
+  <div>
+    <h1>Call it <span class="y">YES</span>.<br>Fade it <span class="n">NO</span>.</h1>
+    <p>Quick calls on Solana, sports and the hackathon. Every market says who settles it and when.</p>
+    <div class="quick"><button data-filter="NBA">Tonight's NBA</button><button data-filter="PULSE">5-minute Solana rounds</button><button data-filter="META">Hackathon calls</button></div>
+  </div>
+  <div class="duo"><img class="a" src="../../public/mascots/haiko.png" alt="Haiko"><img class="b" src="../../public/mascots/iiena.png" alt="Iiena"></div>
+</section>
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+  <aside class="side"><h3>Your slip</h3><div id="slip"></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(32) + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="card" style="--cat:${X.CAT_COLOR[m.cat]}">
+    <div class="meta"><i></i><span>${m.topic}</span><span>${m.ends}</span></div>
+    <div class="q">${m.q}</div>${X.bar(m)}
+    <div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`
+});
+</script>
+</body></html>

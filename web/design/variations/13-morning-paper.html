@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 13 Morning Paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Franklin:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #f3eee2; --panel: #fbf8f0; --panel2: #e9e2d0; --ink: #1b1712; --mute: #6b6252; --line: #1b1712; --you: #1b1712; --money: #1b1712; --yes-d: #0a8a60; --no-d: #c9206f; --font: 'Libre Franklin', sans-serif; }
+body { background: var(--bg); }
+.paper { max-width: 1240px; margin: 0 auto; padding: 18px 28px 80px; }
+.ears { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 700 12px var(--font); text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+.ears button { text-transform: uppercase; letter-spacing: .1em; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); }
+.mast { text-align: center; border-bottom: 4px double var(--ink); padding: 6px 0 10px; }
+.mast h1 { margin: 0; font: 900 clamp(44px, 9vw, 104px)/1 'Playfair Display', serif; letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 14px; }
+.dateline { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--ink); padding: 6px 0; font: 700 12px var(--font); text-transform: uppercase; letter-spacing: .12em; }
+.sections { display: flex; gap: 2px; justify-content: center; padding: 8px 0; border-bottom: 1px solid var(--ink); overflow-x: auto; scrollbar-width: none; }
+.sections button { padding: 4px 12px; font: 800 13px var(--font); text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; white-space: nowrap; }
+.sections button.on { background: var(--ink); color: var(--bg); }
+.lead { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; padding: 22px 0; border-bottom: 1px solid var(--ink); }
+.photo { position: relative; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 120%, #d8cfb8, #efe8d6); display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 320px; }
+.photo img { height: 320px; object-fit: contain; object-position: bottom; filter: saturate(.75) contrast(1.05); }
+.photo .l { justify-self: end; } .photo .r { justify-self: start; }
+.cap { font: 500 12px var(--font); color: var(--mute); margin-top: 6px; font-style: italic; }
+.kicker { font: 800 12px var(--font); text-transform: uppercase; letter-spacing: .14em; color: var(--no-d); }
+.lead h2 { margin: 6px 0 10px; font: 900 clamp(30px, 4vw, 46px)/1.04 'Playfair Display', serif; }
+.lead p { margin: 0 0 14px; font: 500 16px/1.55 Georgia, serif; }
+.lead p::first-letter { float: left; font: 900 52px/0.85 'Playfair Display', serif; padding: 4px 8px 0 0; }
+.lead .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.cols { display: grid; grid-template-columns: 1fr 330px; gap: 28px; padding-top: 20px; }
+.grid { columns: 3 230px; column-gap: 24px; column-rule: 1px solid rgba(27,23,18,.35); }
+.story { break-inside: avoid; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid rgba(27,23,18,.3); display: grid; gap: 8px; }
+.story h3 { margin: 0; font: 700 21px/1.15 'Playfair Display', serif; }
+.story .by { font: 700 11px var(--font); color: var(--mute); text-transform: uppercase; letter-spacing: .1em; }
+.story .odds { font: 500 14px/1.5 Georgia, serif; }
+.story .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hb { height: 8px; border-radius: 0; gap: 0; border: 1px solid var(--ink); }
+.pk { border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--ink) !important; background: transparent !important; color: var(--ink) !important; }
+.pk.picked.pk-yes { background: var(--yes) !important; } .pk.picked.pk-no { background: var(--no) !important; }
+.side h4 { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--ink); font: 900 22px 'Playfair Display', serif; }
+.slip-card, .slip-empty { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--ink); }
+.slip-tog { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--ink); }
+.slip-tog button.on { background: var(--ink); color: var(--bg); }
+.slip-amts button.on { color: var(--bg); }
+.slip-say { background: var(--panel2); font-family: Georgia, serif; font-style: italic; font-weight: 500; }
+.slip-lock { color: var(--ink) !important; }
+.slip-reroll { background: var(--panel2); }
+.quote { margin-top: 18px; padding: 14px; border-top: 3px solid var(--ink); font: 700 italic 20px/1.3 'Playfair Display', serif; }
+.quote small { display: block; margin-top: 6px; font: 700 11px var(--font); font-style: normal; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+@media (max-width: 900px) { .lead, .cols { grid-template-columns: 1fr; } .photo img { height: 230px; } .photo { min-height: 230px; } .paper { padding: 14px 16px 80px; } .dateline span:nth-child(2) { display: none; } }
+</style></head>
+<body>
+<div class="paper">
+  <div class="ears"><span>Late edition · mockup</span><button data-toast="Mockup: no account needed to read the paper.">Subscribe</button></div>
+  <header class="mast"><h1><span id="logo"></span>The Daily Hunch</h1></header>
+  <div class="dateline"><span id="date"></span><span>All the odds fit to print</span><span>Solana edition</span></div>
+  <nav class="sections" id="nav"></nav>
+  <section class="lead">
+    <div><div class="photo"><img class="l" src="../../public/mascots/haiko.png" alt="Haiko"><img class="r" src="../../public/mascots/iiena.png" alt="Iiena"></div>
+      <div class="cap">Haiko (left) and Iiena square off before tonight's tip-off. Photo: HUNCH desk.</div></div>
+    <div id="lead"></div>
+  </section>
+  <div class="cols">
+    <div class="grid" id="grid"></div>
+    <aside class="side"><h4>Your Ticket</h4><div id="slip"></div>
+      <div class="quote" id="quote"></div></aside>
+  </div>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(64, '#1b1712');
+document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+document.getElementById('nav').innerHTML = X.filters();
+const feat = X.MARKETS.find(m => m.key === 'lakers');
+const QUOTES = [["it's happening. lock it in.", 'Haiko, YES side'], ['read the rules first. then click.', 'Iiena, NO side'], ['nothing open. patience is a position.', 'Iiena, NO side']];
+let qi = 0;
+const desk = m => m.yes >= 50 ? 'Haiko' : 'Iiena';
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<article class="story"><span class="kicker">${m.topic}</span><h3>${m.q}</h3><span class="by">By the ${desk(m)} desk · closes in ${m.ends}</span>
+    <div class="odds">The crowd puts ${m.sides[0]} at ${m.yes}% and ${m.sides[1]} at ${100 - m.yes}%, with ${m.bettors} people in.</div>${X.bar(m)}<div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></article>`,
+  after() {
+    document.getElementById('lead').innerHTML = `<span class="kicker">Main event · tonight</span><h2>${feat.sides[0]} at ${feat.sides[1]}: the city picks a side</h2>
+      <p>The crowd has ${feat.sides[1]} slightly ahead at ${100 - feat.yes}%. Haiko calls it a comeback night for ${feat.sides[0]}; Iiena says fade it and read the injury report first.</p>${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+    document.getElementById('quote').innerHTML = `“${QUOTES[qi][0]}”<small>${QUOTES[qi][1]} · <button data-q style="text-decoration:underline">next quote</button></small>`;
+  }
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-q]')) { qi = (qi + 1) % QUOTES.length; X.render(); } });
+</script>
+</body></html>

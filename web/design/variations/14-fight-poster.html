@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUNCH 14 Fight Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root { --bg: #efe3c8; --panel: #f8efd9; --panel2: #e4d4b0; --ink: #221a12; --mute: #6e5d45; --line: rgba(34,26,18,.25); --red: #c8361f; --you: #221a12; --money: #221a12; --yes-d: #0b8a62; --no-d: #c41f6c; }
+body { background: radial-gradient(circle at 50% 30%, #f6ecd4, #e2d1ab 90%); }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(34,26,18,.08) 1px, transparent 1.4px); background-size: 5px 5px; mix-blend-mode: multiply; }
+.top { display: flex; align-items: center; gap: 14px; padding: 14px 28px; border-bottom: 3px solid var(--ink); }
+.brand { display: flex; gap: 10px; align-items: center; font: 26px 'Alfa Slab One', serif; }
+.top nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.top nav button { font: 700 15px Oswald, sans-serif; text-transform: uppercase; letter-spacing: .08em; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+.top nav button.on { background: var(--ink); color: var(--bg); }
+.connect { margin-left: auto; font: 700 15px Oswald, sans-serif; letter-spacing: .1em; padding: 7px 16px; border-radius: 999px; background: var(--red); color: #fff; white-space: nowrap; }
+.poster { max-width: 1100px; margin: 24px auto 0; padding: 0 24px; text-align: center; }
+.poster .pre { font: 700 18px Oswald, sans-serif; letter-spacing: .4em; color: var(--red); }
+.poster h1 { margin: 4px 0 0; font: clamp(44px, 9vw, 110px)/.9 'Alfa Slab One', serif; letter-spacing: .01em; }
+.poster h1 .y { color: var(--yes-d); } .poster h1 .n { color: var(--no-d); } .poster h1 .vs { font-size: .45em; color: var(--red); vertical-align: middle; }
+.ring { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: 10px; margin-top: 10px; }
+.ring img { height: 340px; object-fit: contain; object-position: bottom; filter: sepia(.25) contrast(1.05); }
+.ring .l { justify-self: end; } .ring .r { justify-self: start; }
+.tape { align-self: center; border: 3px solid var(--ink); border-radius: 14px; background: var(--panel); padding: 14px; display: grid; gap: 8px; }
+.tape h2 { margin: 0; font: 22px 'Alfa Slab One', serif; }
+.tape .q { font-weight: 800; font-size: 15px; line-height: 1.25; }
+.tape table { width: 100%; border-collapse: collapse; font: 700 14px Oswald, sans-serif; text-transform: uppercase; }
+.tape td { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.tape td:first-child { text-align: left; color: var(--yes-d); font-family: var(--mono); } .tape td:last-child { text-align: right; color: var(--no-d); font-family: var(--mono); } .tape td:nth-child(2) { color: var(--mute); letter-spacing: .1em; }
+.tape .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.strap { margin: 18px 0 0; padding: 10px; background: var(--ink); color: var(--bg); font: 700 16px Oswald, sans-serif; letter-spacing: .3em; border-radius: 10px; }
+.wrap { display: grid; grid-template-columns: 1fr 340px; gap: 28px; max-width: 1240px; margin: 24px auto 0; padding: 0 24px 80px; }
+.bill h3, .side h3 { margin: 0 0 10px; font: 24px 'Alfa Slab One', serif; }
+.grid { display: grid; }
+.bout { display: grid; grid-template-columns: 56px 1fr 230px; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 2px solid var(--ink); }
+.bout .no { font: 30px 'Alfa Slab One', serif; color: var(--red); }
+.bout .q { font-weight: 800; font-size: 16px; line-height: 1.2; }
+.bout .m { font: 700 12px Oswald, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+.bout .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bout .pk { flex-direction: column; gap: 0; padding: 6px; }
+.pk { border-radius: 10px; }
+.pk-yes { color: var(--yes-d); background: rgba(11,138,98,.1); box-shadow: inset 0 0 0 2px var(--yes-d); } .pk-no { color: var(--no-d); background: rgba(196,31,108,.08); box-shadow: inset 0 0 0 2px var(--no-d); }
+.pk-yes.picked { background: var(--yes-d); color: #fff; } .pk-no.picked { background: var(--no-d); color: #fff; }
+.hb { border: 2px solid var(--ink); height: 12px; gap: 0; }
+.stub { position: relative; border: 3px solid var(--ink); border-radius: 16px; padding: 6px; background: var(--panel); }
+.stub::before { content: ''; position: absolute; left: 10px; right: 10px; top: 54px; border-top: 3px dashed var(--ink); opacity: .35; }
+.stub .hd { font: 700 13px Oswald, sans-serif; letter-spacing: .3em; text-align: center; padding: 8px 0 20px; }
+.slip-card, .slip-empty, .slip-tog { background: transparent; }
+.slip-tog { box-shadow: inset 0 0 0 2px var(--ink); }
+.slip-tog button.on { background: var(--ink); color: var(--bg); }
+.slip-amts button.on { color: var(--bg); }
+.slip-say { background: var(--panel2); }
+.slip-reroll { background: var(--panel2); }
+.slip-lock { color: #fff !important; }
+@media (max-width: 900px) { .ring { grid-template-columns: 1fr 1fr; } .tape { grid-column: 1 / -1; grid-row: 1; } .ring img { height: 210px; } .wrap { grid-template-columns: 1fr; padding: 0 16px 80px; } .top { flex-wrap: wrap; padding: 12px 16px; } .top nav { order: 3; width: 100%; } .poster { padding: 0 16px; } }
+@media (max-width: 600px) { .bout { grid-template-columns: 40px 1fr; } .bout .btns { grid-column: 1 / -1; } .strap { letter-spacing: .12em; font-size: 13px; } }
+</style></head>
+<body>
+<header class="top">
+  <div class="brand" id="logo"></div>
+  <nav id="nav"></nav>
+  <button class="connect" data-toast="Mockup: wallet connect lives in the real app.">CONNECT</button>
+</header>
+<section class="poster">
+  <div class="pre">FIGHT NIGHT · LIVE ON SOLANA</div>
+  <h1><span class="y">HAIKO</span> <span class="vs">VS</span> <span class="n">IIENA</span></h1>
+  <div class="ring">
+    <img class="l" src="../../public/mascots/haiko.png" alt="Haiko">
+    <div class="tape" id="tape"></div>
+    <img class="r" src="../../public/mascots/iiena.png" alt="Iiena">
+  </div>
+  <div class="strap">THE BELIEVER · TEN BOUTS ON THE CARD · THE SKEPTIC</div>
+</section>
+<div class="wrap">
+  <div class="bill"><h3>The Undercard</h3><div class="grid" id="grid"></div></div>
+  <aside class="side"><h3>Your Ticket</h3><div class="stub"><div class="hd">ADMIT ONE · RINGSIDE</div><div id="slip"></div></div></aside>
+</div>
+<a class="back" href="index.html">All 20 looks</a>
+<script src="kit.js?v=4"></script>
+<script>
+const X = HUNCH;
+document.getElementById('logo').innerHTML = X.logo(32, '#221a12') + 'HUNCH';
+document.getElementById('nav').innerHTML = X.filters();
+const feat = X.MARKETS.find(m => m.key === 'dota');
+X.mount({
+  grid: '#grid', slip: '#slip',
+  card: m => `<div class="bout"><div class="no">${String(X.MARKETS.indexOf(m) + 1).padStart(2, '0')}</div><div><div class="m">${m.topic} · ${m.ends} · ${m.bettors} in the crowd</div><div class="q">${m.q}</div></div><div class="btns">${X.pickBtn(m,0)}${X.pickBtn(m,1)}</div></div>`,
+  after() {
+    document.getElementById('tape').innerHTML = `<h2>MAIN EVENT</h2><div class="q">${feat.q}</div>
+      <table><tr><td>${feat.yes}%</td><td>CROWD</td><td>${100 - feat.yes}%</td></tr><tr><td>${feat.sides[0].toUpperCase()}</td><td>CORNER</td><td>${feat.sides[1].toUpperCase()}</td></tr><tr><td>${X.money(feat.vol)}</td><td>VOLUME · PEOPLE</td><td>${feat.bettors}</td></tr><tr><td colspan="3" style="text-align:center;color:var(--red)">ENDS IN ${feat.ends.toUpperCase()}</td></tr></table>
+      ${X.bar(feat)}<div class="row">${X.pickBtn(feat,0)}${X.pickBtn(feat,1)}</div>`;
+  }
+});
+</script>
+</body></html>

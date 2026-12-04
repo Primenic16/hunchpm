@@ -1,0 +1,30 @@
+{
+  "out_dir": "public/voice",
+  "language": "English",
+  "voices": {
+    "haiko": {
+      "instruct": "A young woman in her mid twenties, bright, sunny and sporty, energetic and upbeat, clear American accent, medium-high pitch, smiling while she talks, fast friendly pace, close to the microphone.",
+      "seed": 21,
+      "post": "clean"
+    },
+    "iiena": {
+      "instruct": "A young African American woman in her mid twenties, cool, confident and teasing, smooth low-medium pitch, relaxed unhurried pace, a playful smirk in her voice, close to the microphone.",
+      "seed": 33,
+      "post": "clean"
+    }
+  },
+  "lines": {
+    "t01": { "voice": "haiko", "text": "Hi! I'm Haiko." },
+    "t02": { "voice": "iiena", "text": "And I'm Iiena. She says yes to everything." },
+    "t03": { "voice": "haiko", "text": "Every market on Hunch is one simple question." },
+    "t04": { "voice": "iiena", "text": "You pick yes, or you pick no. That's it." },
+    "h01": { "voice": "haiko", "text": "And we're your AI agents. We help before every bet." },
+    "h02": { "voice": "iiena", "text": "Lineups, injuries, odds moves. Know before you bet." },
+    "t05": { "voice": "haiko", "text": "The odds are real. They move with every bet, right on Solana." },
+    "t06": { "voice": "iiena", "text": "And a robot ref settles it. No arguing. Not even with me." },
+    "t07": { "voice": "haiko", "text": "Stack your picks into a combo." },
+    "t08": { "voice": "iiena", "text": "Then post your slip, so everyone knows who called it." },
+    "t09": { "voice": "haiko", "text": "It's free to play on devnet, right now!" },
+    "t10": { "voice": "iiena", "text": "So. Are you a yes, or a no?" }
+  }
+}
