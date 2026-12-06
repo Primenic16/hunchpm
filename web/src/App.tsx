@@ -619,7 +619,7 @@ export default function App() {
       {!wide && slip && renderSlip(false)}
 
       <footer className="foot">
-        <span>Built on the <a href="https://predict-pm-amm.dev/" target="_blank" rel="noreferrer">$PREDICT pm-AMM</a> · Solana devnet · test coins only</span>
+        <span>Built on the <a href="https://predict-pm-amm.dev/" target="_blank" rel="noreferrer">$PREDICT pm-AMM</a> · Solana devnet · test coins only · RPC powered by <a href="https://www.helius.dev/" target="_blank" rel="noreferrer">Helius</a></span>
         {builder && <a href={solscanAcct(builder)} target="_blank" rel="noreferrer">Market maker wallet</a>}
       </footer>
 

@@ -2,7 +2,7 @@
 
 **An anime-themed prediction market on Solana that wants you to win.**
 
-Live (devnet): **https://hunchpm.xyz**
+Live (devnet): **https://hunchpm.xyz** · Solana RPC powered by [Helius](https://www.helius.dev/)
 
 Prediction markets hand you a price and a button and leave you to bet blind. HUNCH puts the facts next to every bet, and it is the first prediction market that asks what *you* think, scores how good your hunches are, and stops you when you're on tilt.
 
