@@ -7,7 +7,14 @@ const { AnchorProvider, Wallet } = require("@anchor-lang/core");
 const { getAssociatedTokenAddressSync } = require("@solana/spl-token");
 const { PmAmmClient } = require("@pm-amm/sdk");
 
-const DEVNET_RPC = process.env.RPC_URL || "https://api.devnet.solana.com";
+// RPC_URL must be a devnet endpoint; a Helius mainnet URL pasted here is switched to the same key on devnet,
+// and any other mainnet URL is ignored, so test trades can never go to mainnet
+const devnetUrl = (u) => {
+  if (!u) return "https://api.devnet.solana.com";
+  if (/mainnet\.helius-rpc\.com/.test(u)) return u.replace("mainnet.helius-rpc.com", "devnet.helius-rpc.com");
+  return /mainnet/i.test(u) ? "https://api.devnet.solana.com" : u;
+};
+const DEVNET_RPC = devnetUrl(process.env.RPC_URL);
 const MAINNET_RPC = process.env.MAINNET_RPC_URL || "https://api.mainnet-beta.solana.com"; // read-only truth source
 const FAUCET = "https://pm-amm-devnet.vercel.app/api/faucet";
 const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
