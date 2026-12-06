@@ -8,12 +8,13 @@ import { PmAmmClient } from "@pm-amm/sdk";
 import { i80f48ToNumber, priceFromReserves, estimateSwapOutput } from "@pm-amm/sdk/math";
 import bs58 from "bs58";
 
-export const DEVNET_RPC: string = (import.meta as any).env?.VITE_DEVNET_RPC || "https://api.devnet.solana.com";
+// Our own relay (Helius devnet behind it) first: the free public server often refuses or errors for players.
+export const DEVNET_RPC: string = (import.meta as any).env?.VITE_DEVNET_RPC || (typeof location !== "undefined" ? location.origin + "/api/devnet" : "https://api.devnet.solana.com");
 
 /** fetch that waits and tries again when the Solana server says it is busy (429), instead of failing the bet. */
 const BUSY = /"code"\s*:\s*(429|-32429|-32029|-32005)\b|rate limit|too many requests/i;
 // Backup server (free, no key, slower): used the moment the main one says busy.
-const BACKUP_RPC = ["/api/devnet", "https://solana-devnet.api.onfinality.io/public"]; // our own relay first: it works even when this player's internet is blocked by the free servers
+const BACKUP_RPC = ["https://api.devnet.solana.com", "https://solana-devnet.api.onfinality.io/public"]; // free public servers, used when our relay is busy or down
 export const rpcFetch: typeof fetch = async (input, init) => {
   let wait = 400;
   const urls = [String(input instanceof Request ? input.url : input), ...BACKUP_RPC];
@@ -21,7 +22,7 @@ export const rpcFetch: typeof fetch = async (input, init) => {
     const url = urls[i % urls.length];
     try {
       const r = await fetch(url, init);
-      if (r.status !== 429 && r.status !== 503) {
+      if (r.status < 400) {
         const t = r.status === 200 ? await r.clone().text() : "";
         if (!(t.length < 600 && BUSY.test(t))) return r;
       }

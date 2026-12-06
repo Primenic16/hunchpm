@@ -69095,7 +69095,13 @@ var require_lib5 = __commonJS({
     var { AnchorProvider, Wallet } = require_cjs();
     var { getAssociatedTokenAddressSync } = require_cjs5();
     var { PmAmmClient } = require_dist5();
-    var DEVNET_RPC = process.env.RPC_URL || "https://api.devnet.solana.com";
+    var devnetUrl = (u) => {
+      if (!u) return "https://api.devnet.solana.com";
+      const h = u.match(/^https?:\/\/([^/?]+)/)?.[1] || "";
+      if (h.endsWith("helius-rpc.com") && h !== "devnet.helius-rpc.com") return u.replace(h, "devnet.helius-rpc.com");
+      return /mainnet/i.test(u) ? "https://api.devnet.solana.com" : u;
+    };
+    var DEVNET_RPC = devnetUrl(process.env.RPC_URL);
     var MAINNET_RPC = process.env.MAINNET_RPC_URL || "https://api.mainnet-beta.solana.com";
     var FAUCET = "https://pm-amm-devnet.vercel.app/api/faucet";
     var PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
