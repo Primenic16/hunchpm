@@ -437,3 +437,62 @@ const Body: React.FC<{ vid: Vid }> = ({ vid }) => {
 
 export const Pitch: React.FC = () => <Ctx.Provider value="pitch"><Body vid="pitch" /></Ctx.Provider>;
 export const Technical: React.FC = () => <Ctx.Provider value="technical"><Body vid="technical" /></Ctx.Provider>;
+
+// ======================= DEMO (straight product walkthrough, real recordings) =======================
+type Step = { name: string; skip: number; title: string; sub: string; keys: Key[] };
+const STEPS: Step[] = [
+  { name: "board", skip: 0, title: "Browse real markets", sub: "Live Polymarket games and questions: NBA, soccer, esports, crypto", keys: [[0, 0.5, 0.5, 1], [200, 0.5, 0.5, 1], [480, 0.42, 0.42, 1.25]] },
+  { name: "scout", skip: 0, title: "Pick a side", sub: "Tap a team and the Battle Ticket opens, with Haiko and Iiena's take", keys: [[0, 0.5, 0.5, 1], [250, 0.5, 0.5, 1], [330, 0.86, 0.45, 1.6]] },
+  { name: "hunchcheck", skip: 20, title: "Hunch Check", sub: "Drag your own chance. See your edge against the crowd before you bet", keys: [[0, 0.5, 0.5, 1], [40, 0.5, 0.5, 1], [80, 0.87, 0.5, 2.0]] },
+  { name: "report", skip: 180, title: "AI game report", sub: "Form, injuries, ESPN lineups and price history. Real facts, written by Gemini", keys: [[0, 0.5, 0.5, 1], [60, 0.5, 0.5, 1], [100, 0.86, 0.4, 1.6], [330, 0.86, 0.35, 1.6], [480, 0.86, 0.4, 1.6], [630, 0.86, 0.5, 1.6], [870, 0.86, 0.6, 1.6]] },
+  { name: "tilt", skip: 10, title: "Tilt Guard", sub: "Bet too much of your bankroll and Hunch steps in before you do", keys: [[0, 0.5, 0.5, 1], [40, 0.5, 0.5, 1], [85, 0.87, 0.55, 1.9]] },
+  { name: "share", skip: 150, title: "Your slip", sub: "Every bet is a real trade on a Solana devnet pool, ready to share", keys: [[0, 0.5, 0.5, 1.1], [70, 0.5, 0.5, 1.6]] },
+  { name: "score", skip: 10, title: "Portfolio", sub: "Open positions, cash out, and your record", keys: [[0, 0.5, 0.5, 1], [60, 0.5, 0.5, 1], [100, 0.85, 0.4, 1.7]] },
+  { name: "sharpest", skip: 10, title: "Sharpest board", sub: "Ranked by how good your hunches are, not how much you bet", keys: [[0, 0.5, 0.5, 1], [60, 0.5, 0.5, 1], [100, 0.85, 0.35, 1.7]] },
+];
+const D_INTRO = 105, D_OUTRO = 165;
+const stepLen = (s: Step) => LEN[s.name] - s.skip - 2;
+const D_PLAN = (() => { let at = D_INTRO; return STEPS.map((s) => { const p = { ...s, from: at, to: at + stepLen(s) }; at += stepLen(s); return p; }); })();
+export const DEMO_TOTAL = D_PLAN[D_PLAN.length - 1].to + D_OUTRO;
+
+const StepBar: React.FC<{ i: number; from: number }> = ({ i, from }) => {
+  const s = useIn(from + 4, 13); const st = STEPS[i];
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 26, display: "flex", justifyContent: "center" }}>
+      <div style={{ opacity: Math.min(1, s), transform: `translateY(${(1 - Math.min(1, s)) * 40}px)`, display: "flex", alignItems: "center", gap: 22, background: "rgba(21,11,34,.95)", border: `4px solid ${C.frame}`, borderRadius: 26, padding: "12px 28px", boxShadow: "0 12px 40px rgba(0,0,0,.5)" }}>
+        <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, color: C.ink, background: C.lemon, borderRadius: 14, padding: "4px 16px" }}>{i + 1}/{STEPS.length}</span>
+        <span style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 40, color: C.bar, whiteSpace: "nowrap" }}>{st.title}</span>
+        <span style={{ fontFamily: DISPLAY, fontWeight: 500, fontSize: 30, color: C.frame }}>{st.sub}</span>
+      </div>
+    </div>
+  );
+};
+
+export const Demo: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = useIn(6, 10);
+  const box = { x: 200, y: 22, w: 1520 };
+  return (
+    <AbsoluteFill style={{ background: C.ink }}>
+      <Backdrop />
+      {f < D_INTRO + 6 && (
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: interpolate(f, [D_INTRO - 12, D_INTRO + 6], [1, 0], clamp) }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 40, transform: `scale(${a})` }}><Logo size={190} /><Word px={170} /></div>
+          <div style={{ marginTop: 46, fontFamily: DISPLAY, fontWeight: 700, fontSize: 52, color: C.bar, opacity: Math.min(1, a) }}>Product demo · the real app on Solana devnet</div>
+          <div style={{ marginTop: 26, opacity: Math.min(1, a) }}><Chip size={36} bg={C.frame} fg={C.ink}>hunchpm.xyz</Chip></div>
+        </AbsoluteFill>
+      )}
+      {D_PLAN.map((p, i) => (
+        <React.Fragment key={p.name}>
+          <Screen name={p.name} from={p.from} to={p.to} skip={p.skip} keys={p.keys} box={box} />
+          {f >= p.from && f < p.to && <StepBar i={i} from={p.from} />}
+        </React.Fragment>
+      ))}
+      {D_PLAN.slice(1).map((p) => (
+        <Sequence key={`w${p.name}`} from={p.from - 4} durationInFrames={40}><Audio src={staticFile("sfx/whoosh.wav")} volume={0.2} /></Sequence>
+      ))}
+      {f >= D_PLAN[D_PLAN.length - 1].to && <EndCard at={D_PLAN[D_PLAN.length - 1].to} sub="Free to play on Solana devnet, right now" extra={<Chip size={30}>github.com/Primenic16/hunchpm</Chip>} />}
+      <Audio src={staticFile("music.wav")} loop volume={(g) => 0.24 * interpolate(g, [0, 20], [0, 1], clamp) * interpolate(g, [DEMO_TOTAL - 50, DEMO_TOTAL], [1, 0], clamp)} />
+    </AbsoluteFill>
+  );
+};
