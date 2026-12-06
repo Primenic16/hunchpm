@@ -11,7 +11,8 @@ const { PmAmmClient } = require("@pm-amm/sdk");
 // and any other mainnet URL is ignored, so test trades can never go to mainnet
 const devnetUrl = (u) => {
   if (!u) return "https://api.devnet.solana.com";
-  if (/mainnet\.helius-rpc\.com/.test(u)) return u.replace("mainnet.helius-rpc.com", "devnet.helius-rpc.com");
+  const h = u.match(/^https?:\/\/([^/?]+)/)?.[1] || "";
+  if (h.endsWith("helius-rpc.com") && h !== "devnet.helius-rpc.com") return u.replace(h, "devnet.helius-rpc.com"); // any Helius mainnet/beta URL -> same key on devnet
   return /mainnet/i.test(u) ? "https://api.devnet.solana.com" : u;
 };
 const DEVNET_RPC = devnetUrl(process.env.RPC_URL);
