@@ -245,6 +245,7 @@ const EndCard: React.FC<{ at: number; sub: string; extra?: React.ReactNode }> = 
         </div>
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 42, color: C.ink, background: C.frame, borderRadius: 18, padding: "12px 30px" }}>hunchpm.xyz</div>
         {extra}
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 26, color: C.frame, letterSpacing: 1 }}>Solana RPC powered by Helius</div>
       </div>
     </AbsoluteFill>
   );
@@ -480,6 +481,7 @@ export const Demo: React.FC = () => {
           <div style={{ display: "flex", alignItems: "center", gap: 40, transform: `scale(${a})` }}><Logo size={190} /><Word px={170} /></div>
           <div style={{ marginTop: 46, fontFamily: DISPLAY, fontWeight: 700, fontSize: 52, color: C.bar, opacity: Math.min(1, a) }}>Product demo · the real app on Solana devnet</div>
           <div style={{ marginTop: 26, opacity: Math.min(1, a) }}><Chip size={36} bg={C.frame} fg={C.ink}>hunchpm.xyz</Chip></div>
+          <div style={{ marginTop: 22, fontFamily: MONO, fontWeight: 700, fontSize: 26, color: C.frame, opacity: Math.min(1, a) }}>Solana RPC powered by Helius</div>
         </AbsoluteFill>
       )}
       {D_PLAN.map((p, i) => (
