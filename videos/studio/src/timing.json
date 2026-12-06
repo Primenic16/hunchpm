@@ -1,0 +1,555 @@
+{
+ "fps": 30,
+ "pitch": {
+  "total": 4656,
+  "lines": [
+   {
+    "id": "p01",
+    "speaker": "iiena",
+    "scene": 1,
+    "text": "Here's the thing. Most people bet blind.",
+    "start": 300,
+    "dur": 92
+   },
+   {
+    "id": "p02",
+    "speaker": "haiko",
+    "scene": 1,
+    "text": "They see a price, get a feeling, and tap. No idea if that feeling is any good.",
+    "start": 401,
+    "dur": 166
+   },
+   {
+    "id": "p03",
+    "speaker": "iiena",
+    "scene": 1,
+    "text": "Then they lose, bet bigger to win it back, and lose again.",
+    "start": 576,
+    "dur": 113
+   },
+   {
+    "id": "p04",
+    "speaker": "haiko",
+    "scene": 2,
+    "text": "Hunch fixes that. It's a prediction market that teaches you to read the odds.",
+    "start": 716,
+    "dur": 123
+   },
+   {
+    "id": "p05",
+    "speaker": "iiena",
+    "scene": 2,
+    "text": "Our motto? Know what you're betting on.",
+    "start": 848,
+    "dur": 99
+   },
+   {
+    "id": "p06",
+    "speaker": "haiko",
+    "scene": 3,
+    "text": "Sports, esports, crypto. Every market is one yes or no question, with a live price.",
+    "start": 974,
+    "dur": 200
+   },
+   {
+    "id": "p07",
+    "speaker": "haiko",
+    "scene": 4,
+    "text": "Open a slip and you get Hunch Check. Drag the slider to what you really think.",
+    "start": 1201,
+    "dur": 137
+   },
+   {
+    "id": "p08",
+    "speaker": "iiena",
+    "scene": 4,
+    "text": "The crowd says sixty four percent. You say seventy seven? That's thirteen points of edge.",
+    "start": 1347,
+    "dur": 214
+   },
+   {
+    "id": "p09",
+    "speaker": "haiko",
+    "scene": 4,
+    "text": "It shows your expected value, and a pro stake sized with the Kelly rule. One tap to use it.",
+    "start": 1570,
+    "dur": 176
+   },
+   {
+    "id": "p10",
+    "speaker": "iiena",
+    "scene": 4,
+    "text": "Drag below the crowd, and it tells you straight. No edge. Skip it.",
+    "start": 1755,
+    "dur": 147
+   },
+   {
+    "id": "p11",
+    "speaker": "iiena",
+    "scene": 5,
+    "text": "Now try going all in. Three hundred bucks on one pick.",
+    "start": 1929,
+    "dur": 123
+   },
+   {
+    "id": "p12",
+    "speaker": "haiko",
+    "scene": 5,
+    "text": "Tilt Guard steps in. Pros keep it under five percent. Cool off for ten minutes, or say you're sure.",
+    "start": 2061,
+    "dur": 164
+   },
+   {
+    "id": "p13",
+    "speaker": "iiena",
+    "scene": 5,
+    "text": "It also catches rapid fire betting, and chasing your losses.",
+    "start": 2234,
+    "dur": 109
+   },
+   {
+    "id": "p14",
+    "speaker": "haiko",
+    "scene": 6,
+    "text": "Every hunch you lock gets scored when the market settles.",
+    "start": 2370,
+    "dur": 94
+   },
+   {
+    "id": "p15",
+    "speaker": "iiena",
+    "scene": 6,
+    "text": "Your Hunch Score checks your calls against the crowd's prices.",
+    "start": 2473,
+    "dur": 104
+   },
+   {
+    "id": "p16",
+    "speaker": "haiko",
+    "scene": 6,
+    "text": "And The Sharpest board ranks skill, not size. A small wallet that reads games well beats a whale.",
+    "start": 2586,
+    "dur": 176
+   },
+   {
+    "id": "p17",
+    "speaker": "iiena",
+    "scene": 7,
+    "text": "Called it? Post your slip. It prints the crowd's number and yours, with a yellow pin.",
+    "start": 2789,
+    "dur": 164
+   },
+   {
+    "id": "p18",
+    "speaker": "haiko",
+    "scene": 8,
+    "text": "And every slip comes with a real game report. Here's tonight. Grizzlies at Trail Blazers.",
+    "start": 2980,
+    "dur": 193
+   },
+   {
+    "id": "p19",
+    "speaker": "haiko",
+    "scene": 8,
+    "text": "I back Portland. The market makes them sixty percent. They won six of their last ten, and three of the last five meetings.",
+    "start": 3182,
+    "dur": 229
+   },
+   {
+    "id": "p20",
+    "speaker": "iiena",
+    "scene": 8,
+    "text": "And I'll take Memphis at forty. That pays about two and a half times, and the odds moved five points their way this week.",
+    "start": 3420,
+    "dur": 193
+   },
+   {
+    "id": "p20a",
+    "speaker": "haiko",
+    "scene": 8,
+    "text": "Lineups come straight from ESPN. Zach Edey starts at center for Memphis, and Portland is missing Damian Lillard.",
+    "start": 3622,
+    "dur": 221
+   },
+   {
+    "id": "p20b",
+    "speaker": "iiena",
+    "scene": 8,
+    "text": "Plus form and injuries for both teams. Real facts, never made up. Even when the AI is down.",
+    "start": 3852,
+    "dur": 209
+   },
+   {
+    "id": "p21",
+    "speaker": "iiena",
+    "scene": 9,
+    "text": "It all runs on Solana. Real pools, real prices, and a robot ref that settles every market.",
+    "start": 4088,
+    "dur": 183
+   },
+   {
+    "id": "p22",
+    "speaker": "haiko",
+    "scene": 9,
+    "text": "Thin pool? We warn you before your bet moves the price.",
+    "start": 4280,
+    "dur": 113
+   },
+   {
+    "id": "p23",
+    "speaker": "haiko",
+    "scene": 10,
+    "text": "It's free to play on devnet, right now.",
+    "start": 4420,
+    "dur": 63
+   },
+   {
+    "id": "p24",
+    "speaker": "iiena",
+    "scene": 10,
+    "text": "Hunch. Know what you're betting on.",
+    "start": 4492,
+    "dur": 80
+   }
+  ],
+  "scenes": [
+   {
+    "scene": 1,
+    "start": 300,
+    "end": 716
+   },
+   {
+    "scene": 2,
+    "start": 716,
+    "end": 974
+   },
+   {
+    "scene": 3,
+    "start": 974,
+    "end": 1201
+   },
+   {
+    "scene": 4,
+    "start": 1201,
+    "end": 1929
+   },
+   {
+    "scene": 5,
+    "start": 1929,
+    "end": 2370
+   },
+   {
+    "scene": 6,
+    "start": 2370,
+    "end": 2789
+   },
+   {
+    "scene": 7,
+    "start": 2789,
+    "end": 2980
+   },
+   {
+    "scene": 8,
+    "start": 2980,
+    "end": 4088
+   },
+   {
+    "scene": 9,
+    "start": 4088,
+    "end": 4420
+   },
+   {
+    "scene": 10,
+    "start": 4420,
+    "end": 4656
+   }
+  ]
+ },
+ "technical": {
+  "total": 5298,
+  "lines": [
+   {
+    "id": "x01",
+    "speaker": "haiko",
+    "scene": 1,
+    "text": "This is the technical tour of Hunch. How it's built, and how the math works.",
+    "start": 20,
+    "dur": 145
+   },
+   {
+    "id": "x02",
+    "speaker": "iiena",
+    "scene": 2,
+    "text": "The front end is React nineteen with Vite. One app, one slip, every market.",
+    "start": 192,
+    "dur": 224
+   },
+   {
+    "id": "x03",
+    "speaker": "haiko",
+    "scene": 2,
+    "text": "The API lives in web slash server. The same route files run in the Vite dev server, and in one Vercel function.",
+    "start": 425,
+    "dur": 231
+   },
+   {
+    "id": "x04",
+    "speaker": "iiena",
+    "scene": 2,
+    "text": "So dev and production share one router. No drift.",
+    "start": 665,
+    "dur": 133
+   },
+   {
+    "id": "x05",
+    "speaker": "haiko",
+    "scene": 2,
+    "text": "Bets, scores and the leaderboard live in Upstash Redis.",
+    "start": 807,
+    "dur": 113
+   },
+   {
+    "id": "x06",
+    "speaker": "iiena",
+    "scene": 2,
+    "text": "Prices come from Polymarket's gamma and CLOB APIs. Game facts come from ESPN.",
+    "start": 929,
+    "dur": 195
+   },
+   {
+    "id": "x07",
+    "speaker": "haiko",
+    "scene": 2,
+    "text": "And Gemini writes our talk, with a facts only fallback when it's down.",
+    "start": 1133,
+    "dur": 121
+   },
+   {
+    "id": "x08",
+    "speaker": "iiena",
+    "scene": 3,
+    "text": "Here's a bet, step by step. First, you fill the slip.",
+    "start": 1281,
+    "dur": 169
+   },
+   {
+    "id": "x09",
+    "speaker": "haiko",
+    "scene": 3,
+    "text": "The first bet on a market opens a pm AMM pool on Solana devnet.",
+    "start": 1459,
+    "dur": 123
+   },
+   {
+    "id": "x10",
+    "speaker": "iiena",
+    "scene": 3,
+    "text": "Your bet is a swap transaction into that pool, so the price moves with every trade.",
+    "start": 1591,
+    "dur": 181
+   },
+   {
+    "id": "x11",
+    "speaker": "haiko",
+    "scene": 3,
+    "text": "When the game ends, a robot ref reads the result and settles the pool.",
+    "start": 1781,
+    "dur": 125
+   },
+   {
+    "id": "x12",
+    "speaker": "iiena",
+    "scene": 3,
+    "text": "And if the pool is thin, the slip warns you before your stake moves the price.",
+    "start": 1915,
+    "dur": 130
+   },
+   {
+    "id": "x13",
+    "speaker": "haiko",
+    "scene": 4,
+    "text": "Hunch Check turns your hunch into a stake, with the Kelly rule.",
+    "start": 2072,
+    "dur": 113
+   },
+   {
+    "id": "x14",
+    "speaker": "iiena",
+    "scene": 4,
+    "text": "The Kelly fraction is hunch times payout, minus one, over payout minus one.",
+    "start": 2194,
+    "dur": 135
+   },
+   {
+    "id": "x15",
+    "speaker": "haiko",
+    "scene": 4,
+    "text": "We bet a quarter of that, capped at five percent of your bankroll. No edge means no stake.",
+    "start": 2338,
+    "dur": 176
+   },
+   {
+    "id": "x16",
+    "speaker": "iiena",
+    "scene": 4,
+    "text": "Expected value is your stake, times hunch times payout, minus one.",
+    "start": 2523,
+    "dur": 178
+   },
+   {
+    "id": "x17",
+    "speaker": "haiko",
+    "scene": 4,
+    "text": "Market at sixty four, you at seventy six, payout one point five two. That's plus one fifty five on a ten dollar bet.",
+    "start": 2710,
+    "dur": 212
+   },
+   {
+    "id": "x18",
+    "speaker": "iiena",
+    "scene": 5,
+    "text": "When a market settles, we score your hunch with a Brier score.",
+    "start": 2949,
+    "dur": 109
+   },
+   {
+    "id": "x19",
+    "speaker": "haiko",
+    "scene": 5,
+    "text": "It's the average of hunch minus outcome, squared. Lower is better.",
+    "start": 3067,
+    "dur": 118
+   },
+   {
+    "id": "x20",
+    "speaker": "iiena",
+    "scene": 5,
+    "text": "We score the market's price the same way. Your skill is how much you beat it.",
+    "start": 3194,
+    "dur": 166
+   },
+   {
+    "id": "x21",
+    "speaker": "haiko",
+    "scene": 5,
+    "text": "After three settled hunches, your score firms up. Sharper than the market, even, or behind.",
+    "start": 3369,
+    "dur": 176
+   },
+   {
+    "id": "x22",
+    "speaker": "iiena",
+    "scene": 5,
+    "text": "The Sharpest board ranks that skill, not money. A small wallet that reads games well beats a whale.",
+    "start": 3554,
+    "dur": 209
+   },
+   {
+    "id": "x23",
+    "speaker": "haiko",
+    "scene": 6,
+    "text": "Tilt Guard is three simple rules.",
+    "start": 3790,
+    "dur": 61
+   },
+   {
+    "id": "x24",
+    "speaker": "iiena",
+    "scene": 6,
+    "text": "All in is a quarter of your bankroll on one pick. Rapid fire is three bets in ten minutes.",
+    "start": 3860,
+    "dur": 202
+   },
+   {
+    "id": "x25",
+    "speaker": "haiko",
+    "scene": 6,
+    "text": "Chasing is two losses in a row, then double your usual stake. Cool off locks betting for ten minutes.",
+    "start": 4071,
+    "dur": 193
+   },
+   {
+    "id": "x26",
+    "speaker": "iiena",
+    "scene": 7,
+    "text": "Our talk is built from real facts first, so even without Gemini, we say true things.",
+    "start": 4291,
+    "dur": 195
+   },
+   {
+    "id": "x26b",
+    "speaker": "haiko",
+    "scene": 7,
+    "text": "Tonight's Grizzlies game is a good example. ESPN's depth chart and injury report, plus the price history from Polymarket.",
+    "start": 4495,
+    "dur": 226
+   },
+   {
+    "id": "x27",
+    "speaker": "haiko",
+    "scene": 7,
+    "text": "And the share slip prints the crowd and your hunch side by side, with a yellow pin.",
+    "start": 4730,
+    "dur": 130
+   },
+   {
+    "id": "x28",
+    "speaker": "iiena",
+    "scene": 8,
+    "text": "Want to try it? Open any market, drag the Hunch Check slider, or type three hundred to meet Tilt Guard.",
+    "start": 4887,
+    "dur": 219
+   },
+   {
+    "id": "x30",
+    "speaker": "iiena",
+    "scene": 8,
+    "text": "That's Hunch. Know what you're betting on.",
+    "start": 5115,
+    "dur": 99
+   }
+  ],
+  "scenes": [
+   {
+    "scene": 1,
+    "start": 20,
+    "end": 192
+   },
+   {
+    "scene": 2,
+    "start": 192,
+    "end": 1281
+   },
+   {
+    "scene": 3,
+    "start": 1281,
+    "end": 2072
+   },
+   {
+    "scene": 4,
+    "start": 2072,
+    "end": 2949
+   },
+   {
+    "scene": 5,
+    "start": 2949,
+    "end": 3790
+   },
+   {
+    "scene": 6,
+    "start": 3790,
+    "end": 4291
+   },
+   {
+    "scene": 7,
+    "start": 4291,
+    "end": 4887
+   },
+   {
+    "scene": 8,
+    "start": 4887,
+    "end": 5298
+   }
+  ]
+ }
+}

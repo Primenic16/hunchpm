@@ -43,7 +43,7 @@ export function FeedPanel({ me, onClose, onBet, onChallenge, onOpenChallenge, si
 }) {
   const [items, setItems] = useState<FeedItem[] | null>(null);
   const load = () => call<{ items: FeedItem[] }>("/api/feed?limit=60").then((j) => setItems(j.items ?? [])).catch(() => setItems([]));
-  useEffect(() => { load(); const t = setInterval(load, 15_000); return () => clearInterval(t); }, []);
+  useEffect(() => { load(); const t = setInterval(load, 60_000); return () => clearInterval(t); }, []);
   useEscape(onClose);
 
   return (
@@ -131,7 +131,7 @@ export function ChallengePanel({ me, client, focusId, onClose, toast, onDone }: 
     call<{ mine: Challenge[]; open: Challenge[] }>(`/api/challenges?wallet=${me}`).then(setData).catch(() => setData({ mine: [], open: [] }));
     if (focusId) call<{ challenge: Challenge }>(`/api/challenge?id=${focusId}`).then((j) => setFocus(j.challenge)).catch(() => setFocus(null));
   };
-  useEffect(() => { load(); const t = setInterval(load, 20_000); return () => clearInterval(t); }, [me, focusId]);
+  useEffect(() => { load(); const t = setInterval(load, 60_000); return () => clearInterval(t); }, [me, focusId]);
   useEscape(onClose);
 
   const list = tab === "mine" ? data?.mine ?? [] : data?.open ?? [];

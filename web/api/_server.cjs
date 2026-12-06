@@ -70773,7 +70773,35 @@ var require_boards = __commonJS({
         }
       };
     }
-    module2.exports = { boardsOf, boardLabel, ledgerEntry, positions, boards, stats, bust: () => {
+    function hunchboard(q) {
+      const wallet = String(q?.wallet || "");
+      const idx = marketIndex();
+      const players = store.get("players").players || {};
+      const rows = [];
+      for (const [w, p] of Object.entries(players)) {
+        let you = 0, mkt = 0, n = 0, open = 0;
+        for (const x of p.hunches || []) {
+          const m = idx.get(x.pda);
+          if (!(m?.resolved && m.receipt)) {
+            open++;
+            continue;
+          }
+          const won = x.side === "yes" === !!m.receipt.yes ? 1 : 0;
+          you += (x.h - won) ** 2;
+          mkt += (x.odds - won) ** 2;
+          n++;
+        }
+        if (!n && !open) continue;
+        const skill = n && mkt > 0 ? (mkt - you) / mkt : null;
+        rows.push({ wallet: w, handle: p.handle || null, verified: !!p.x, avatar: p.x?.avatar || null, n, open, skill, you: n ? you / n : null, mkt: n ? mkt / n : null });
+      }
+      const ranked = rows.filter((r) => r.n >= 1).sort((a, b) => (b.n >= 3) - (a.n >= 3) || b.skill - a.skill || b.n - a.n);
+      ranked.forEach((r, i) => {
+        r.rank = i + 1;
+      });
+      return { status: 200, body: { rows: ranked.slice(0, 50), me: rows.find((r) => r.wallet === wallet) || null, players: rows.length } };
+    }
+    module2.exports = { hunchboard, boardsOf, boardLabel, ledgerEntry, positions, boards, stats, bust: () => {
       cache.at = 0;
     } };
   }
@@ -71169,6 +71197,10 @@ var require_players = __commonJS({
       } catch (e) {
         console.log(`ledger: ${e.message}`);
       }
+      const hb = body?.bet, h = Number(hb?.hunch), o = Number(hb?.odds);
+      if (hb?.pda && h > 0 && h < 1 && o > 0 && o < 1) {
+        p.hunches = [...(p.hunches || []).filter((x) => x.sig !== sig), { sig, pda: String(hb.pda), side: hb.side === "no" ? "no" : "yes", h, odds: o, at: Date.now() }].slice(-500);
+      }
       write(data);
       const bet = body?.bet;
       const spent = bal(tx.meta.preTokenBalances) - bal(tx.meta.postTokenBalances);
@@ -71199,12 +71231,26 @@ var require_players = __commonJS({
     }
     var board = { at: 0, rows: [] };
     async function leaderboard(q) {
-      if (Date.now() - board.at > 6e4) {
+      if (Date.now() - board.at > 36e5) {
         const data = read(), combos = comboList();
         const rows = [];
         let fixed = false;
-        for (const [wallet, p] of Object.entries(data.players)) {
-          const worth = await netWorth(wallet, combos).catch(() => null);
+        const list = Object.entries(data.players), t0 = Date.now(), worths = /* @__PURE__ */ new Map();
+        const timed = (w) => Promise.race([netWorth(w, combos), new Promise((r) => setTimeout(() => r(null), 4e3))]).catch(() => null);
+        for (let i = 0; i < list.length && Date.now() - t0 < 12e3; i += 20) {
+          const part = list.slice(i, i + 20);
+          const got = await Promise.all(part.map(([w]) => timed(w)));
+          part.forEach(([w], j) => {
+            if (got[j] != null) worths.set(w, got[j]);
+          });
+        }
+        for (const [wallet, p] of list) {
+          let worth = worths.get(wallet);
+          if (worth == null) worth = p.lastWorth;
+          else if (p.lastWorth !== worth) {
+            p.lastWorth = worth;
+            fixed = true;
+          }
           if (worth == null) continue;
           const boost2 = boostOf(p);
           if (p.baseline == null) {
@@ -72026,6 +72072,7 @@ Rules: never tell the user what to bet, no guarantees, no em dashes, each fact u
         const j = await r.json().catch(() => ({}));
         if (!r.ok) {
           last = new Error(j.error?.message || `gemini ${r.status}`);
+          if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|API key expired/i.test(JSON.stringify(j))) break;
           if (r.status === 429 && /PerDay/.test(JSON.stringify(j))) outOfQuota.set(model, Date.now() + 6 * 36e5);
           continue;
         }
@@ -72045,6 +72092,66 @@ Rules: never tell the user what to bet, no guarantees, no em dashes, each fact u
       }
       throw last || new Error("no model answered");
     }
+    var pctOf = (p) => `${Math.round(p * 100)}%`;
+    var pctRest = (p) => `${100 - Math.round(p * 100)}%`;
+    var money = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+    var nameKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2);
+    function teamFor(g, side) {
+      if (!g || !side) return null;
+      const want = nameKey(side);
+      return [g.away, g.home].find((t) => {
+        const have = nameKey(t?.name);
+        return want.some((w) => have.includes(w));
+      }) || null;
+    }
+    function ruleTalk(f, g) {
+      const A = f.sides?.[0] || "YES", B = f.sides?.[1] || "NO";
+      const fs2 = favSide(f), p = f.price ?? 0.5;
+      const [fav, dog] = fs2 === "yes" ? [A, B] : [B, A];
+      const yP = Math.round(p * 100);
+      const pf = (fs2 === "yes" ? yP : 100 - yP) / 100;
+      const d1 = (f.move?.d1 || 0) * (fs2 === "yes" ? 1 : -1), w1 = (f.move?.w1 || 0) * (fs2 === "yes" ? 1 : -1);
+      const hk = [], ii = [];
+      hk.push(`Market makes ${fav} ${pctOf(pf)} to win`);
+      ii.push(`${dog} still gets ${pctRest(pf)}: pays about ${(1 / Math.max(0.01, 1 - pf)).toFixed(1)}x if it lands`);
+      if (Math.abs(d1) >= 0.01) (d1 > 0 ? hk : ii).push(`Odds moved ${Math.abs(Math.round(d1 * 100))} pts toward ${d1 > 0 ? fav : dog} in 24h`);
+      if (Math.abs(w1) >= 0.02) (w1 > 0 ? hk : ii).push(`${Math.abs(Math.round(w1 * 100))} pts toward ${w1 > 0 ? fav : dog} this week`);
+      if (f.volume) hk.push(`${money(f.volume)} traded on this market so far`);
+      if (f.vol24) ii.push(`${money(f.vol24)} traded in the last 24h, so prices are live`);
+      let lineup = "", watch = "";
+      if (g) {
+        const tf = teamFor(g, fav), td = teamFor(g, dog);
+        if (tf) {
+          hk.push(`${tf.name}: ${tf.last10} in their last 10`);
+          if (tf.recent?.[0]) hk.push(`Latest: ${tf.recent[0]}`);
+        }
+        if (td) {
+          ii.push(`${td.name}: ${td.last10} in their last 10`);
+          if (td.recent?.[0]) ii.push(`Latest: ${td.recent[0]}`);
+        }
+        if (tf?.backToBack && td && !td.backToBack) ii.push(`${tf.name} on a back-to-back, ${td.name} rested`);
+        if (td?.backToBack && tf && !tf.backToBack) hk.push(`${td.name} on a back-to-back`);
+        if (g.h2h?.record) (hk.length <= ii.length ? hk : ii).push(`Head to head: ${g.h2h.record}`);
+        const inj = [tf, td].filter(Boolean).map((t) => `${t.name}: ${t.injuries?.length ? t.injuries.slice(0, 3).join(", ") : "no injuries listed"}`);
+        lineup = `${g.lineupConfirmed ? "Lineups confirmed." : "Lineups not confirmed yet."} ${inj.join(". ")}`.trim();
+      }
+      if (f.extra?.lines?.length) {
+        hk.push(...f.extra.lines.slice(0, 2));
+        ii.push(...f.extra.lines.slice(2, 4));
+      }
+      if (f.endTs) watch = `Settles after ${new Date(f.endTs * 1e3).toUTCString().slice(0, 22)} UTC. Read the rules before you bet.`;
+      const cut = (a) => a.filter(Boolean).slice(0, 6);
+      return {
+        model: "facts",
+        at: Date.now(),
+        favSide: fs2,
+        haiko: { say: pf >= 0.75 ? `${fav} is the clear pick here. The numbers back it.` : `${fav} has the edge, but it's no lock.`, facts: cut(hk) },
+        iiena: { say: pf >= 0.75 ? `Everyone's on ${fav}. That's exactly when upsets pay.` : `${dog} at ${pctRest(pf)}? I'll take that price.`, facts: cut(ii) },
+        lineup,
+        watch,
+        sources: g?.url ? [{ title: "ESPN game page", url: g.url }] : f.extra ? [f.extra.source] : []
+      };
+    }
     function talkTtl(f) {
       const left = f.endTs ? f.endTs - Date.now() / 1e3 : 0;
       return left > 6 * 3600 ? 6 * 3600 : 90 * 60;
@@ -72053,7 +72160,21 @@ Rules: never tell the user what to bet, no guarantees, no em dashes, each fact u
     async function talk(body) {
       const { id, data } = await getFacts(body);
       const key = geminiKey();
-      if (!key) return { status: 200, body: { talk: null, note: "no-key" } };
+      const facts2 = async () => {
+        const sport = String(body?.sport || (data.game ? "NBA" : "") || "").toUpperCase().slice(0, 20);
+        const league = String(body?.league || "").toUpperCase().slice(0, 20);
+        const title = String(body?.title || "").slice(0, 200);
+        const kickTs = Number(body?.kickoff) || data.endTs || 0;
+        const g = sport ? await gameFacts({ sport, league, title: `${title} ${data.q}`, kickTs }).catch(() => null) : null;
+        const extra = g ? null : await cryptoFacts({ q: data.q, endTs: data.endTs }).catch(() => null);
+        const live = Number(body?.price);
+        const base = live > 0 && live < 1 ? { ...data, price: live } : data;
+        return { f: extra ? { ...base, extra } : base, g };
+      };
+      if (!key) {
+        const { f, g } = await facts2();
+        return { status: 200, body: { talk: ruleTalk(f, g), note: "no-key" } };
+      }
       const ttl = talkTtl(data);
       const hit = talks.get(id);
       if (hit && Date.now() - hit.at < ttl * 1e3) return { status: 200, body: { talk: hit.data } };
@@ -72065,15 +72186,18 @@ Rules: never tell the user what to bet, no guarantees, no em dashes, each fact u
       }
       try {
         if (!inflight.has(id)) inflight.set(id, (async () => {
-          const sport = String(body?.sport || (data.game ? "NBA" : "") || "").toUpperCase().slice(0, 20);
-          const league = String(body?.league || "").toUpperCase().slice(0, 20);
-          const title = String(body?.title || "").slice(0, 200);
-          const kickTs = Number(body?.kickoff) || data.endTs || 0;
-          const g = sport ? await gameFacts({ sport, league, title: `${title} ${data.q}`, kickTs }).catch(() => null) : null;
-          const extra = g ? null : await cryptoFacts({ q: data.q, endTs: data.endTs }).catch(() => null);
-          return geminiTalk(extra ? { ...data, extra } : data, g, key);
+          const { f, g } = await facts2();
+          try {
+            return await geminiTalk(f, g, key);
+          } catch (e) {
+            if (stale) throw e;
+            const t2 = ruleTalk(f, g);
+            t2.note = String(e.message || e).slice(0, 160);
+            return t2;
+          }
         })().finally(() => inflight.delete(id)));
         const t = await inflight.get(id);
+        if (t.model === "facts") return { status: 200, body: { talk: t, note: t.note || "facts-only" } };
         talks.set(id, { at: t.at, data: t });
         await store.cachePut("talk4:" + id, t, 24 * 3600);
         return { status: 200, body: { talk: t } };
@@ -72561,6 +72685,7 @@ var require_router = __commonJS({
       "/api/challenge/paid": [social.paid, "POST"],
       "/api/boards": [boards.boards, "GET"],
       "/api/stats": [boards.stats, "GET"],
+      "/api/hunchboard": [boards.hunchboard, "GET"],
       "/api/house": [house.one, "POST"]
     };
     async function handle(req, res) {

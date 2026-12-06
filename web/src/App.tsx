@@ -28,6 +28,7 @@ import { StatsView } from "./Stats";
 import { MascotPop, announceLoss } from "./Mascot";
 import { type Prefs, type Topic, TOPICS, DEFAULT_PREFS, topicOf, loadPrefs, savePrefs, pushPrefs, pullPrefs } from "./prefs";
 import { Survey, SettingsMenu } from "./Onboard";
+import { HunchCheck, HunchScore, TiltGuard, CoolOff, HunchNews, tiltOf, useCoolOff, type Tilt } from "./Hunch";
 
 // ---------------- helpers ----------------
 const CATS: Record<Cat, { label: string; icon: string; tag: string; color: string }> = {
@@ -179,7 +180,7 @@ export default function App() {
   const [shareFx, setShareFx] = useState(false); // true only right after placing a bet (not when re-sharing an old one)
   useEffect(() => { // dev only (removed from the live build): window.__hunchFx() plays the fresh-bet slip animation without a real bet
     if (!import.meta.env.DEV) return;
-    (window as any).__hunchFx = () => { setShareFx(true); setShare({ q: "Grizzlies vs. Hornets", cat: "WORLD", sideLabel: "Grizzlies", side: "yes", odds: 0.57, stake: 10, tickets: 17.4, status: "OPEN" as SlipStatus, at: Date.now(), sig: "devdemo000000000" }); };
+    (window as any).__hunchFx = () => { setShareFx(true); setShare({ q: "Grizzlies vs. Hornets", cat: "WORLD", sideLabel: "Grizzlies", side: "yes", odds: 0.57, stake: 10, tickets: 17.4, status: "OPEN" as SlipStatus, at: Date.now(), sig: "devdemo000000000", hunch: 0.68 }); };
   }, []);
   const [betsTick, setBetsTick] = useState(0);
   const [muted, setMuted] = useState(sfx.isMuted());
@@ -230,7 +231,7 @@ export default function App() {
       const n = (j.mine ?? []).filter((c: any) => (c.status === "OPEN" && c.to === w) || (c.status === "SETTLED" && c.winner === w)).length;
       setChCount(n);
     }).catch(() => {});
-    load(); const t = setInterval(load, 30_000); return () => clearInterval(t);
+    load(); const t = setInterval(load, 90_000); return () => clearInterval(t);
   }, [me]);
 
   useEffect(() => {
@@ -280,7 +281,7 @@ export default function App() {
     return () => { cancelled = true; };
   }, [me.toBase58(), refreshBal, refreshMarkets, toast]);
 
-  useEffect(() => { const i = setInterval(refreshMarkets, 15000); return () => clearInterval(i); }, [refreshMarkets]);
+  useEffect(() => { const i = setInterval(refreshMarkets, 60_000); return () => clearInterval(i); }, [refreshMarkets]);
   // WORLD board: the server holds every open market; we page through it 24 at a time
   const fetchWorldPage = useCallback(async (offset: number) => {
     const id = ++worldReq.current;
@@ -333,7 +334,7 @@ export default function App() {
   };
   useEffect(() => {
     const go = () => mainnetPulse().then(setPulse).catch(() => {});
-    go(); const i = setInterval(go, 12000); return () => clearInterval(i);
+    go(); const i = setInterval(go, 60_000); return () => clearInterval(i);
   }, []);
   // "Live & up next" tiles on home: the busiest matches that are live or start within 36 h (refreshed every 5 min)
   const [upNext, setUpNext] = useState<WorldItem[]>([]);
@@ -433,13 +434,17 @@ export default function App() {
   const viewTitle = filter === "FORYOU" ? "✦ For you" : filter === "HUNCH" ? "🤖 HUNCH originals" : filter === "ALL" ? "🔥 Trending" : filter === "LIVE" ? "Live & up next" : filter === "ENDING" ? "⏳ Ending soon" : filter === "NBA" ? "🏀 NBA court" : filter === "SETTLED" ? "✅ Settled" : filter === "SPORTS" ? (sport === "ALL" ? "🏆 All sports" : `${sportInfo(sport)?.icon ?? ""} ${leagueLabel(sport, league) ?? sportInfo(sport)?.label ?? sport}`) : filter === "WORLD" ? `🌍 ${wtag === "ALL" ? "World" : wtag.charAt(0) + wtag.slice(1).toLowerCase()}` : `${CATS[filter].icon} ${CATS[filter].label}`;
   const finishSurvey = (p: Prefs) => { setPrefs(p); setSurveyOpen(false); setFilter(home(p)); window.scrollTo({ top: 0 }); };
 
+  const myBets = useMemo(() => loadBets(me.toBase58()), [me, betsTick]);
+  const statusOfBet = useCallback((b: BetRecord) => betStatus(b, markets?.find((x) => x.pda === b.pda)), [markets]);
+  const tiltFor = (stake: number): Tilt => tiltOf(myBets, statusOfBet, stake, bal?.usdc ?? 0);
+
   const renderSlip = (docked: boolean) => slip && (
         <BetSlip key={slip.m.key + slip.side} docked={docked}
           m={markets?.find((x) => (slip.m.pda && x.pda === slip.m.pda) || (slip.m.polyId && x.truth.polyId === slip.m.polyId)) ?? slip.m}
-          side={slip.side} now={now} bal={bal} showDetails={detailed || prefs.play === "deep"}
+          side={slip.side} now={now} bal={bal} showDetails={detailed || prefs.play === "deep"} tiltFor={tiltFor}
           onSide={(s) => { sfx.pick(s === "yes"); setSlip({ ...slip, side: s }); }}
           onClose={() => { sfx.whoosh(); setSlip(null); }}
-          onPlace={async (usdc, q) => {
+          onPlace={async (usdc, q, hunch) => {
             let target = markets?.find((x) => (slip.m.pda && x.pda === slip.m.pda) || (slip.m.polyId && x.truth.polyId === slip.m.polyId)) ?? slip.m;
             if (!target.pda && target.polyId) {
               // first bet on this WORLD market: open its pool, then trade against the real pool
@@ -453,10 +458,10 @@ export default function App() {
             }
             const odds = slip.side === "yes" ? target.price : 1 - target.price;
             const sig = await client.send.swap(new PublicKey(target.pda), slip.side === "yes" ? "usdcToYes" : "usdcToNo", Math.floor(usdc * 1e6), q.minOut);
-            recordTrade(me.toBase58(), sig, { pda: target.pda, side: slip.side, sideLabel: sideName(target, slip.side, true), q: target.q, odds });
+            recordTrade(me.toBase58(), sig, { pda: target.pda, side: slip.side, sideLabel: sideName(target, slip.side, true), q: target.q, odds, hunch: hunch ?? undefined });
             saveBet({
               id: sig, wallet: me.toBase58(), pda: target.pda, q: target.q, cat: target.cat, tag: target.tag, sport: target.sport ?? slip.m.sport ?? null,
-              side: slip.side, sideLabel: sideName(target, slip.side), stake: usdc, tickets: q.tokens, odds, endTs: target.endTs, at: Date.now(),
+              side: slip.side, sideLabel: sideName(target, slip.side), stake: usdc, tickets: q.tokens, odds, endTs: target.endTs, at: Date.now(), hunch: hunch ?? undefined,
             });
             setBetsTick((n) => n + 1);
             gainXp(Math.round(usdc * 10) + 20);
@@ -551,6 +556,11 @@ export default function App() {
             {filter === "NBA" && <button className="btn small ghost" onClick={() => { sfx.click(); setFilter("SPORTS"); setSport("NBA"); setLeague(""); }}>‹ List view</button>}
             <input className="search" placeholder="Search markets, teams…" value={search} onChange={(e) => { const v = e.target.value; setSearch(v); if (v && !WORLD_VIEWS.has(filter)) setFilter("ALL"); }} />
           </div>
+
+          {isHome && !needle && (() => {
+            const r = tileRows.find((x) => x.k === "vs") as Extract<Row, { k: "vs" }> | undefined;
+            return <HunchNews onTry={r ? () => pickWorld(r.w, "yes") : null} />;
+          })()}
 
           {isHome && !needle && tileRows.length > 0 && <>
             <h3 className="sec">Live &amp; up next</h3>
@@ -692,13 +702,13 @@ function Ticker({ pulse }: { pulse: { tps: number; slot: number; slotMs: number;
 
 // ---------------- the bet slip ----------------
 const CHIPS = [5, 10, 25, 50, 100];
-function BetSlip({ m, side, now, bal, showDetails, docked = false, onSide, onClose, onPlace, onShare, onPortfolio, gasLow, onTopUp, inCombo, onCombo, onResearch, onChallenge }: {
-  onResearch: () => void; onChallenge: () => void; showDetails: boolean; docked?: boolean;
+function BetSlip({ m, side, now, bal, showDetails, tiltFor, docked = false, onSide, onClose, onPlace, onShare, onPortfolio, gasLow, onTopUp, inCombo, onCombo, onResearch, onChallenge }: {
+  onResearch: () => void; onChallenge: () => void; showDetails: boolean; docked?: boolean; tiltFor: (stake: number) => Tilt;
   inCombo: "yes" | "no" | null; onCombo: () => void;
   onShare: (sig: string) => void; onPortfolio: () => void;
   m: LiveMarket; side: "yes" | "no"; now: number; bal: { sol: number; usdc: number } | null;
   onSide: (s: "yes" | "no") => void; onClose: () => void;
-  onPlace: (usdc: number, q: ReturnType<typeof quoteBuy>) => Promise<{ sig: string; q: ReturnType<typeof quoteBuy>; odds: number }>;
+  onPlace: (usdc: number, q: ReturnType<typeof quoteBuy>, hunch: number | null) => Promise<{ sig: string; q: ReturnType<typeof quoteBuy>; odds: number }>;
   gasLow: boolean; onTopUp: () => void;
 }) {
   const [amt, setAmt] = useState(10);
@@ -707,6 +717,9 @@ function BetSlip({ m, side, now, bal, showDetails, docked = false, onSide, onClo
   const [sig, setSig] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [locked, setLocked] = useState<{ q: ReturnType<typeof quoteBuy>; odds: number } | null>(null);
+  const [hunch, setHunch] = useState<number | null>(null); // Hunch Check: the player's own chance, null = not set
+  const [tiltOk, setTiltOk] = useState(false); // "I'm sure" for this slip
+  const cool = useCoolOff();
   const q = locked?.q ?? quoteBuy(m, side, amt);
   const odds = locked?.odds ?? (side === "yes" ? m.price : 1 - m.price);
   const mult = amt > 0 ? q.tokens / amt : 0;
@@ -714,6 +727,7 @@ function BetSlip({ m, side, now, bal, showDetails, docked = false, onSide, onClo
   const maxAmt = Math.max(1, Math.floor(bal?.usdc ?? 0));
   const power = Math.min(1, amt / Math.max(maxAmt, 1));
   const tooMuch = bal !== null && amt > bal.usdc;
+  const tilt = state === "idle" || state === "error" ? tiltFor(amt) : null;
   const serial = useRef(`#${String(m.id).padStart(4, "0")}-${Math.floor(Math.random() * 9000 + 1000)}`).current;
 
   useEffect(() => {
@@ -725,7 +739,7 @@ function BetSlip({ m, side, now, bal, showDetails, docked = false, onSide, onClo
     if (state === "sending") return;
     sfx.charge(); setState("sending"); setErr(null);
     try {
-      const r = await onPlace(amt, q);
+      const r = await onPlace(amt, q, hunch);
       setLocked({ q: r.q, odds: r.odds });
       setSig(r.sig); setState("done"); sfx.stamp(); setTimeout(sfx.coin, 250); setTimeout(() => onShare(r.sig), 700); // straight to the slip
     } catch (e: any) {
@@ -769,6 +783,11 @@ function BetSlip({ m, side, now, bal, showDetails, docked = false, onSide, onClo
           {det && <div className="bar power"><div className="bar-fill" style={{ width: `${power * 100}%` }} /><span>POWER {Math.round(power * 100)}%</span></div>}
         </div>
 
+        {state !== "done" && (
+          <HunchCheck odds={odds} side={side} sideLabel={sideName(m, side, true)} hunch={hunch} setHunch={setHunch}
+            stake={amt} setStake={setAmt} mult={mult} bankroll={bal?.usdc ?? 0} disabled={state === "sending"} />
+        )}
+
         <div className="perf" />
 
         <div className="win-big">
@@ -776,6 +795,9 @@ function BetSlip({ m, side, now, bal, showDetails, docked = false, onSide, onClo
           <b>${fmt(q.tokens, 2)}</b>
           <em className="mult">x{fmt(mult, 2)}</em>
         </div>
+        {state !== "done" && amt > 0 && odds > 0 && 1 - mult * odds > 0.15 && (
+          <div className="impact">⚠️ Thin pool: your ${fmt(amt, 0)} moves the price itself. Fair pay would be x{fmt(1 / odds, 2)}, you'd get x{fmt(mult, 2)}. Try a smaller stake.</div>
+        )}
         <button className="det-toggle" aria-expanded={det} onClick={() => { sfx.chip(); setDet((d) => !d); }}>{det ? "Hide details ▴" : "Details ▾"}</button>
         {det && <>
           <dl className="readout">
@@ -800,7 +822,11 @@ function BetSlip({ m, side, now, bal, showDetails, docked = false, onSide, onClo
         ) : (
           <>
             {err && <div className="slip-err">{err}</div>}
-            {gasLow ? (
+            {cool.left > 0 ? (
+              <CoolOff left={cool.left} onEnd={cool.end} />
+            ) : tilt && !tiltOk ? (
+              <TiltGuard tilt={tilt} onCool={() => { cool.start(); }} onIgnore={() => setTiltOk(true)} />
+            ) : gasLow ? (
               <button className="btn warn huge" onClick={onTopUp}>⛽ Need gas first: Top up</button>
             ) : (
               <button className={`btn ${side} huge`} disabled={amt < 1 || tooMuch || state === "sending" || left <= 0} onClick={place}>
@@ -844,7 +870,7 @@ function slipFromBet(b: BetRecord, markets: LiveMarket[]): Omit<SlipData, "handl
   const m = markets.find((x) => x.pda === b.pda);
   return {
     q: b.q, cat: sportInfo(m?.sport ?? b.sport)?.label ?? (b.cat === "WORLD" ? (m?.tag ?? b.tag ?? b.cat) : b.cat), sideLabel: b.sideLabel, side: b.side, odds: b.odds,
-    stake: b.stake, tickets: b.tickets, status: betStatus(b, m), at: b.at, sig: b.id,
+    stake: b.stake, tickets: b.tickets, status: betStatus(b, m), at: b.at, sig: b.id, hunch: b.hunch ?? null,
   };
 }
 
@@ -919,7 +945,7 @@ function Portfolio({ markets, pos, now, onClose, client, toast, after, gainXp, w
           <button className={`subtag ${view === "history" ? "on" : ""}`} onClick={() => { sfx.chip(); setView("history"); }}>Bet slips · {bets.length}</button>
           <button className={`subtag ${view === "stats" ? "on" : ""}`} onClick={() => { sfx.chip(); setView("stats"); }}>📈 Stats</button>
         </div>
-        {view === "stats" && <StatsView wallet={wallet} onFind={onClose} />}
+        {view === "stats" && <><HunchScore bets={bets} statusOf={(b) => betStatus(b, markets.find((m) => m.pda === b.pda))} /><StatsView wallet={wallet} onFind={onClose} /></>}
 
         {view === "combos" && combos.length === 0 && <div className="bag-empty"><div className="empty-face">🔗</div><p>No combos yet. Open any market and hit <b>➕ Add to combo</b>, then stack 2-6 picks.</p><button className="btn" onClick={onClose}>Find picks</button></div>}
         {view === "combos" && combos.map((t) => (

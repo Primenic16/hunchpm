@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SharpBoard } from "./Hunch";
 import { sfx } from "./sfx";
 import { loadHandle, saveHandle } from "./bets";
 import { solscanAcct } from "./solana";
@@ -38,7 +39,7 @@ async function call<T>(url: string, body?: unknown): Promise<T> {
 export const claimCoins = (wallet: string) =>
   call<{ ok: boolean; sol: number; usdc: number; note: string | null; nextAt: number }>("/api/claim", { wallet, handle: loadHandle() || undefined });
 /** Count a trade toward the Volume board (the server checks it on-chain). Fire and forget. */
-export type FeedBet = { pda: string; side: "yes" | "no"; sideLabel: string; q: string; odds: number };
+export type FeedBet = { pda: string; side: "yes" | "no"; sideLabel: string; q: string; odds: number; hunch?: number };
 export const recordTrade = (wallet: string, sig: string, bet?: FeedBet) => { call("/api/record", { wallet, sig, handle: loadHandle() || undefined, bet }).catch(() => {}); };
 
 const money = (n: number) => `${n < 0 ? "-" : ""}$${Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -59,11 +60,11 @@ export function LeaderboardPanel({ wallet, onClose, onClaim, signer, xacc, onXEr
   const [saved, setSaved] = useState(false);
 
   const load = () => call<Board>(`/api/leaderboard?wallet=${wallet}`).then(setB).catch((e) => setErr(e.message));
-  useEffect(() => { load(); const t = setInterval(load, 60_000); return () => clearInterval(t); }, [wallet]);
+  useEffect(() => { load(); const t = setInterval(load, 3_600_000); return () => clearInterval(t); }, [wallet]);
   useEffect(() => {
     let dead = false;
     const go = () => call<CatBoard>(`/api/boards?board=${encodeURIComponent(board)}&wallet=${wallet}`).then((x) => { if (!dead) setCb(x); }).catch(() => {});
-    go(); const t = setInterval(go, 60_000); return () => { dead = true; clearInterval(t); };
+    go(); const t = setInterval(go, 3_600_000); return () => { dead = true; clearInterval(t); };
   }, [board, wallet]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -151,6 +152,7 @@ export function LeaderboardPanel({ wallet, onClose, onClaim, signer, xacc, onXEr
           ))}
         </div>
 
+        {board === "ALL" && <SharpBoard wallet={wallet} />}
         {board === "ALL" ? <>
         <div className="pf-tabs">
           <button className={`subtag ${tab === "points" ? "on" : ""}`} onClick={() => { sfx.chip(); setTab("points"); }}>⭐ Points</button>

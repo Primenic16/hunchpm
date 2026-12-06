@@ -16,6 +16,7 @@ export interface BetRecord {
   endTs: number;
   at: number;            // ms
   cashedOut?: boolean;
+  hunch?: number;        // the player's own chance for their side (Hunch Check), 0..1
 }
 
 const key = (wallet: string) => `hunch-bets-v1:${wallet}`;

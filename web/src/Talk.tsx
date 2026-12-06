@@ -11,7 +11,7 @@ const cache = new Map<string, TalkData | "none">();
 
 async function fetchTalk(m: LiveMarket): Promise<TalkData | null> {
   const polyId = m.polyId || (m.truth?.kind === "polymarket" ? m.truth.polyId : undefined);
-  const r = await fetch("/api/talk", { signal: AbortSignal.timeout(55_000), method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ polyId, pda: m.pda || undefined, sport: m.sport || undefined, league: m.league || undefined, title: m.blurb || m.q, kickoff: m.kickoff || undefined }) });
+  const r = await fetch("/api/talk", { signal: AbortSignal.timeout(55_000), method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ polyId, pda: m.pda || undefined, sport: m.sport || undefined, league: m.league || undefined, title: m.blurb || m.q, kickoff: m.kickoff || undefined, price: m.price }) });
   const j = await r.json().catch(() => ({}));
   return j?.talk ?? null;
 }
@@ -27,8 +27,9 @@ export function SlipTalk({ m, side, expanded = false, onMore }: { m: LiveMarket;
     if (cache.has(m.key)) { setT(cache.get(m.key)!); return; }
     let live = true;
     setT(null);
+    // facts-only lines (no Gemini) follow the live price, so they are never kept
     // only good answers are kept, so a busy moment at Google doesn't hide the girls for the rest of the visit
-    fetchTalk(m).then((d) => { if (d) cache.set(m.key, d); if (live) setT(d ?? "none"); }).catch(() => { if (live) setT("none"); });
+    fetchTalk(m).then((d) => { if (d && (d as { model?: string }).model !== "facts") cache.set(m.key, d); if (live) setT(d ?? "none"); }).catch(() => { if (live) setT("none"); });
     return () => { live = false; };
   }, [m.key]);
 

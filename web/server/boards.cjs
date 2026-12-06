@@ -241,4 +241,29 @@ async function stats(q) {
   };
 }
 
-module.exports = { boardsOf, boardLabel, ledgerEntry, positions, boards, stats, bust: () => { cache.at = 0; } };
+// ---------- GET /api/hunchboard?wallet= : the Sharpest board ----------
+// Brier score = mean (chance - outcome)^2. Each player is tested twice on the same settled picks:
+// once with their own hunch, once with the price they paid. Skill = how much smaller their error is.
+function hunchboard(q) {
+  const wallet = String(q?.wallet || "");
+  const idx = marketIndex();
+  const players = store.get("players").players || {};
+  const rows = [];
+  for (const [w, p] of Object.entries(players)) {
+    let you = 0, mkt = 0, n = 0, open = 0;
+    for (const x of p.hunches || []) {
+      const m = idx.get(x.pda);
+      if (!(m?.resolved && m.receipt)) { open++; continue; }
+      const won = (x.side === "yes") === !!m.receipt.yes ? 1 : 0;
+      you += (x.h - won) ** 2; mkt += (x.odds - won) ** 2; n++;
+    }
+    if (!n && !open) continue;
+    const skill = n && mkt > 0 ? (mkt - you) / mkt : null;
+    rows.push({ wallet: w, handle: p.handle || null, verified: !!p.x, avatar: p.x?.avatar || null, n, open, skill, you: n ? you / n : null, mkt: n ? mkt / n : null });
+  }
+  const ranked = rows.filter((r) => r.n >= 1).sort((a, b) => (b.n >= 3) - (a.n >= 3) || b.skill - a.skill || b.n - a.n);
+  ranked.forEach((r, i) => { r.rank = i + 1; });
+  return { status: 200, body: { rows: ranked.slice(0, 50), me: rows.find((r) => r.wallet === wallet) || null, players: rows.length } };
+}
+
+module.exports = { hunchboard, boardsOf, boardLabel, ledgerEntry, positions, boards, stats, bust: () => { cache.at = 0; } };

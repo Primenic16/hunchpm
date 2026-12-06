@@ -156,6 +156,11 @@ async function record(body) {
     const e = boards.ledgerEntry(tx, wallet, sig);
     if (e) { p.ledger = [...(p.ledger || []).filter((x) => x.sig !== sig), e].slice(-1000); boards.bust(); }
   } catch (e) { console.log(`ledger: ${e.message}`); }
+  // Hunch Check: the player's own chance for this pick, kept with the verified trade for the Sharpest board
+  const hb = body?.bet, h = Number(hb?.hunch), o = Number(hb?.odds);
+  if (hb?.pda && h > 0 && h < 1 && o > 0 && o < 1) {
+    p.hunches = [...(p.hunches || []).filter((x) => x.sig !== sig), { sig, pda: String(hb.pda), side: hb.side === "no" ? "no" : "yes", h, odds: o, at: Date.now() }].slice(-500);
+  }
   write(data);
   // a buy on a real pool goes to the live feed (amount is what the chain says, not what the browser says)
   const bet = body?.bet;
@@ -181,12 +186,23 @@ async function addComboVolume(wallet, stake, sig) {
 // ---------- GET /api/leaderboard ----------
 let board = { at: 0, rows: [] };
 async function leaderboard(q) {
-  if (Date.now() - board.at > 60_000) {
+  if (Date.now() - board.at > 3_600_000) { // once an hour: pricing every wallet is the costly part
     const data = read(), combos = comboList();
     const rows = [];
     let fixed = false;
-    for (const [wallet, p] of Object.entries(data.players)) {
-      const worth = await netWorth(wallet, combos).catch(() => null);
+    // wallets are priced in parallel batches with a per-wallet timeout and a total time budget; a wallet that
+    // isn't priced in time keeps its last known worth, so one slow RPC can't hold the request past Vercel's limit
+    const list = Object.entries(data.players), t0 = Date.now(), worths = new Map();
+    const timed = (w) => Promise.race([netWorth(w, combos), new Promise((r) => setTimeout(() => r(null), 4000))]).catch(() => null);
+    for (let i = 0; i < list.length && Date.now() - t0 < 12_000; i += 20) {
+      const part = list.slice(i, i + 20);
+      const got = await Promise.all(part.map(([w]) => timed(w)));
+      part.forEach(([w], j) => { if (got[j] != null) worths.set(w, got[j]); });
+    }
+    for (const [wallet, p] of list) {
+      let worth = worths.get(wallet);
+      if (worth == null) worth = p.lastWorth;
+      else if (p.lastWorth !== worth) { p.lastWorth = worth; fixed = true; }
       if (worth == null) continue;
       const boost = boostOf(p);
       if (p.baseline == null) { p.baseline = worth; fixed = true; }

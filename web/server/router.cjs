@@ -42,6 +42,7 @@ const ROUTES = {
   "/api/challenge/paid": [social.paid, "POST"],
   "/api/boards": [boards.boards, "GET"],
   "/api/stats": [boards.stats, "GET"],
+  "/api/hunchboard": [boards.hunchboard, "GET"],
   "/api/house": [house.one, "POST"],
 };
 

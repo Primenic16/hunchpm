@@ -1,0 +1,342 @@
+{
+ "pitch": [
+  [
+   "p01",
+   "iiena",
+   1,
+   "Here's the thing. Most people bet blind."
+  ],
+  [
+   "p02",
+   "haiko",
+   1,
+   "They see a price, get a feeling, and tap. No idea if that feeling is any good."
+  ],
+  [
+   "p03",
+   "iiena",
+   1,
+   "Then they lose, bet bigger to win it back, and lose again."
+  ],
+  [
+   "p04",
+   "haiko",
+   2,
+   "Hunch fixes that. It's a prediction market that teaches you to read the odds."
+  ],
+  [
+   "p05",
+   "iiena",
+   2,
+   "Our motto? Know what you're betting on."
+  ],
+  [
+   "p06",
+   "haiko",
+   3,
+   "Sports, esports, crypto. Every market is one yes or no question, with a live price."
+  ],
+  [
+   "p07",
+   "haiko",
+   4,
+   "Open a slip and you get Hunch Check. Drag the slider to what you really think."
+  ],
+  [
+   "p08",
+   "iiena",
+   4,
+   "The crowd says sixty four percent. You say seventy seven? That's thirteen points of edge."
+  ],
+  [
+   "p09",
+   "haiko",
+   4,
+   "It shows your expected value, and a pro stake sized with the Kelly rule. One tap to use it."
+  ],
+  [
+   "p10",
+   "iiena",
+   4,
+   "Drag below the crowd, and it tells you straight. No edge. Skip it."
+  ],
+  [
+   "p11",
+   "iiena",
+   5,
+   "Now try going all in. Three hundred bucks on one pick."
+  ],
+  [
+   "p12",
+   "haiko",
+   5,
+   "Tilt Guard steps in. Pros keep it under five percent. Cool off for ten minutes, or say you're sure."
+  ],
+  [
+   "p13",
+   "iiena",
+   5,
+   "It also catches rapid fire betting, and chasing your losses."
+  ],
+  [
+   "p14",
+   "haiko",
+   6,
+   "Every hunch you lock gets scored when the market settles."
+  ],
+  [
+   "p15",
+   "iiena",
+   6,
+   "Your Hunch Score checks your calls against the crowd's prices."
+  ],
+  [
+   "p16",
+   "haiko",
+   6,
+   "And The Sharpest board ranks skill, not size. A small wallet that reads games well beats a whale."
+  ],
+  [
+   "p17",
+   "iiena",
+   7,
+   "Called it? Post your slip. It prints the crowd's number and yours, with a yellow pin."
+  ],
+  [
+   "p18",
+   "haiko",
+   8,
+   "And every slip comes with a real game report. Here's tonight. Grizzlies at Trail Blazers."
+  ],
+  [
+   "p19",
+   "haiko",
+   8,
+   "I back Portland. The market makes them sixty percent. They won six of their last ten, and three of the last five meetings."
+  ],
+  [
+   "p20",
+   "iiena",
+   8,
+   "And I'll take Memphis at forty. That pays about two and a half times, and the odds moved five points their way this week."
+  ],
+  [
+   "p20a",
+   "haiko",
+   8,
+   "Lineups come straight from ESPN. Zach Edey starts at center for Memphis, and Portland is missing Damian Lillard."
+  ],
+  [
+   "p20b",
+   "iiena",
+   8,
+   "Plus form and injuries for both teams. Real facts, never made up. Even when the AI is down."
+  ],
+  [
+   "p21",
+   "iiena",
+   9,
+   "It all runs on Solana. Real pools, real prices, and a robot ref that settles every market."
+  ],
+  [
+   "p22",
+   "haiko",
+   9,
+   "Thin pool? We warn you before your bet moves the price."
+  ],
+  [
+   "p23",
+   "haiko",
+   10,
+   "It's free to play on devnet, right now."
+  ],
+  [
+   "p24",
+   "iiena",
+   10,
+   "Hunch. Know what you're betting on."
+  ]
+ ],
+ "technical": [
+  [
+   "x01",
+   "haiko",
+   1,
+   "This is the technical tour of Hunch. How it's built, and how the math works."
+  ],
+  [
+   "x02",
+   "iiena",
+   2,
+   "The front end is React nineteen with Vite. One app, one slip, every market."
+  ],
+  [
+   "x03",
+   "haiko",
+   2,
+   "The API lives in web slash server. The same route files run in the Vite dev server, and in one Vercel function."
+  ],
+  [
+   "x04",
+   "iiena",
+   2,
+   "So dev and production share one router. No drift."
+  ],
+  [
+   "x05",
+   "haiko",
+   2,
+   "Bets, scores and the leaderboard live in Upstash Redis."
+  ],
+  [
+   "x06",
+   "iiena",
+   2,
+   "Prices come from Polymarket's gamma and CLOB APIs. Game facts come from ESPN."
+  ],
+  [
+   "x07",
+   "haiko",
+   2,
+   "And Gemini writes our talk, with a facts only fallback when it's down."
+  ],
+  [
+   "x08",
+   "iiena",
+   3,
+   "Here's a bet, step by step. First, you fill the slip."
+  ],
+  [
+   "x09",
+   "haiko",
+   3,
+   "The first bet on a market opens a pm AMM pool on Solana devnet."
+  ],
+  [
+   "x10",
+   "iiena",
+   3,
+   "Your bet is a swap transaction into that pool, so the price moves with every trade."
+  ],
+  [
+   "x11",
+   "haiko",
+   3,
+   "When the game ends, a robot ref reads the result and settles the pool."
+  ],
+  [
+   "x12",
+   "iiena",
+   3,
+   "And if the pool is thin, the slip warns you before your stake moves the price."
+  ],
+  [
+   "x13",
+   "haiko",
+   4,
+   "Hunch Check turns your hunch into a stake, with the Kelly rule."
+  ],
+  [
+   "x14",
+   "iiena",
+   4,
+   "The Kelly fraction is hunch times payout, minus one, over payout minus one."
+  ],
+  [
+   "x15",
+   "haiko",
+   4,
+   "We bet a quarter of that, capped at five percent of your bankroll. No edge means no stake."
+  ],
+  [
+   "x16",
+   "iiena",
+   4,
+   "Expected value is your stake, times hunch times payout, minus one."
+  ],
+  [
+   "x17",
+   "haiko",
+   4,
+   "Market at sixty four, you at seventy six, payout one point five two. That's plus one fifty five on a ten dollar bet."
+  ],
+  [
+   "x18",
+   "iiena",
+   5,
+   "When a market settles, we score your hunch with a Brier score."
+  ],
+  [
+   "x19",
+   "haiko",
+   5,
+   "It's the average of hunch minus outcome, squared. Lower is better."
+  ],
+  [
+   "x20",
+   "iiena",
+   5,
+   "We score the market's price the same way. Your skill is how much you beat it."
+  ],
+  [
+   "x21",
+   "haiko",
+   5,
+   "After three settled hunches, your score firms up. Sharper than the market, even, or behind."
+  ],
+  [
+   "x22",
+   "iiena",
+   5,
+   "The Sharpest board ranks that skill, not money. A small wallet that reads games well beats a whale."
+  ],
+  [
+   "x23",
+   "haiko",
+   6,
+   "Tilt Guard is three simple rules."
+  ],
+  [
+   "x24",
+   "iiena",
+   6,
+   "All in is a quarter of your bankroll on one pick. Rapid fire is three bets in ten minutes."
+  ],
+  [
+   "x25",
+   "haiko",
+   6,
+   "Chasing is two losses in a row, then double your usual stake. Cool off locks betting for ten minutes."
+  ],
+  [
+   "x26",
+   "iiena",
+   7,
+   "Our talk is built from real facts first, so even without Gemini, we say true things."
+  ],
+  [
+   "x26b",
+   "haiko",
+   7,
+   "Tonight's Grizzlies game is a good example. ESPN's depth chart and injury report, plus the price history from Polymarket."
+  ],
+  [
+   "x27",
+   "haiko",
+   7,
+   "And the share slip prints the crowd and your hunch side by side, with a yellow pin."
+  ],
+  [
+   "x28",
+   "iiena",
+   8,
+   "Want to try it? Open any market, drag the Hunch Check slider, or type three hundred to meet Tilt Guard."
+  ],
+  [
+   "x30",
+   "iiena",
+   8,
+   "That's Hunch. Know what you're betting on."
+  ]
+ ]
+}

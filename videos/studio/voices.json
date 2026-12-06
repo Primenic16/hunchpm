@@ -1,0 +1,242 @@
+{
+ "out_dir": "public/voice",
+ "language": "English",
+ "voices": {
+  "haiko": {
+   "instruct": "A young woman in her mid twenties, bright, sunny and sporty, energetic and upbeat, clear American accent, medium-high pitch, smiling while she talks, fast friendly pace, close to the microphone.",
+   "seed": 21,
+   "post": "clean"
+  },
+  "iiena": {
+   "instruct": "A young African American woman in her mid twenties, cool, confident and teasing, smooth low-medium pitch, relaxed unhurried pace, a playful smirk in her voice, close to the microphone.",
+   "seed": 33,
+   "post": "clean"
+  }
+ },
+ "lines": {
+  "p01": {
+   "voice": "iiena",
+   "text": "Here's the thing. Most people bet blind."
+  },
+  "p02": {
+   "voice": "haiko",
+   "text": "They see a price, get a feeling, and tap. No idea if that feeling is any good."
+  },
+  "p03": {
+   "voice": "iiena",
+   "text": "Then they lose, bet bigger to win it back, and lose again."
+  },
+  "p04": {
+   "voice": "haiko",
+   "text": "Hunch fixes that. It's a prediction market that teaches you to read the odds."
+  },
+  "p05": {
+   "voice": "iiena",
+   "text": "Our motto? Know what you're betting on."
+  },
+  "p06": {
+   "voice": "haiko",
+   "text": "Sports, esports, crypto. Every market is one yes or no question, with a live price."
+  },
+  "p07": {
+   "voice": "haiko",
+   "text": "Open a slip and you get Hunch Check. Drag the slider to what you really think."
+  },
+  "p08": {
+   "voice": "iiena",
+   "text": "The crowd says sixty four percent. You say seventy seven? That's thirteen points of edge."
+  },
+  "p09": {
+   "voice": "haiko",
+   "text": "It shows your expected value, and a pro stake sized with the Kelly rule. One tap to use it."
+  },
+  "p10": {
+   "voice": "iiena",
+   "text": "Drag below the crowd, and it tells you straight. No edge. Skip it."
+  },
+  "p11": {
+   "voice": "iiena",
+   "text": "Now try going all in. Three hundred bucks on one pick."
+  },
+  "p12": {
+   "voice": "haiko",
+   "text": "Tilt Guard steps in. Pros keep it under five percent. Cool off for ten minutes, or say you're sure."
+  },
+  "p13": {
+   "voice": "iiena",
+   "text": "It also catches rapid fire betting, and chasing your losses."
+  },
+  "p14": {
+   "voice": "haiko",
+   "text": "Every hunch you lock gets scored when the market settles."
+  },
+  "p15": {
+   "voice": "iiena",
+   "text": "Your Hunch Score checks your calls against the crowd's prices."
+  },
+  "p16": {
+   "voice": "haiko",
+   "text": "And The Sharpest board ranks skill, not size. A small wallet that reads games well beats a whale."
+  },
+  "p17": {
+   "voice": "iiena",
+   "text": "Called it? Post your slip. It prints the crowd's number and yours, with a yellow pin."
+  },
+  "p18": {
+   "voice": "haiko",
+   "text": "And every slip comes with a real game report. Here's tonight. Grizzlies at Trail Blazers."
+  },
+  "p19": {
+   "voice": "haiko",
+   "text": "I back Portland. The market makes them sixty percent. They won six of their last ten, and three of the last five meetings."
+  },
+  "p20": {
+   "voice": "iiena",
+   "text": "And I'll take Memphis at forty. That pays about two and a half times, and the odds moved five points their way this week."
+  },
+  "p20a": {
+   "voice": "haiko",
+   "text": "Lineups come straight from ESPN. Zach Edey starts at center for Memphis, and Portland is missing Damian Lillard."
+  },
+  "p20b": {
+   "voice": "iiena",
+   "text": "Plus form and injuries for both teams. Real facts, never made up. Even when the AI is down."
+  },
+  "p21": {
+   "voice": "iiena",
+   "text": "It all runs on Solana. Real pools, real prices, and a robot ref that settles every market."
+  },
+  "p22": {
+   "voice": "haiko",
+   "text": "Thin pool? We warn you before your bet moves the price."
+  },
+  "p23": {
+   "voice": "haiko",
+   "text": "It's free to play on devnet, right now."
+  },
+  "p24": {
+   "voice": "iiena",
+   "text": "Hunch. Know what you're betting on."
+  },
+  "x01": {
+   "voice": "haiko",
+   "text": "This is the technical tour of Hunch. How it's built, and how the math works."
+  },
+  "x02": {
+   "voice": "iiena",
+   "text": "The front end is React nineteen with Vite. One app, one slip, every market."
+  },
+  "x03": {
+   "voice": "haiko",
+   "text": "The API lives in web slash server. The same route files run in the Vite dev server, and in one Vercel function."
+  },
+  "x04": {
+   "voice": "iiena",
+   "text": "So dev and production share one router. No drift."
+  },
+  "x05": {
+   "voice": "haiko",
+   "text": "Bets, scores and the leaderboard live in Upstash Redis."
+  },
+  "x06": {
+   "voice": "iiena",
+   "text": "Prices come from Polymarket's gamma and CLOB APIs. Game facts come from ESPN."
+  },
+  "x07": {
+   "voice": "haiko",
+   "text": "And Gemini writes our talk, with a facts only fallback when it's down."
+  },
+  "x08": {
+   "voice": "iiena",
+   "text": "Here's a bet, step by step. First, you fill the slip."
+  },
+  "x09": {
+   "voice": "haiko",
+   "text": "The first bet on a market opens a pm AMM pool on Solana devnet."
+  },
+  "x10": {
+   "voice": "iiena",
+   "text": "Your bet is a swap transaction into that pool, so the price moves with every trade."
+  },
+  "x11": {
+   "voice": "haiko",
+   "text": "When the game ends, a robot ref reads the result and settles the pool."
+  },
+  "x12": {
+   "voice": "iiena",
+   "text": "And if the pool is thin, the slip warns you before your stake moves the price."
+  },
+  "x13": {
+   "voice": "haiko",
+   "text": "Hunch Check turns your hunch into a stake, with the Kelly rule."
+  },
+  "x14": {
+   "voice": "iiena",
+   "text": "The Kelly fraction is hunch times payout, minus one, over payout minus one."
+  },
+  "x15": {
+   "voice": "haiko",
+   "text": "We bet a quarter of that, capped at five percent of your bankroll. No edge means no stake."
+  },
+  "x16": {
+   "voice": "iiena",
+   "text": "Expected value is your stake, times hunch times payout, minus one."
+  },
+  "x17": {
+   "voice": "haiko",
+   "text": "Market at sixty four, you at seventy six, payout one point five two. That's plus one fifty five on a ten dollar bet."
+  },
+  "x18": {
+   "voice": "iiena",
+   "text": "When a market settles, we score your hunch with a Brier score."
+  },
+  "x19": {
+   "voice": "haiko",
+   "text": "It's the average of hunch minus outcome, squared. Lower is better."
+  },
+  "x20": {
+   "voice": "iiena",
+   "text": "We score the market's price the same way. Your skill is how much you beat it."
+  },
+  "x21": {
+   "voice": "haiko",
+   "text": "After three settled hunches, your score firms up. Sharper than the market, even, or behind."
+  },
+  "x22": {
+   "voice": "iiena",
+   "text": "The Sharpest board ranks that skill, not money. A small wallet that reads games well beats a whale."
+  },
+  "x23": {
+   "voice": "haiko",
+   "text": "Tilt Guard is three simple rules."
+  },
+  "x24": {
+   "voice": "iiena",
+   "text": "All in is a quarter of your bankroll on one pick. Rapid fire is three bets in ten minutes."
+  },
+  "x25": {
+   "voice": "haiko",
+   "text": "Chasing is two losses in a row, then double your usual stake. Cool off locks betting for ten minutes."
+  },
+  "x26": {
+   "voice": "iiena",
+   "text": "Our talk is built from real facts first, so even without Gemini, we say true things."
+  },
+  "x26b": {
+   "voice": "haiko",
+   "text": "Tonight's Grizzlies game is a good example. ESPN's depth chart and injury report, plus the price history from Polymarket."
+  },
+  "x27": {
+   "voice": "haiko",
+   "text": "And the share slip prints the crowd and your hunch side by side, with a yellow pin."
+  },
+  "x28": {
+   "voice": "iiena",
+   "text": "Want to try it? Open any market, drag the Hunch Check slider, or type three hundred to meet Tilt Guard."
+  },
+  "x30": {
+   "voice": "iiena",
+   "text": "That's Hunch. Know what you're betting on."
+  }
+ }
+}

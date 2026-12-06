@@ -7,6 +7,7 @@ export interface SlipData {
   q: string; cat: string; sideLabel: string; side: "yes" | "no"; odds: number;
   stake: number; tickets: number; status: SlipStatus; handle: string; at: number; sig: string;
   legs?: { label: string; q: string; side: "yes" | "no"; price: number; result: "won" | "lost" | null }[]; // combo tickets
+  hunch?: number | null; // the player's own chance from Hunch Check (0..1)
   mascot?: string | null; // image url of Haiko / Iiena standing on the ticket, or none
 }
 const imgCache = new Map<string, Promise<HTMLImageElement | null>>();
@@ -139,11 +140,22 @@ export async function drawSlip(canvas: HTMLCanvasElement, d: SlipData, themeName
   // health bar of the odds
   const hbW = bw - 112 - MW;
   c.fillStyle = MUTED; c.font = `800 22px ${MONO}`;
+  if (d.hunch != null) {
+    const e = Math.round(d.hunch * 100) - Math.round(d.odds * 100);
+    c.fillText(`CROWD ${Math.round(d.odds * 100)}%  ·  `, px, hbY - 18);
+    const cw = c.measureText(`CROWD ${Math.round(d.odds * 100)}%  ·  `).width;
+    c.fillStyle = SUN; c.fillText(`MY HUNCH ${Math.round(d.hunch * 100)}%${e ? ` (${e > 0 ? "+" : ""}${e})` : ""}`, px + cw, hbY - 18);
+  } else
   c.fillText(`CROWD AT ENTRY · ${d.sideLabel.toUpperCase().slice(0, 24)} ${Math.round(d.odds * 100)}%`, px, hbY - 18);
   c.fillStyle = "#0f0718"; rr(c, px, hbY, hbW, 30, 15); c.fill();
   const fill = Math.max(0.04, d.odds);
   c.fillStyle = sideCol; rr(c, px, hbY, hbW * fill, 30, 15); c.fill();
   c.fillStyle = "rgba(255,255,255,.45)"; rr(c, px + 10, hbY + 6, Math.max(0, hbW * fill - 20), 7, 4); c.fill();
+  if (d.hunch != null) { // my hunch: a yellow pin on the crowd's bar
+    const hx = px + hbW * Math.min(0.98, Math.max(0.02, d.hunch));
+    c.fillStyle = SUN; rr(c, hx - 5, hbY - 8, 10, 46, 5); c.fill();
+    c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+  }
   } // end single-pick block
 
   // stub: the payout big, then stake + multiplier

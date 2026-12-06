@@ -21,7 +21,7 @@ export function HeroRail({ games, now, wallet, onPick, onAllGames, onBoard }: {
   const [me, setMe] = useState<Row | null>(null);
   useEffect(() => {
     const load = () => fetch(`/api/leaderboard?wallet=${wallet}`).then((r) => r.json()).then((j) => { setTop((j.points || []).slice(0, 3)); setMe(j.me?.points ?? null); }).catch(() => setTop([]));
-    load(); const t = setInterval(load, 60_000); return () => clearInterval(t);
+    load(); const t = setInterval(load, 3_600_000); return () => clearInterval(t);
   }, [wallet]);
 
   const next = games.filter((g) => g.bettable && g.start > now - 3 * 3600).sort((a, b) => a.start - b.start).slice(0, 4);

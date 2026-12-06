@@ -240,6 +240,7 @@ async function geminiTalk(f, g, key) {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       last = new Error(j.error?.message || `gemini ${r.status}`);
+      if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|API key expired/i.test(JSON.stringify(j))) break; // a dead key fails the same on every model
       if (r.status === 429 && /PerDay/.test(JSON.stringify(j))) outOfQuota.set(model, Date.now() + 6 * 3600_000); // free plan: 20 a day on most models
       continue;
     }
@@ -255,6 +256,52 @@ async function geminiTalk(f, g, key) {
   throw last || new Error("no model answered");
 }
 
+// ---- no Gemini (no key, dead key, out of quota): the girls still talk, straight from the facts ----
+const pctOf = (p) => `${Math.round(p * 100)}%`;
+const pctRest = (p) => `${100 - Math.round(p * 100)}%`; // the other side, so the two always add up to 100
+const money = (n) => (n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`);
+const nameKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2);
+function teamFor(g, side) {
+  if (!g || !side) return null;
+  const want = nameKey(side);
+  return [g.away, g.home].find((t) => { const have = nameKey(t?.name); return want.some((w) => have.includes(w)); }) || null;
+}
+function ruleTalk(f, g) {
+  const A = f.sides?.[0] || "YES", B = f.sides?.[1] || "NO";
+  const fs = favSide(f), p = f.price ?? 0.5;
+  const [fav, dog] = fs === "yes" ? [A, B] : [B, A];
+  const yP = Math.round(p * 100); // same rounding as the app's buttons: YES rounded, NO = 100 - YES
+  const pf = (fs === "yes" ? yP : 100 - yP) / 100;
+  const d1 = (f.move?.d1 || 0) * (fs === "yes" ? 1 : -1), w1 = (f.move?.w1 || 0) * (fs === "yes" ? 1 : -1);
+  const hk = [], ii = [];
+  hk.push(`Market makes ${fav} ${pctOf(pf)} to win`);
+  ii.push(`${dog} still gets ${pctRest(pf)}: pays about ${(1 / Math.max(0.01, 1 - pf)).toFixed(1)}x if it lands`);
+  if (Math.abs(d1) >= 0.01) (d1 > 0 ? hk : ii).push(`Odds moved ${Math.abs(Math.round(d1 * 100))} pts toward ${d1 > 0 ? fav : dog} in 24h`);
+  if (Math.abs(w1) >= 0.02) (w1 > 0 ? hk : ii).push(`${Math.abs(Math.round(w1 * 100))} pts toward ${w1 > 0 ? fav : dog} this week`);
+  if (f.volume) hk.push(`${money(f.volume)} traded on this market so far`);
+  if (f.vol24) ii.push(`${money(f.vol24)} traded in the last 24h, so prices are live`);
+  let lineup = "", watch = "";
+  if (g) {
+    const tf = teamFor(g, fav), td = teamFor(g, dog);
+    if (tf) { hk.push(`${tf.name}: ${tf.last10} in their last 10`); if (tf.recent?.[0]) hk.push(`Latest: ${tf.recent[0]}`); }
+    if (td) { ii.push(`${td.name}: ${td.last10} in their last 10`); if (td.recent?.[0]) ii.push(`Latest: ${td.recent[0]}`); }
+    if (tf?.backToBack && td && !td.backToBack) ii.push(`${tf.name} on a back-to-back, ${td.name} rested`);
+    if (td?.backToBack && tf && !tf.backToBack) hk.push(`${td.name} on a back-to-back`);
+    if (g.h2h?.record) (hk.length <= ii.length ? hk : ii).push(`Head to head: ${g.h2h.record}`);
+    const inj = [tf, td].filter(Boolean).map((t) => `${t.name}: ${t.injuries?.length ? t.injuries.slice(0, 3).join(", ") : "no injuries listed"}`);
+    lineup = `${g.lineupConfirmed ? "Lineups confirmed." : "Lineups not confirmed yet."} ${inj.join(". ")}`.trim();
+  }
+  if (f.extra?.lines?.length) { hk.push(...f.extra.lines.slice(0, 2)); ii.push(...f.extra.lines.slice(2, 4)); }
+  if (f.endTs) watch = `Settles after ${new Date(f.endTs * 1000).toUTCString().slice(0, 22)} UTC. Read the rules before you bet.`;
+  const cut = (a) => a.filter(Boolean).slice(0, 6);
+  return {
+    model: "facts", at: Date.now(), favSide: fs,
+    haiko: { say: pf >= 0.75 ? `${fav} is the clear pick here. The numbers back it.` : `${fav} has the edge, but it's no lock.`, facts: cut(hk) },
+    iiena: { say: pf >= 0.75 ? `Everyone's on ${fav}. That's exactly when upsets pay.` : `${dog} at ${pctRest(pf)}? I'll take that price.`, facts: cut(ii) },
+    lineup, watch, sources: g?.url ? [{ title: "ESPN game page", url: g.url }] : f.extra ? [f.extra.source] : [],
+  };
+}
+
 /** How long one chat stays good: 90 min close to the start, 6 h further out. */
 function talkTtl(f) {
   const left = f.endTs ? f.endTs - Date.now() / 1000 : 0;
@@ -266,7 +313,18 @@ const inflight = new Map(); // id -> Promise, so ten people opening the same gam
 async function talk(body) {
   const { id, data } = await getFacts(body);
   const key = geminiKey();
-  if (!key) return { status: 200, body: { talk: null, note: "no-key" } };
+  const facts = async () => {
+    const sport = String(body?.sport || (data.game ? "NBA" : "") || "").toUpperCase().slice(0, 20);
+    const league = String(body?.league || "").toUpperCase().slice(0, 20);
+    const title = String(body?.title || "").slice(0, 200);
+    const kickTs = Number(body?.kickoff) || data.endTs || 0;
+    const g = sport ? await gameFacts({ sport, league, title: `${title} ${data.q}`, kickTs }).catch(() => null) : null;
+    const extra = g ? null : await cryptoFacts({ q: data.q, endTs: data.endTs }).catch(() => null);
+    const live = Number(body?.price); // the price the player sees right now (the facts can lag a few minutes in a live game)
+    const base = live > 0 && live < 1 ? { ...data, price: live } : data;
+    return { f: extra ? { ...base, extra } : base, g };
+  };
+  if (!key) { const { f, g } = await facts(); return { status: 200, body: { talk: ruleTalk(f, g), note: "no-key" } }; }
   const ttl = talkTtl(data);
   const hit = talks.get(id);
   if (hit && Date.now() - hit.at < ttl * 1000) return { status: 200, body: { talk: hit.data } };
@@ -275,15 +333,12 @@ async function talk(body) {
   if (shared && Date.now() - shared.at < ttl * 1000) { talks.set(id, { at: shared.at, data: shared }); return { status: 200, body: { talk: shared } }; }
   try {
     if (!inflight.has(id)) inflight.set(id, (async () => {
-      const sport = String(body?.sport || (data.game ? "NBA" : "") || "").toUpperCase().slice(0, 20);
-      const league = String(body?.league || "").toUpperCase().slice(0, 20);
-      const title = String(body?.title || "").slice(0, 200);
-      const kickTs = Number(body?.kickoff) || data.endTs || 0;
-      const g = sport ? await gameFacts({ sport, league, title: `${title} ${data.q}`, kickTs }).catch(() => null) : null;
-      const extra = g ? null : await cryptoFacts({ q: data.q, endTs: data.endTs }).catch(() => null);
-      return geminiTalk(extra ? { ...data, extra } : data, g, key);
+      const { f, g } = await facts();
+      try { return await geminiTalk(f, g, key); }
+      catch (e) { if (stale) throw e; const t = ruleTalk(f, g); t.note = String(e.message || e).slice(0, 160); return t; }
     })().finally(() => inflight.delete(id)));
     const t = await inflight.get(id);
+    if (t.model === "facts") return { status: 200, body: { talk: t, note: t.note || "facts-only" } }; // not cached: Gemini gets another go next time
     talks.set(id, { at: t.at, data: t });
     await store.cachePut("talk4:" + id, t, 24 * 3600); // kept a day as a fallback, refreshed after ttl
     return { status: 200, body: { talk: t } };

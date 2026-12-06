@@ -1,3 +1,11 @@
 node_modules/
 .env
 .env.*
+# rendered videos and big media
+videos/*.mp4
+videos/studio/public/
+videos/work/footage/
+videos/studio/out/
+videos/work/
+videos/voice_test/
+.claude/

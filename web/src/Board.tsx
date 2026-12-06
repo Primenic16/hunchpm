@@ -13,6 +13,8 @@ type Team = { name: string; logo: string | null; alt?: string | null; color: str
 export type Sel = { id: string; side: Side } | null; // the market + side open in the slip (gets a yellow ring)
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
+/** The other side of a price, rounded so the two sides always add up to 100%. */
+const other = (p: number) => (100 - Math.round(p * 100)) / 100;
 const normName = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 // ---------- colour: pick the team colour that stands out on our dark panel ----------
@@ -135,7 +137,7 @@ export function GameRow({ r, now, sel, onPick, detailed }: { r: Extract<Row, { k
   );
   if (r.k === "vs") {
     const w = r.w;
-    const pOf = (i: number) => (r.idx[i] === 0 ? w.price : 1 - w.price);
+    const pOf = (i: number) => (r.idx[i] === 0 ? w.price : other(w.price));
     const sideOf = (i: number): Side => (r.idx[i] === 0 ? "yes" : "no");
     return (
       <div className="row vsrow">
@@ -167,6 +169,9 @@ export function GameRow({ r, now, sel, onPick, detailed }: { r: Extract<Row, { k
   );
 }
 
+/** Our own markets have no picture: a category badge instead of a blank square. */
+const CAT_IC = { PULSE: "⚡", DEV: "</>", META: "🏆", TROLL: "🃏", WORLD: "🌐" } as const;
+
 /** A yes/no question (world market or one of ours). Mint/pink: these aren't teams. */
 export function QRow({ m, now, sel, onPick, held, meta }: { m: LiveMarket; now: number; sel: Sel; onPick: (side: Side) => void; held?: { yes: number; no: number }; meta?: string }) {
   const settled = m.onchainResolved || m.resolved;
@@ -178,7 +183,7 @@ export function QRow({ m, now, sel, onPick, held, meta }: { m: LiveMarket; now: 
   return (
     <div className={`row qrow ${settled ? "settled" : ""}`}>
       <div className="q">
-        {m.image ? <img src={m.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.visibility = "hidden")} /> : <span className="q-ic" aria-hidden>?</span>}
+        {m.image ? <img src={m.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.visibility = "hidden")} /> : <span className={`q-ic cat-${(m.cat || "WORLD").toLowerCase()}`} aria-hidden>{CAT_IC[m.cat as keyof typeof CAT_IC] ?? "✦"}</span>}
         <span className="q-t">{m.q}{(meta || holding) && <small>{meta}{meta && holding ? " · " : ""}{holding ? "🎟️ you hold tickets" : ""}</small>}</span>
       </div>
       {settled ? (
@@ -186,7 +191,7 @@ export function QRow({ m, now, sel, onPick, held, meta }: { m: LiveMarket; now: 
       ) : (
         <div className="btns yn">
           <Ob label={names[0]} p={m.price} cls="yes" on={sel?.id === id && sel.side === "yes"} onClick={() => left > 0 && onPick("yes")} />
-          <Ob label={names[1]} p={1 - m.price} cls="no" on={sel?.id === id && sel.side === "no"} onClick={() => left > 0 && onPick("no")} />
+          <Ob label={names[1]} p={other(m.price)} cls="no" on={sel?.id === id && sel.side === "no"} onClick={() => left > 0 && onPick("no")} />
         </div>
       )}
     </div>
@@ -213,7 +218,7 @@ export function LiveTiles({ rows, now, sel, onPick }: { rows: Extract<Row, { k: 
               <div className="two">
                 {[0, 1].map((i) => {
                   const side: Side = r.idx[i] === 0 ? "yes" : "no";
-                  const p = r.idx[i] === 0 ? r.w.price : 1 - r.w.price;
+                  const p = r.idx[i] === 0 ? r.w.price : other(r.w.price);
                   return <Ob key={i} label={r.vs[i].name} p={p} paintOf={pt[i]} cls="pct-only" on={sel?.id === r.w.polyId && sel.side === side} onClick={() => onPick(r.w, side)} />;
                 })}
               </div>
@@ -337,7 +342,7 @@ export function SlipEmpty() {
         <img src="/mascots/stickers-v2/iiena-left/iiena-21-thinking.webp" alt="Iiena" />
       </div>
       <b>Pick a side</b>
-      <p>Tap a team or Yes / No. Haiko and Iiena tell you what matters before you bet.</p>
+      <p>Tap a team or Yes / No. Haiko and Iiena tell you what matters, then Hunch Check shows if your read beats the market.</p>
     </div>
   );
 }
