@@ -12,6 +12,7 @@ const store = require("./store.cjs");
 const CLAIM_SOL = 0.05;                 // enough for ~100 bets
 const CLAIM_EVERY = 12 * 3600_000;      // one claim per wallet per 12 h
 const HOUSE_USDC_FALLBACK = 100;        // if the pm-AMM faucet is dry, the house sends this much
+const HOUSE_USDC_FLOOR = 300;           // ...but never below this: the house needs it to back combos
 const conn = () => require("../scripts/lib.cjs").devnetConn();
 const BOOST_STEP = 0.5, BOOST_MAX = 3;  // each verified post about HUNCH: +0.5x points, up to x3
 const boostOf = (p) => Math.min(BOOST_MAX, 1 + BOOST_STEP * (p.posts?.length || 0));
@@ -110,7 +111,7 @@ async function claim(body) {
   if (f.ok) usdc = Math.max(0, (await balances(c, to)).usdc - before.usdc);
   else {
     usdcNote = f.error;
-    try {
+    if ((await balances(c, kp.publicKey)).usdc - HOUSE_USDC_FALLBACK >= HOUSE_USDC_FLOOR) try {
       const { createTransferCheckedInstruction, createAssociatedTokenAccountIdempotentInstruction } = require("@solana/spl-token");
       const dest = getAssociatedTokenAddressSync(USDC_MINT, to);
       const tx = new Transaction().add(

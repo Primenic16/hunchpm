@@ -71041,6 +71041,7 @@ var require_players = __commonJS({
     var CLAIM_SOL = 0.05;
     var CLAIM_EVERY = 12 * 36e5;
     var HOUSE_USDC_FALLBACK = 100;
+    var HOUSE_USDC_FLOOR = 300;
     var conn = () => require_lib5().devnetConn();
     var BOOST_STEP = 0.5;
     var BOOST_MAX = 3;
@@ -71141,7 +71142,7 @@ var require_players = __commonJS({
       if (f.ok) usdc = Math.max(0, (await balances(c, to)).usdc - before.usdc);
       else {
         usdcNote = f.error;
-        try {
+        if ((await balances(c, kp.publicKey)).usdc - HOUSE_USDC_FALLBACK >= HOUSE_USDC_FLOOR) try {
           const { createTransferCheckedInstruction, createAssociatedTokenAccountIdempotentInstruction } = require_cjs5();
           const dest = getAssociatedTokenAddressSync(USDC_MINT, to);
           const tx = new Transaction().add(
